@@ -2,27 +2,44 @@
 #[cfg_attr(feature = "impl-register-debug", derive(Debug))]
 #[doc = "Register block"]
 pub struct RegisterBlock {
+    i2c_ctrl: [I2C_CTRL; 2],
+    _reserved1: [u8; 0x38],
     ana_conf0: ANA_CONF0,
     ana_config: ANA_CONFIG,
     ana_config2: ANA_CONFIG2,
 }
 impl RegisterBlock {
-    #[doc = "0x00 - ANA_CONF0 register"]
+    #[doc = "0x00..0x08 - Analog I2C master command and status"]
+    #[inline(always)]
+    pub const fn i2c_ctrl(&self, n: usize) -> &I2C_CTRL {
+        &self.i2c_ctrl[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x00..0x08 - Analog I2C master command and status"]
+    #[inline(always)]
+    pub fn i2c_ctrl_iter(&self) -> impl Iterator<Item = &I2C_CTRL> {
+        self.i2c_ctrl.iter()
+    }
+    #[doc = "0x40 - ANA_CONF0 register"]
     #[inline(always)]
     pub const fn ana_conf0(&self) -> &ANA_CONF0 {
         &self.ana_conf0
     }
-    #[doc = "0x04 - ANA_CONFIG register"]
+    #[doc = "0x44 - ANA_CONFIG register"]
     #[inline(always)]
     pub const fn ana_config(&self) -> &ANA_CONFIG {
         &self.ana_config
     }
-    #[doc = "0x08 - ANA_CONFIG2 register"]
+    #[doc = "0x48 - ANA_CONFIG2 register"]
     #[inline(always)]
     pub const fn ana_config2(&self) -> &ANA_CONFIG2 {
         &self.ana_config2
     }
 }
+#[doc = "I2C_CTRL (rw) register accessor: Analog I2C master command and status\n\nYou can [`read`](crate::Reg::read) this register and get [`i2c_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`i2c_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@i2c_ctrl`] module"]
+pub type I2C_CTRL = crate::Reg<i2c_ctrl::I2C_CTRL_SPEC>;
+#[doc = "Analog I2C master command and status"]
+pub mod i2c_ctrl;
 #[doc = "ANA_CONF0 (rw) register accessor: ANA_CONF0 register\n\nYou can [`read`](crate::Reg::read) this register and get [`ana_conf0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ana_conf0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ana_conf0`] module"]
 pub type ANA_CONF0 = crate::Reg<ana_conf0::ANA_CONF0_SPEC>;
 #[doc = "ANA_CONF0 register"]

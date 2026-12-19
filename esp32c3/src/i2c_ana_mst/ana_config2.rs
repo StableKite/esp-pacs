@@ -2,6 +2,10 @@
 pub type R = crate::R<ANA_CONFIG2_SPEC>;
 #[doc = "Register `ANA_CONFIG2` writer"]
 pub type W = crate::W<ANA_CONFIG2_SPEC>;
+#[doc = "Field `BBPLL_MST0` reader - Route the baseband PLL to analog I2C master 0"]
+pub type BBPLL_MST0_R = crate::BitReader;
+#[doc = "Field `BBPLL_MST0` writer - Route the baseband PLL to analog I2C master 0"]
+pub type BBPLL_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `SAR_FORCE_PU` reader - ?"]
 pub type SAR_FORCE_PU_R = crate::BitReader;
 #[doc = "Field `SAR_FORCE_PU` writer - ?"]
@@ -11,6 +15,11 @@ pub type SAR_FORCE_PD_R = crate::BitReader;
 #[doc = "Field `SAR_FORCE_PD` writer - ?"]
 pub type SAR_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 14 - Route the baseband PLL to analog I2C master 0"]
+    #[inline(always)]
+    pub fn bbpll_mst0(&self) -> BBPLL_MST0_R {
+        BBPLL_MST0_R::new(((self.bits >> 14) & 1) != 0)
+    }
     #[doc = "Bit 16 - ?"]
     #[inline(always)]
     pub fn sar_force_pu(&self) -> SAR_FORCE_PU_R {
@@ -26,12 +35,18 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("ANA_CONFIG2")
+            .field("bbpll_mst0", &self.bbpll_mst0())
             .field("sar_force_pd", &self.sar_force_pd())
             .field("sar_force_pu", &self.sar_force_pu())
             .finish()
     }
 }
 impl W {
+    #[doc = "Bit 14 - Route the baseband PLL to analog I2C master 0"]
+    #[inline(always)]
+    pub fn bbpll_mst0(&mut self) -> BBPLL_MST0_W<'_, ANA_CONFIG2_SPEC> {
+        BBPLL_MST0_W::new(self, 14)
+    }
     #[doc = "Bit 16 - ?"]
     #[inline(always)]
     pub fn sar_force_pu(&mut self) -> SAR_FORCE_PU_W<'_, ANA_CONFIG2_SPEC> {

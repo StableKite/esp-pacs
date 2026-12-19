@@ -387,7 +387,7 @@ impl core::fmt::Debug for IO_MUX {
 #[doc = "Input/Output Multiplexer"]
 pub mod io_mux;
 #[doc = "I2C_MST_ANA Peripheral"]
-pub type I2C_ANA_MST = crate::Periph<i2c_ana_mst::RegisterBlock, 0x6000_e040>;
+pub type I2C_ANA_MST = crate::Periph<i2c_ana_mst::RegisterBlock, 0x6000_e000>;
 impl core::fmt::Debug for I2C_ANA_MST {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("I2C_ANA_MST").finish()

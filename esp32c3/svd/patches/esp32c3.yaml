@@ -139,15 +139,52 @@ _add:
             access: read-write
   I2C_ANA_MST:
     description: I2C_MST_ANA Peripheral
-    baseAddress: 0x6000E040
+    baseAddress: 0x6000E000
     addressBlock:
       - offset: 0x0
-        size: 0x0C
+        size: 0x4C
         usage: "Registers"
     registers:
+      I2C_CTRL%s:
+        dim: 2
+        dimIncrement: 0x4
+        name: I2C_CTRL%s
+        description: Analog I2C master command and status
+        addressOffset: 0x0
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          SLAVE_ADDR:
+            description: Analog peripheral address
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          SLAVE_REG_ADDR:
+            description: Register address within the analog peripheral
+            bitOffset: 8
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          DATA:
+            description: Transferred byte
+            bitOffset: 16
+            bitWidth: 8
+          READ_WRITE:
+            description: Set for a write, clear for a read
+            bitOffset: 24
+            bitWidth: 1
+          BUSY:
+            description: The master is transferring data
+            bitOffset: 25
+            bitWidth: 1
+            access: read-only
+          CMD_EN:
+            description: Set by the ROM on both read and write commands
+            bitOffset: 26
+            bitWidth: 1
       ANA_CONF0:
         description: "ANA_CONF0 register"
-        addressOffset: 0x0
+        addressOffset: 0x40
         size: 32
         access: read-write
         resetValue: 0
@@ -166,7 +203,7 @@ _add:
             bitWidth: 1
       ANA_CONFIG:
         description: "ANA_CONFIG register"
-        addressOffset: 0x4
+        addressOffset: 0x44
         size: 32
         access: read-write
         resetValue: 0
@@ -185,11 +222,15 @@ _add:
             bitWidth: 1
       ANA_CONFIG2:
         description: "ANA_CONFIG2 register"
-        addressOffset: 0x8
+        addressOffset: 0x48
         size: 32
         access: read-write
         resetValue: 0x00
         fields:
+          BBPLL_MST0:
+            description: Route the baseband PLL to analog I2C master 0
+            bitOffset: 14
+            bitWidth: 1
           SAR_FORCE_PD:
             description: "?"
             bitOffset: 18
