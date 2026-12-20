@@ -123,6 +123,38 @@ _add:
             bitOffset: 4
             bitWidth: 1
             access: read-write
+      PA_CTRL:
+        description: Power amplifier path controls
+        addressOffset: 0x10c
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          PATH_A:
+            description: Power amplifier path control A
+            bitOffset: 2
+            bitWidth: 1
+          PATH_B:
+            description: Power amplifier path control B
+            bitOffset: 4
+            bitWidth: 1
+      RF_GATE:
+        description: RF front end overrides
+        addressOffset: 0x110
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          RX:
+            description: Receiver override
+            bitOffset: 8
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          TX:
+            description: Transmitter override
+            bitOffset: 10
+            bitWidth: 2
+            writeConstraint: [0, 3]
   FE2:
     description: need des
     baseAddress: 0x60005000
