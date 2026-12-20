@@ -1212,9 +1212,20 @@ _add:
     groupName: AGC
     addressBlock:
       offset: 0x0
-      size: 0x1a8
+      size: 0x404
       usage: registers
     registers:
+      WIFI_BB:
+        description: Wi-Fi baseband settings
+        addressOffset: 0x400
+        size: 32
+        access: read-write
+        fields:
+          CONFIG13:
+            description: Configuration at bit 13
+            bitOffset: 13
+            bitWidth: 2
+            writeConstraint: [0, 3]
       WIFI_THRESHOLD:
         description: Wi-Fi AGC threshold
         addressOffset: 0x1c
@@ -1419,9 +1430,14 @@ _add:
     groupName: NRX
     addressBlock:
       offset: 0x0
-      size: 0x4
+      size: 0xd8
       usage: registers
     registers:
+      RX_SETUP:
+        description: Baseband receive configuration
+        addressOffset: 0x48
+        size: 32
+        access: read-write
       NRXPD_CTRL:
         description: "NRX Power Down Control Register"
         addressOffset: 0xD4
@@ -2329,6 +2345,12 @@ RTC_CNTL:
   _include: ../../../common_patches/int_strip.yaml
 
 APB_CTRL:
+  WIFI_BB_CFG:
+    _add:
+      WIFI_ENABLE:
+        description: Enable Wi-Fi baseband
+        bitOffset: 1
+        bitWidth: 1
   WIFI_BB_CFG_2:
     _add:
       BT_RX_LOW:

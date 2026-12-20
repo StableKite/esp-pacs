@@ -26,6 +26,8 @@ pub struct RegisterBlock {
     _reserved12: [u8; 0x58],
     rssi: RSSI,
     peak: PEAK,
+    _reserved14: [u8; 0x0258],
+    wifi_bb: WIFI_BB,
 }
 impl RegisterBlock {
     #[doc = "0x1c - Wi-Fi AGC threshold"]
@@ -98,7 +100,16 @@ impl RegisterBlock {
     pub const fn peak(&self) -> &PEAK {
         &self.peak
     }
+    #[doc = "0x400 - Wi-Fi baseband settings"]
+    #[inline(always)]
+    pub const fn wifi_bb(&self) -> &WIFI_BB {
+        &self.wifi_bb
+    }
 }
+#[doc = "WIFI_BB (rw) register accessor: Wi-Fi baseband settings\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_bb::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_bb::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_bb`] module"]
+pub type WIFI_BB = crate::Reg<wifi_bb::WIFI_BB_SPEC>;
+#[doc = "Wi-Fi baseband settings"]
+pub mod wifi_bb;
 #[doc = "WIFI_THRESHOLD (rw) register accessor: Wi-Fi AGC threshold\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_threshold::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_threshold::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_threshold`] module"]
 pub type WIFI_THRESHOLD = crate::Reg<wifi_threshold::WIFI_THRESHOLD_SPEC>;
 #[doc = "Wi-Fi AGC threshold"]

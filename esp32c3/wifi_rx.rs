@@ -115,3 +115,17 @@ macro_rules! window {
 window!(rx_dma_region, 0xfff0_0000, BASE as u32);
 window!(rx_dma_start, 0x000f_ffff, BASE as u32);
 window!(rx_dma_end, 0x000f_ffff, END as u32);
+
+impl crate::nrx::rx_setup::W {
+    /// Apply the C3 Wi-Fi receive setting while RX is gated.
+    pub fn wifi(&mut self) -> &mut Self {
+        self.bits = 0x1704_33af;
+        self
+    }
+
+    /// Restore the value from a prior read of this register.
+    pub fn restore(&mut self, saved: &crate::nrx::rx_setup::R) -> &mut Self {
+        self.bits = saved.bits();
+        self
+    }
+}

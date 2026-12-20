@@ -6,11 +6,20 @@ pub type W = crate::W<WIFI_BB_CFG_SPEC>;
 pub type WIFI_BB_CFG_R = crate::FieldReader<u32>;
 #[doc = "Field `WIFI_BB_CFG` writer - reg_wifi_bb_cfg"]
 pub type WIFI_BB_CFG_W<'a, REG> = crate::FieldWriter<'a, REG, 32, u32>;
+#[doc = "Field `WIFI_ENABLE` reader - Enable Wi-Fi baseband"]
+pub type WIFI_ENABLE_R = crate::BitReader;
+#[doc = "Field `WIFI_ENABLE` writer - Enable Wi-Fi baseband"]
+pub type WIFI_ENABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
     #[doc = "Bits 0:31 - reg_wifi_bb_cfg"]
     #[inline(always)]
     pub fn wifi_bb_cfg(&self) -> WIFI_BB_CFG_R {
         WIFI_BB_CFG_R::new(self.bits)
+    }
+    #[doc = "Bit 1 - Enable Wi-Fi baseband"]
+    #[inline(always)]
+    pub fn wifi_enable(&self) -> WIFI_ENABLE_R {
+        WIFI_ENABLE_R::new(((self.bits >> 1) & 1) != 0)
     }
 }
 #[cfg(feature = "impl-register-debug")]
@@ -18,6 +27,7 @@ impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("WIFI_BB_CFG")
             .field("wifi_bb_cfg", &self.wifi_bb_cfg())
+            .field("wifi_enable", &self.wifi_enable())
             .finish()
     }
 }
@@ -26,6 +36,11 @@ impl W {
     #[inline(always)]
     pub fn wifi_bb_cfg(&mut self) -> WIFI_BB_CFG_W<'_, WIFI_BB_CFG_SPEC> {
         WIFI_BB_CFG_W::new(self, 0)
+    }
+    #[doc = "Bit 1 - Enable Wi-Fi baseband"]
+    #[inline(always)]
+    pub fn wifi_enable(&mut self) -> WIFI_ENABLE_W<'_, WIFI_BB_CFG_SPEC> {
+        WIFI_ENABLE_W::new(self, 1)
     }
 }
 #[doc = "APB_CTRL_WIFI_BB_CFG_REG\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_bb_cfg::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_bb_cfg::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
