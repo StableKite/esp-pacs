@@ -2,10 +2,18 @@
 pub type R = crate::R<ANA_CONFIG2_SPEC>;
 #[doc = "Register `ANA_CONFIG2` writer"]
 pub type W = crate::W<ANA_CONFIG2_SPEC>;
+#[doc = "Field `SDM_MST0` reader - Route RF PLL sigma-delta block 0x63 to analog I2C master 0"]
+pub type SDM_MST0_R = crate::BitReader;
+#[doc = "Field `SDM_MST0` writer - Route RF PLL sigma-delta block 0x63 to analog I2C master 0"]
+pub type SDM_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `FILTER_MST0` reader - Route filter block 0x67 to analog I2C master 0"]
 pub type FILTER_MST0_R = crate::BitReader;
 #[doc = "Field `FILTER_MST0` writer - Route filter block 0x67 to analog I2C master 0"]
 pub type FILTER_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `RFPLL_MST0` reader - Route RF PLL block 0x62 to analog I2C master 0"]
+pub type RFPLL_MST0_R = crate::BitReader;
+#[doc = "Field `RFPLL_MST0` writer - Route RF PLL block 0x62 to analog I2C master 0"]
+pub type RFPLL_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `BIAS_MST0` reader - Route BIAS to analog I2C master 0"]
 pub type BIAS_MST0_R = crate::BitReader;
 #[doc = "Field `BIAS_MST0` writer - Route BIAS to analog I2C master 0"]
@@ -27,10 +35,20 @@ pub type SAR_FORCE_PD_R = crate::BitReader;
 #[doc = "Field `SAR_FORCE_PD` writer - ?"]
 pub type SAR_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 5 - Route RF PLL sigma-delta block 0x63 to analog I2C master 0"]
+    #[inline(always)]
+    pub fn sdm_mst0(&self) -> SDM_MST0_R {
+        SDM_MST0_R::new(((self.bits >> 5) & 1) != 0)
+    }
     #[doc = "Bit 6 - Route filter block 0x67 to analog I2C master 0"]
     #[inline(always)]
     pub fn filter_mst0(&self) -> FILTER_MST0_R {
         FILTER_MST0_R::new(((self.bits >> 6) & 1) != 0)
+    }
+    #[doc = "Bit 7 - Route RF PLL block 0x62 to analog I2C master 0"]
+    #[inline(always)]
+    pub fn rfpll_mst0(&self) -> RFPLL_MST0_R {
+        RFPLL_MST0_R::new(((self.bits >> 7) & 1) != 0)
     }
     #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
     #[inline(always)]
@@ -62,6 +80,8 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("ANA_CONFIG2")
+            .field("sdm_mst0", &self.sdm_mst0())
+            .field("rfpll_mst0", &self.rfpll_mst0())
             .field("filter_mst0", &self.filter_mst0())
             .field("bias_mst0", &self.bias_mst0())
             .field("ulp_cal_mst0", &self.ulp_cal_mst0())
@@ -72,10 +92,20 @@ impl core::fmt::Debug for R {
     }
 }
 impl W {
+    #[doc = "Bit 5 - Route RF PLL sigma-delta block 0x63 to analog I2C master 0"]
+    #[inline(always)]
+    pub fn sdm_mst0(&mut self) -> SDM_MST0_W<'_, ANA_CONFIG2_SPEC> {
+        SDM_MST0_W::new(self, 5)
+    }
     #[doc = "Bit 6 - Route filter block 0x67 to analog I2C master 0"]
     #[inline(always)]
     pub fn filter_mst0(&mut self) -> FILTER_MST0_W<'_, ANA_CONFIG2_SPEC> {
         FILTER_MST0_W::new(self, 6)
+    }
+    #[doc = "Bit 7 - Route RF PLL block 0x62 to analog I2C master 0"]
+    #[inline(always)]
+    pub fn rfpll_mst0(&mut self) -> RFPLL_MST0_W<'_, ANA_CONFIG2_SPEC> {
+        RFPLL_MST0_W::new(self, 7)
     }
     #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
     #[inline(always)]

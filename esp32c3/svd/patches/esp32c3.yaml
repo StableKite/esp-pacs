@@ -209,6 +209,14 @@ _add:
         access: read-write
         resetValue: 0
         fields:
+          SDM_RD_DIS:
+            description: Disable analog readback from RF PLL sigma-delta block 0x63
+            bitOffset: 9
+            bitWidth: 1
+          RFPLL_RD_DIS:
+            description: Disable analog readback from RF PLL block 0x62
+            bitOffset: 11
+            bitWidth: 1
           FILTER_RD_DIS:
             description: Disable analog readback from filter block 0x67
             bitOffset: 10
@@ -240,6 +248,14 @@ _add:
         access: read-write
         resetValue: 0x00
         fields:
+          SDM_MST0:
+            description: Route RF PLL sigma-delta block 0x63 to analog I2C master 0
+            bitOffset: 5
+            bitWidth: 1
+          RFPLL_MST0:
+            description: Route RF PLL block 0x62 to analog I2C master 0
+            bitOffset: 7
+            bitWidth: 1
           FILTER_MST0:
             description: Route filter block 0x67 to analog I2C master 0
             bitOffset: 6
