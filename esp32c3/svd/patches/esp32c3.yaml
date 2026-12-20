@@ -1215,6 +1215,16 @@ _add:
       size: 0x880
       usage: registers
     registers:
+      NOISE_FLOOR:
+        description: Receiver noise floor estimate
+        addressOffset: 0x8c
+        size: 32
+        access: read-only
+        fields:
+          VALUE:
+            description: Raw noise floor estimate
+            bitOffset: 0
+            bitWidth: 12
       WIFI_LEVEL:
         description: Wi-Fi receive configuration at 0x13c
         addressOffset: 0x13c
@@ -2372,6 +2382,11 @@ _add:
 
 
 _modify:
+  BB:
+    addressBlock:
+      offset: 0
+      size: 0x64
+      usage: registers
   SPI?:
     groupName: SPI
 
@@ -2601,3 +2616,49 @@ WIFI:
         description: Wi-Fi option11 at bit 11
         bitOffset: 11
         bitWidth: 1
+
+BB:
+  _add:
+    CCA_CTRL:
+      description: Channel assessment control
+      addressOffset: 0x58
+      size: 32
+      access: read-write
+      fields:
+        WINDOW:
+          description: Channel assessment interval
+          bitOffset: 0
+          bitWidth: 27
+          writeConstraint: [0, 134217727]
+        ARM:
+          description: Channel assessment request at bit 27
+          bitOffset: 27
+          bitWidth: 1
+        ENABLE:
+          description: Channel assessment request at bit 28
+          bitOffset: 28
+          bitWidth: 1
+    CCA_A:
+      description: First channel assessment count and status
+      addressOffset: 0x5c
+      size: 32
+      access: read-only
+      fields:
+        COUNT:
+          description: First channel assessment count
+          bitOffset: 0
+          bitWidth: 27
+        STATUS:
+          description: Channel assessment status
+          bitOffset: 27
+          bitWidth: 1
+    CCA_B:
+      description: Second channel assessment count
+      addressOffset: 0x60
+      size: 32
+      access: read-only
+      fields:
+        COUNT:
+          description: Second channel assessment count
+          bitOffset: 0
+          bitWidth: 27

@@ -14,25 +14,26 @@ pub struct RegisterBlock {
     detect: DETECT,
     target: TARGET,
     restart: RESTART,
-    _reserved7: [u8; 0x08],
+    _reserved7: [u8; 0x04],
+    noise_floor: NOISE_FLOOR,
     restart_limit: RESTART_LIMIT,
     gain_ctrl: GAIN_CTRL,
-    _reserved9: [u8; 0x0c],
+    _reserved10: [u8; 0x0c],
     gain_table: GAIN_TABLE,
-    _reserved10: [u8; 0x28],
+    _reserved11: [u8; 0x28],
     gain_ref: GAIN_REF,
-    _reserved11: [u8; 0x68],
+    _reserved12: [u8; 0x68],
     wifi_level: WIFI_LEVEL,
-    _reserved12: [u8; 0x04],
+    _reserved13: [u8; 0x04],
     window: WINDOW,
-    _reserved13: [u8; 0x58],
+    _reserved14: [u8; 0x58],
     rssi: RSSI,
     peak: PEAK,
-    _reserved15: [u8; 0x0258],
+    _reserved16: [u8; 0x0258],
     wifi_bb: WIFI_BB,
-    _reserved16: [u8; 0x045c],
+    _reserved17: [u8; 0x045c],
     wifi_rate_a: WIFI_RATE_A,
-    _reserved17: [u8; 0x18],
+    _reserved18: [u8; 0x18],
     wifi_rate_b: WIFI_RATE_B,
 }
 impl RegisterBlock {
@@ -70,6 +71,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn restart(&self) -> &RESTART {
         &self.restart
+    }
+    #[doc = "0x8c - Receiver noise floor estimate"]
+    #[inline(always)]
+    pub const fn noise_floor(&self) -> &NOISE_FLOOR {
+        &self.noise_floor
     }
     #[doc = "0x90 - Receiver restart limit"]
     #[inline(always)]
@@ -127,6 +133,10 @@ impl RegisterBlock {
         &self.wifi_rate_b
     }
 }
+#[doc = "NOISE_FLOOR (r) register accessor: Receiver noise floor estimate\n\nYou can [`read`](crate::Reg::read) this register and get [`noise_floor::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@noise_floor`] module"]
+pub type NOISE_FLOOR = crate::Reg<noise_floor::NOISE_FLOOR_SPEC>;
+#[doc = "Receiver noise floor estimate"]
+pub mod noise_floor;
 #[doc = "WIFI_LEVEL (rw) register accessor: Wi-Fi receive configuration at 0x13c\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_level::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_level::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_level`] module"]
 pub type WIFI_LEVEL = crate::Reg<wifi_level::WIFI_LEVEL_SPEC>;
 #[doc = "Wi-Fi receive configuration at 0x13c"]
