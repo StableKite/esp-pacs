@@ -413,6 +413,15 @@ impl core::fmt::Debug for LEDC {
 }
 #[doc = "LED Control PWM (Pulse Width Modulation)"]
 pub mod ledc;
+#[doc = "Receiver automatic gain control"]
+pub type AGC = crate::Periph<agc::RegisterBlock, 0x6001_c000>;
+impl core::fmt::Debug for AGC {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("AGC").finish()
+    }
+}
+#[doc = "Receiver automatic gain control"]
+pub mod agc;
 #[doc = "NRX Peripheral"]
 pub type NRX = crate::Periph<nrx::RegisterBlock, 0x6001_cc00>;
 impl core::fmt::Debug for NRX {

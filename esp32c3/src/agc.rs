@@ -1,0 +1,124 @@
+#[repr(C)]
+#[cfg_attr(feature = "impl-register-debug", derive(Debug))]
+#[doc = "Register block"]
+pub struct RegisterBlock {
+    _reserved0: [u8; 0x58],
+    restart_ctrl: RESTART_CTRL,
+    _reserved1: [u8; 0x20],
+    detect: DETECT,
+    target: TARGET,
+    restart: RESTART,
+    _reserved4: [u8; 0x08],
+    restart_limit: RESTART_LIMIT,
+    gain_ctrl: GAIN_CTRL,
+    _reserved6: [u8; 0x0c],
+    gain_table: GAIN_TABLE,
+    _reserved7: [u8; 0x28],
+    gain_ref: GAIN_REF,
+    _reserved8: [u8; 0x70],
+    window: WINDOW,
+    _reserved9: [u8; 0x58],
+    rssi: RSSI,
+    peak: PEAK,
+}
+impl RegisterBlock {
+    #[doc = "0x58 - Receiver restart ctrl"]
+    #[inline(always)]
+    pub const fn restart_ctrl(&self) -> &RESTART_CTRL {
+        &self.restart_ctrl
+    }
+    #[doc = "0x7c - Receiver detect"]
+    #[inline(always)]
+    pub const fn detect(&self) -> &DETECT {
+        &self.detect
+    }
+    #[doc = "0x80 - Receiver target"]
+    #[inline(always)]
+    pub const fn target(&self) -> &TARGET {
+        &self.target
+    }
+    #[doc = "0x84 - Receiver restart"]
+    #[inline(always)]
+    pub const fn restart(&self) -> &RESTART {
+        &self.restart
+    }
+    #[doc = "0x90 - Receiver restart limit"]
+    #[inline(always)]
+    pub const fn restart_limit(&self) -> &RESTART_LIMIT {
+        &self.restart_limit
+    }
+    #[doc = "0x94 - Receiver gain ctrl"]
+    #[inline(always)]
+    pub const fn gain_ctrl(&self) -> &GAIN_CTRL {
+        &self.gain_ctrl
+    }
+    #[doc = "0xa4 - Receiver gain table"]
+    #[inline(always)]
+    pub const fn gain_table(&self) -> &GAIN_TABLE {
+        &self.gain_table
+    }
+    #[doc = "0xd0 - Receiver gain ref"]
+    #[inline(always)]
+    pub const fn gain_ref(&self) -> &GAIN_REF {
+        &self.gain_ref
+    }
+    #[doc = "0x144 - Receiver window"]
+    #[inline(always)]
+    pub const fn window(&self) -> &WINDOW {
+        &self.window
+    }
+    #[doc = "0x1a0 - Receiver rssi"]
+    #[inline(always)]
+    pub const fn rssi(&self) -> &RSSI {
+        &self.rssi
+    }
+    #[doc = "0x1a4 - Receiver peak"]
+    #[inline(always)]
+    pub const fn peak(&self) -> &PEAK {
+        &self.peak
+    }
+}
+#[doc = "RESTART_CTRL (rw) register accessor: Receiver restart ctrl\n\nYou can [`read`](crate::Reg::read) this register and get [`restart_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`restart_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@restart_ctrl`] module"]
+pub type RESTART_CTRL = crate::Reg<restart_ctrl::RESTART_CTRL_SPEC>;
+#[doc = "Receiver restart ctrl"]
+pub mod restart_ctrl;
+#[doc = "DETECT (rw) register accessor: Receiver detect\n\nYou can [`read`](crate::Reg::read) this register and get [`detect::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`detect::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@detect`] module"]
+pub type DETECT = crate::Reg<detect::DETECT_SPEC>;
+#[doc = "Receiver detect"]
+pub mod detect;
+#[doc = "TARGET (rw) register accessor: Receiver target\n\nYou can [`read`](crate::Reg::read) this register and get [`target::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`target::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@target`] module"]
+pub type TARGET = crate::Reg<target::TARGET_SPEC>;
+#[doc = "Receiver target"]
+pub mod target;
+#[doc = "RESTART (rw) register accessor: Receiver restart\n\nYou can [`read`](crate::Reg::read) this register and get [`restart::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`restart::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@restart`] module"]
+pub type RESTART = crate::Reg<restart::RESTART_SPEC>;
+#[doc = "Receiver restart"]
+pub mod restart;
+#[doc = "RESTART_LIMIT (rw) register accessor: Receiver restart limit\n\nYou can [`read`](crate::Reg::read) this register and get [`restart_limit::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`restart_limit::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@restart_limit`] module"]
+pub type RESTART_LIMIT = crate::Reg<restart_limit::RESTART_LIMIT_SPEC>;
+#[doc = "Receiver restart limit"]
+pub mod restart_limit;
+#[doc = "GAIN_CTRL (rw) register accessor: Receiver gain ctrl\n\nYou can [`read`](crate::Reg::read) this register and get [`gain_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gain_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gain_ctrl`] module"]
+pub type GAIN_CTRL = crate::Reg<gain_ctrl::GAIN_CTRL_SPEC>;
+#[doc = "Receiver gain ctrl"]
+pub mod gain_ctrl;
+#[doc = "GAIN_TABLE (r) register accessor: Receiver gain table\n\nYou can [`read`](crate::Reg::read) this register and get [`gain_table::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gain_table`] module"]
+pub type GAIN_TABLE = crate::Reg<gain_table::GAIN_TABLE_SPEC>;
+#[doc = "Receiver gain table"]
+pub mod gain_table;
+#[doc = "GAIN_REF (rw) register accessor: Receiver gain ref\n\nYou can [`read`](crate::Reg::read) this register and get [`gain_ref::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gain_ref::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gain_ref`] module"]
+pub type GAIN_REF = crate::Reg<gain_ref::GAIN_REF_SPEC>;
+#[doc = "Receiver gain ref"]
+pub mod gain_ref;
+#[doc = "WINDOW (rw) register accessor: Receiver window\n\nYou can [`read`](crate::Reg::read) this register and get [`window::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`window::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@window`] module"]
+pub type WINDOW = crate::Reg<window::WINDOW_SPEC>;
+#[doc = "Receiver window"]
+pub mod window;
+#[doc = "RSSI (rw) register accessor: Receiver rssi\n\nYou can [`read`](crate::Reg::read) this register and get [`rssi::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rssi::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rssi`] module"]
+pub type RSSI = crate::Reg<rssi::RSSI_SPEC>;
+#[doc = "Receiver rssi"]
+pub mod rssi;
+#[doc = "PEAK (rw) register accessor: Receiver peak\n\nYou can [`read`](crate::Reg::read) this register and get [`peak::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`peak::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@peak`] module"]
+pub type PEAK = crate::Reg<peak::PEAK_SPEC>;
+#[doc = "Receiver peak"]
+pub mod peak;

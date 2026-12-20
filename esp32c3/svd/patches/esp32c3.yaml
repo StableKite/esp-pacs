@@ -753,7 +753,7 @@ _add:
     groupName: BTBB
     addressBlock:
       offset: 0x0
-      size: 0x86c
+      size: 0x8b4
       usage: registers
     registers:
       RX_CONFIG:
@@ -873,6 +873,11 @@ _add:
         size: 32
         access: read-write
         fields:
+          THRESHOLD:
+            description: Receive correction threshold
+            bitOffset: 0
+            bitWidth: 5
+            writeConstraint: [0, 31]
           OPTION5:
             description: CCA configuration bit 5
             bitOffset: 5
@@ -882,6 +887,421 @@ _add:
             bitOffset: 11
             bitWidth: 3
             writeConstraint: [0, 7]
+      GAIN_TARGET:
+        description: Receiver gain target
+        addressOffset: 0x840
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_10:
+            description: gain target control at bit 10
+            bitOffset: 10
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+      GAIN_REF:
+        description: Receiver gain ref
+        addressOffset: 0x844
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain ref control at bit 0
+            bitOffset: 0
+            bitWidth: 14
+            writeConstraint: [0, 16383]
+          CONFIG_19:
+            description: gain ref control at bit 19
+            bitOffset: 19
+            bitWidth: 5
+            writeConstraint: [0, 31]
+      GAIN_LIMIT:
+        description: Receiver gain limit
+        addressOffset: 0x848
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_16:
+            description: gain limit control at bit 16
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      GAIN_HOLD:
+        description: Receiver gain hold
+        addressOffset: 0x84c
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain hold control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: gain hold control at bit 16
+            bitOffset: 16
+            bitWidth: 3
+            writeConstraint: [0, 7]
+          CONFIG_26:
+            description: gain hold control at bit 26
+            bitOffset: 26
+            bitWidth: 1
+      GAIN_LEVELS:
+        description: Receiver gain levels
+        addressOffset: 0x850
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain levels control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: gain levels control at bit 16
+            bitOffset: 16
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+      GAIN_CTRL:
+        description: Receiver gain ctrl
+        addressOffset: 0x854
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain ctrl control at bit 0
+            bitOffset: 0
+            bitWidth: 1
+          CONFIG_2:
+            description: gain ctrl control at bit 2
+            bitOffset: 2
+            bitWidth: 7
+            writeConstraint: [0, 127]
+      GAIN_A:
+        description: Receiver gain a
+        addressOffset: 0x858
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain a control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: gain a control at bit 16
+            bitOffset: 16
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      GAIN_B:
+        description: Receiver gain b
+        addressOffset: 0x85c
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain b control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: gain b control at bit 16
+            bitOffset: 16
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      SEARCH_CTRL:
+        description: Receiver search ctrl
+        addressOffset: 0x888
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_18:
+            description: search ctrl control at bit 18
+            bitOffset: 18
+            bitWidth: 1
+          CONFIG_28:
+            description: search ctrl control at bit 28
+            bitOffset: 28
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      GAIN_PEAK:
+        description: Receiver gain peak
+        addressOffset: 0x894
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_14:
+            description: gain peak control at bit 14
+            bitOffset: 14
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_30:
+            description: gain peak control at bit 30
+            bitOffset: 30
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      GAIN_TRACK:
+        description: Receiver gain track
+        addressOffset: 0x898
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain track control at bit 0
+            bitOffset: 0
+            bitWidth: 15
+            writeConstraint: [0, 32767]
+      GAIN_WINDOW:
+        description: Receiver gain window
+        addressOffset: 0x89c
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain window control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: gain window control at bit 16
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      RX_DETECT:
+        description: Receiver rx detect
+        addressOffset: 0x8a0
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: rx detect control at bit 0
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          CONFIG_16:
+            description: rx detect control at bit 16
+            bitOffset: 16
+            bitWidth: 14
+            writeConstraint: [0, 16383]
+      RX_RESTART:
+        description: Receiver rx restart
+        addressOffset: 0x8a4
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: rx restart control at bit 0
+            bitOffset: 0
+            bitWidth: 6
+            writeConstraint: [0, 63]
+          CONFIG_15:
+            description: rx restart control at bit 15
+            bitOffset: 15
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+      RX_THRESHOLD:
+        description: Receiver rx threshold
+        addressOffset: 0x8a8
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_18:
+            description: rx threshold control at bit 18
+            bitOffset: 18
+            bitWidth: 5
+            writeConstraint: [0, 31]
+      RX_RSSI:
+        description: Receiver rx rssi
+        addressOffset: 0x8ac
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: rx rssi control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: rx rssi control at bit 16
+            bitOffset: 16
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          CONFIG_19:
+            description: rx rssi control at bit 19
+            bitOffset: 19
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+      RX_TARGET:
+        description: Receiver rx target
+        addressOffset: 0x8b0
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_4:
+            description: rx target control at bit 4
+            bitOffset: 4
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_20:
+            description: rx target control at bit 20
+            bitOffset: 20
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+  AGC:
+    description: Receiver automatic gain control
+    baseAddress: 0x6001c000
+    groupName: AGC
+    addressBlock:
+      offset: 0x0
+      size: 0x1a8
+      usage: registers
+    registers:
+      RESTART_CTRL:
+        description: Receiver restart ctrl
+        addressOffset: 0x58
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_21:
+            description: restart ctrl control at bit 21
+            bitOffset: 21
+            bitWidth: 1
+      DETECT:
+        description: Receiver detect
+        addressOffset: 0x7c
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_16:
+            description: detect control at bit 16
+            bitOffset: 16
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+      TARGET:
+        description: Receiver target
+        addressOffset: 0x80
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_1:
+            description: target control at bit 1
+            bitOffset: 1
+            bitWidth: 5
+            writeConstraint: [0, 31]
+          CONFIG_8:
+            description: target control at bit 8
+            bitOffset: 8
+            bitWidth: 15
+            writeConstraint: [0, 32767]
+          CONFIG_29:
+            description: target control at bit 29
+            bitOffset: 29
+            bitWidth: 3
+            writeConstraint: [0, 7]
+      RESTART:
+        description: Receiver restart
+        addressOffset: 0x84
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_9:
+            description: restart control at bit 9
+            bitOffset: 9
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+          CONFIG_30:
+            description: restart control at bit 30
+            bitOffset: 30
+            bitWidth: 1
+      RESTART_LIMIT:
+        description: Receiver restart limit
+        addressOffset: 0x90
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_20:
+            description: restart limit control at bit 20
+            bitOffset: 20
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+      GAIN_CTRL:
+        description: Receiver gain ctrl
+        addressOffset: 0x94
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain ctrl control at bit 0
+            bitOffset: 0
+            bitWidth: 1
+      GAIN_TABLE:
+        description: Receiver gain table
+        addressOffset: 0xa4
+        size: 32
+        access: read-only
+        fields:
+          LEVELS:
+            description: Receive gain reference levels
+            bitOffset: 0
+            bitWidth: 32
+      GAIN_REF:
+        description: Receiver gain ref
+        addressOffset: 0xd0
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: gain ref control at bit 0
+            bitOffset: 0
+            bitWidth: 9
+            writeConstraint: [0, 511]
+      WINDOW:
+        description: Receiver window
+        addressOffset: 0x144
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: window control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: window control at bit 16
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      RSSI:
+        description: Receiver rssi
+        addressOffset: 0x1a0
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: rssi control at bit 0
+            bitOffset: 0
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+          CONFIG_17:
+            description: rssi control at bit 17
+            bitOffset: 17
+            bitWidth: 12
+            writeConstraint: [0, 4095]
+      PEAK:
+        description: Receiver peak
+        addressOffset: 0x1a4
+        size: 32
+        access: read-write
+        fields:
+          CONFIG_0:
+            description: peak control at bit 0
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          CONFIG_16:
+            description: peak control at bit 16
+            bitOffset: 16
+            bitWidth: 2
+            writeConstraint: [0, 3]
   NRX:
     description: NRX Peripheral
     baseAddress: 0x6001CC00

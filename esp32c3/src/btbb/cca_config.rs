@@ -2,6 +2,10 @@
 pub type R = crate::R<CCA_CONFIG_SPEC>;
 #[doc = "Register `CCA_CONFIG` writer"]
 pub type W = crate::W<CCA_CONFIG_SPEC>;
+#[doc = "Field `THRESHOLD` reader - Receive correction threshold"]
+pub type THRESHOLD_R = crate::FieldReader;
+#[doc = "Field `THRESHOLD` writer - Receive correction threshold"]
+pub type THRESHOLD_W<'a, REG> = crate::FieldWriter<'a, REG, 5, u8, crate::Safe>;
 #[doc = "Field `OPTION5` reader - CCA configuration bit 5"]
 pub type OPTION5_R = crate::BitReader;
 #[doc = "Field `OPTION5` writer - CCA configuration bit 5"]
@@ -11,6 +15,11 @@ pub type MODE_R = crate::FieldReader;
 #[doc = "Field `MODE` writer - CCA configuration bits 11 through 13"]
 pub type MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 3, u8, crate::Safe>;
 impl R {
+    #[doc = "Bits 0:4 - Receive correction threshold"]
+    #[inline(always)]
+    pub fn threshold(&self) -> THRESHOLD_R {
+        THRESHOLD_R::new((self.bits & 0x1f) as u8)
+    }
     #[doc = "Bit 5 - CCA configuration bit 5"]
     #[inline(always)]
     pub fn option5(&self) -> OPTION5_R {
@@ -26,12 +35,18 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("CCA_CONFIG")
+            .field("threshold", &self.threshold())
             .field("option5", &self.option5())
             .field("mode", &self.mode())
             .finish()
     }
 }
 impl W {
+    #[doc = "Bits 0:4 - Receive correction threshold"]
+    #[inline(always)]
+    pub fn threshold(&mut self) -> THRESHOLD_W<'_, CCA_CONFIG_SPEC> {
+        THRESHOLD_W::new(self, 0)
+    }
     #[doc = "Bit 5 - CCA configuration bit 5"]
     #[inline(always)]
     pub fn option5(&mut self) -> OPTION5_W<'_, CCA_CONFIG_SPEC> {
