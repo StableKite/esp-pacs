@@ -1,5 +1,7 @@
 #[doc = "Register `INT_ACK` writer"]
 pub type W = crate::W<INT_ACK_SPEC>;
+#[doc = "Field `CLK_EVENT` writer - Write one to acknowledge a clock event"]
+pub type CLK_EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `TIMER_HUS` writer - Write one to acknowledge the fine timer interrupt"]
 pub type TIMER_HUS_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[cfg(feature = "impl-register-debug")]
@@ -9,6 +11,11 @@ impl core::fmt::Debug for crate::generic::Reg<INT_ACK_SPEC> {
     }
 }
 impl W {
+    #[doc = "Bit 0 - Write one to acknowledge a clock event"]
+    #[inline(always)]
+    pub fn clk_event(&mut self) -> CLK_EVENT_W<'_, INT_ACK_SPEC> {
+        CLK_EVENT_W::new(self, 0)
+    }
     #[doc = "Bit 11 - Write one to acknowledge the fine timer interrupt"]
     #[inline(always)]
     pub fn timer_hus(&mut self) -> TIMER_HUS_W<'_, INT_ACK_SPEC> {

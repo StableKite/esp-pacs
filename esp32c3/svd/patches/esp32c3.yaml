@@ -67,6 +67,10 @@ _add:
         size: 32
         access: read-write
         fields:
+          CLK_EVENT:
+            description: Enable clock event interrupt
+            bitOffset: 0
+            bitWidth: 1
           TIMER_HUS:
             description: Enable fine timer interrupt
             bitOffset: 11
@@ -77,6 +81,10 @@ _add:
         size: 32
         access: read-only
         fields:
+          CLK_EVENT:
+            description: Clock event pending
+            bitOffset: 0
+            bitWidth: 1
           TIMER_HUS:
             description: Fine timer interrupt pending
             bitOffset: 11
@@ -87,6 +95,10 @@ _add:
         size: 32
         access: write-only
         fields:
+          CLK_EVENT:
+            description: Write one to acknowledge a clock event
+            bitOffset: 0
+            bitWidth: 1
           TIMER_HUS:
             description: Write one to acknowledge the fine timer interrupt
             bitOffset: 11

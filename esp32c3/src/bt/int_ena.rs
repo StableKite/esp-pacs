@@ -2,11 +2,20 @@
 pub type R = crate::R<INT_ENA_SPEC>;
 #[doc = "Register `INT_ENA` writer"]
 pub type W = crate::W<INT_ENA_SPEC>;
+#[doc = "Field `CLK_EVENT` reader - Enable clock event interrupt"]
+pub type CLK_EVENT_R = crate::BitReader;
+#[doc = "Field `CLK_EVENT` writer - Enable clock event interrupt"]
+pub type CLK_EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `TIMER_HUS` reader - Enable fine timer interrupt"]
 pub type TIMER_HUS_R = crate::BitReader;
 #[doc = "Field `TIMER_HUS` writer - Enable fine timer interrupt"]
 pub type TIMER_HUS_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 0 - Enable clock event interrupt"]
+    #[inline(always)]
+    pub fn clk_event(&self) -> CLK_EVENT_R {
+        CLK_EVENT_R::new((self.bits & 1) != 0)
+    }
     #[doc = "Bit 11 - Enable fine timer interrupt"]
     #[inline(always)]
     pub fn timer_hus(&self) -> TIMER_HUS_R {
@@ -17,11 +26,17 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("INT_ENA")
+            .field("clk_event", &self.clk_event())
             .field("timer_hus", &self.timer_hus())
             .finish()
     }
 }
 impl W {
+    #[doc = "Bit 0 - Enable clock event interrupt"]
+    #[inline(always)]
+    pub fn clk_event(&mut self) -> CLK_EVENT_W<'_, INT_ENA_SPEC> {
+        CLK_EVENT_W::new(self, 0)
+    }
     #[doc = "Bit 11 - Enable fine timer interrupt"]
     #[inline(always)]
     pub fn timer_hus(&mut self) -> TIMER_HUS_W<'_, INT_ENA_SPEC> {
