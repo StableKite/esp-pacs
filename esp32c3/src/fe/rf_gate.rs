@@ -10,6 +10,14 @@ pub type RX_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
 pub type TX_R = crate::FieldReader;
 #[doc = "Field `TX` writer - Transmitter override"]
 pub type TX_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
+#[doc = "Field `RX_CLOCK` reader - Receive clock override"]
+pub type RX_CLOCK_R = crate::FieldReader;
+#[doc = "Field `RX_CLOCK` writer - Receive clock override"]
+pub type RX_CLOCK_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
+#[doc = "Field `TX_CLOCK` reader - Transmit clock override"]
+pub type TX_CLOCK_R = crate::FieldReader;
+#[doc = "Field `TX_CLOCK` writer - Transmit clock override"]
+pub type TX_CLOCK_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
 #[doc = "Field `BUSY` reader - Parallel bus in use"]
 pub type BUSY_R = crate::BitReader;
 impl R {
@@ -23,6 +31,16 @@ impl R {
     pub fn tx(&self) -> TX_R {
         TX_R::new(((self.bits >> 10) & 3) as u8)
     }
+    #[doc = "Bits 14:15 - Receive clock override"]
+    #[inline(always)]
+    pub fn rx_clock(&self) -> RX_CLOCK_R {
+        RX_CLOCK_R::new(((self.bits >> 14) & 3) as u8)
+    }
+    #[doc = "Bits 16:17 - Transmit clock override"]
+    #[inline(always)]
+    pub fn tx_clock(&self) -> TX_CLOCK_R {
+        TX_CLOCK_R::new(((self.bits >> 16) & 3) as u8)
+    }
     #[doc = "Bit 31 - Parallel bus in use"]
     #[inline(always)]
     pub fn busy(&self) -> BUSY_R {
@@ -35,6 +53,8 @@ impl core::fmt::Debug for R {
         f.debug_struct("RF_GATE")
             .field("rx", &self.rx())
             .field("tx", &self.tx())
+            .field("rx_clock", &self.rx_clock())
+            .field("tx_clock", &self.tx_clock())
             .field("busy", &self.busy())
             .finish()
     }
@@ -49,6 +69,16 @@ impl W {
     #[inline(always)]
     pub fn tx(&mut self) -> TX_W<'_, RF_GATE_SPEC> {
         TX_W::new(self, 10)
+    }
+    #[doc = "Bits 14:15 - Receive clock override"]
+    #[inline(always)]
+    pub fn rx_clock(&mut self) -> RX_CLOCK_W<'_, RF_GATE_SPEC> {
+        RX_CLOCK_W::new(self, 14)
+    }
+    #[doc = "Bits 16:17 - Transmit clock override"]
+    #[inline(always)]
+    pub fn tx_clock(&mut self) -> TX_CLOCK_W<'_, RF_GATE_SPEC> {
+        TX_CLOCK_W::new(self, 16)
     }
 }
 #[doc = "RF front end overrides\n\nYou can [`read`](crate::Reg::read) this register and get [`rf_gate::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rf_gate::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]

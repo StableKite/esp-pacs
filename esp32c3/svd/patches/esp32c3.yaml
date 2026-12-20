@@ -107,6 +107,17 @@ _add:
             description: Enable the power detector path
             bitOffset: 7
             bitWidth: 1
+      RX_CFG:
+        description: Receiver calibration configuration
+        addressOffset: 0x7c
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          MODE:
+            description: Receive calibration mode
+            bitOffset: 27
+            bitWidth: 1
       GEN_CTRL:
         description: "FE General Control Register"
         addressOffset: 0x0090
@@ -157,6 +168,16 @@ _add:
           TX:
             description: Transmitter override
             bitOffset: 10
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          RX_CLOCK:
+            description: Receive clock override
+            bitOffset: 14
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          TX_CLOCK:
+            description: Transmit clock override
+            bitOffset: 16
             bitWidth: 2
             writeConstraint: [0, 3]
           BUSY:

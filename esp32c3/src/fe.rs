@@ -4,21 +4,23 @@
 pub struct RegisterBlock {
     _reserved0: [u8; 0x48],
     pwdet_ctrl: PWDET_CTRL,
-    _reserved1: [u8; 0x44],
+    _reserved1: [u8; 0x30],
+    rx_cfg: RX_CFG,
+    _reserved2: [u8; 0x10],
     gen_ctrl: GEN_CTRL,
-    _reserved2: [u8; 0x73],
+    _reserved3: [u8; 0x73],
     pbus_ctrl: PBUS_CTRL,
-    _reserved3: [u8; 0x04],
+    _reserved4: [u8; 0x04],
     pa_ctrl: PA_CTRL,
     rf_gate: RF_GATE,
-    _reserved5: [u8; 0x04],
+    _reserved6: [u8; 0x04],
     pbus_rd: [PBUS_RD; 4],
-    _reserved6: [u8; 0x18],
+    _reserved7: [u8; 0x18],
     iq_mode: IQ_MODE,
     iq_ctrl: IQ_CTRL,
-    _reserved8: [u8; 0x14],
+    _reserved9: [u8; 0x14],
     iq_sum: [IQ_SUM; 3],
-    _reserved9: [u8; 0x0c],
+    _reserved10: [u8; 0x0c],
     iq_status: IQ_STATUS,
 }
 impl RegisterBlock {
@@ -26,6 +28,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn pwdet_ctrl(&self) -> &PWDET_CTRL {
         &self.pwdet_ctrl
+    }
+    #[doc = "0x7c - Receiver calibration configuration"]
+    #[inline(always)]
+    pub const fn rx_cfg(&self) -> &RX_CFG {
+        &self.rx_cfg
     }
     #[doc = "0x90 - FE General Control Register"]
     #[inline(always)]
@@ -89,6 +96,10 @@ impl RegisterBlock {
 pub type PWDET_CTRL = crate::Reg<pwdet_ctrl::PWDET_CTRL_SPEC>;
 #[doc = "Power detector control"]
 pub mod pwdet_ctrl;
+#[doc = "RX_CFG (rw) register accessor: Receiver calibration configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_cfg`] module"]
+pub type RX_CFG = crate::Reg<rx_cfg::RX_CFG_SPEC>;
+#[doc = "Receiver calibration configuration"]
+pub mod rx_cfg;
 #[doc = "GEN_CTRL (rw) register accessor: FE General Control Register\n\nYou can [`read`](crate::Reg::read) this register and get [`gen_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gen_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gen_ctrl`] module"]
 pub type GEN_CTRL = crate::Reg<gen_ctrl::GEN_CTRL_SPEC>;
 #[doc = "FE General Control Register"]
