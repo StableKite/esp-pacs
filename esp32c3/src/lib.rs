@@ -566,6 +566,15 @@ impl core::fmt::Debug for UART1 {
 }
 #[doc = "UART (Universal Asynchronous Receiver-Transmitter) Controller 1"]
 pub use self::uart0 as uart1;
+#[doc = "Bluetooth baseband"]
+pub type BTBB = crate::Periph<btbb::RegisterBlock, 0x6001_1000>;
+impl core::fmt::Debug for BTBB {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("BTBB").finish()
+    }
+}
+#[doc = "Bluetooth baseband"]
+pub mod btbb;
 #[doc = "Universal Host Controller Interface 0"]
 pub type UHCI0 = crate::Periph<uhci0::RegisterBlock, 0x6001_4000>;
 impl core::fmt::Debug for UHCI0 {

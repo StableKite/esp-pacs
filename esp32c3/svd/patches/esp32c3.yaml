@@ -694,6 +694,62 @@ _add:
             bitOffset: 0
             bitWidth: 9
             writeConstraint: [0, 511]
+  BTBB:
+    description: Bluetooth baseband
+    baseAddress: 0x60011000
+    groupName: BTBB
+    addressBlock:
+      offset: 0x0
+      size: 0x86c
+      usage: registers
+    registers:
+      RX_CONFIG:
+        description: Receiver configuration
+        addressOffset: 0x8
+        size: 32
+        access: read-write
+        fields:
+          SETTING:
+            description: Receiver setting
+            bitOffset: 23
+            bitWidth: 6
+            writeConstraint: [0, 63]
+      LINK_CONFIG:
+        description: Bluetooth link configuration
+        addressOffset: 0x4c
+        size: 32
+        access: read-write
+        fields:
+          OPTION2:
+            description: Link configuration bit 2
+            bitOffset: 2
+            bitWidth: 1
+      RX_TIMING:
+        description: Receiver timing configuration
+        addressOffset: 0x50
+        size: 32
+        access: read-write
+        fields:
+          DELAY:
+            description: Receiver delay
+            bitOffset: 0
+            bitWidth: 11
+            writeConstraint: [0, 2047]
+      CCA_CONFIG:
+        description: Bluetooth clear channel assessment
+        addressOffset: 0x868
+        size: 32
+        access: read-write
+        fields:
+          OPTION5:
+            description: CCA configuration bit 5
+            bitOffset: 5
+            bitWidth: 1
+          MODE:
+            description: CCA configuration bits 11 through 13
+            bitOffset: 11
+            bitWidth: 3
+            writeConstraint: [0, 7]
   NRX:
     description: NRX Peripheral
     baseAddress: 0x6001CC00
@@ -1502,6 +1558,22 @@ RTC_CNTL:
   _include: ../../../common_patches/int_strip.yaml
 
 APB_CTRL:
+  WIFI_BB_CFG_2:
+    _add:
+      BT_RX_LOW:
+        description: Bluetooth RX low control bits
+        bitOffset: 0
+        bitWidth: 2
+        writeConstraint: [0, 3]
+      BT_RX_OPTION:
+        description: Bluetooth RX option
+        bitOffset: 3
+        bitWidth: 1
+      BT_RX_HIGH:
+        description: Bluetooth RX high control bits
+        bitOffset: 16
+        bitWidth: 4
+        writeConstraint: [0, 15]
   PERI_BACKUP_INT_RAW:
     _strip: PERI_BACKUP_
     _strip_end: _INT_RAW
