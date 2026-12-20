@@ -26,6 +26,18 @@ _add:
                 dimIncrement: 4
                 addressOffset: 0x100
                 access: read-write
+            RX_DMA_END:
+                description: Upper limit of the receive DMA memory window
+                addressOffset: 0xc5c
+                access: read-write
+            RX_DMA_START:
+                description: Lower limit of the receive DMA memory window
+                addressOffset: 0xc60
+                access: read-write
+            RX_DMA_REGION:
+                description: High address bits of the receive DMA memory window
+                addressOffset: 0xc64
+                access: read-write
             BT_RX_CONFIG:
                 description: Shared MAC configuration for Bluetooth reception
                 addressOffset: 0xc18

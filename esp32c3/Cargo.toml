@@ -19,6 +19,7 @@ categories = [
 ]
 include = [
     "src/**",
+    "wifi_rx.rs",
     "build.rs",
     "device.x"
 ]

@@ -319,6 +319,13 @@ fn generate_package(workspace: &Path, chip: &Chip) -> Result<()> {
     )?;
 
     format(&path, chip)?;
+    if matches!(chip, Chip::Esp32c3) {
+        let mut lib = fs::OpenOptions::new()
+            .append(true)
+            .open(path.join("src/lib.rs"))?;
+        writeln!(lib, "#[path = \"../wifi_rx.rs\"]")?;
+        writeln!(lib, "pub mod wifi_rx;")?;
+    }
 
     Ok(())
 }

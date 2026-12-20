@@ -611,3 +611,5 @@ impl core::fmt::Debug for XTS_AES {
 }
 #[doc = "XTS-AES-128 Flash Encryption"]
 pub mod xts_aes;
+#[path = "../wifi_rx.rs"]
+pub mod wifi_rx;

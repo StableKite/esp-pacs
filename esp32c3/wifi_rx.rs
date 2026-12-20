@@ -1,0 +1,108 @@
+//! A Wi-Fi RX list can refer only to static slots in C3 data RAM.
+//! No address from the caller is written to a DMA register.
+#![forbid(unsafe_code)]
+
+use core::sync::atomic::{fence, AtomicU32, Ordering};
+
+use crate::wifi::{rx_dma_end, rx_dma_list::rx_descr_base, rx_dma_region, rx_dma_start};
+
+const BASE: usize = 0x3fc8_0000;
+const END: usize = 0x3fce_0000;
+const LIMIT: u32 = 4092;
+const GUARD: u32 = 0x57c3_a56c;
+
+/// One descriptor and its private receive buffer. Keep the last word as a
+/// guard.
+#[repr(C, align(16))]
+pub struct Slot {
+    flags: AtomicU32,
+    data: AtomicU32,
+    next: AtomicU32,
+    guard: AtomicU32,
+    page: [AtomicU32; 1024],
+}
+
+impl Slot {
+    /// Move storage into the slot. The descriptor cannot outlive its buffer.
+    pub const fn new(page: [AtomicU32; 1024]) -> Self {
+        Self {
+            flags: AtomicU32::new(0),
+            data: AtomicU32::new(0),
+            next: AtomicU32::new(0),
+            guard: AtomicU32::new(0),
+            page,
+        }
+    }
+
+    /// The caller can inspect the descriptor but cannot change its pointers.
+    pub fn descriptor(&self) -> [u32; 3] {
+        [&self.flags, &self.data, &self.next].map(|v| v.load(Ordering::Acquire))
+    }
+
+    /// Inspect a payload word after RX has stopped.
+    pub fn word(&self, index: usize) -> Option<u32> {
+        self.page[..1023]
+            .get(index)
+            .map(|w| w.load(Ordering::Acquire))
+    }
+
+    pub fn guards_intact(&self) -> bool {
+        self.guard.load(Ordering::Acquire) == GUARD
+            && self.page[1023].load(Ordering::Acquire) == GUARD
+    }
+
+    fn prepare(&self, next: u32) {
+        self.guard.store(GUARD, Ordering::Relaxed);
+        self.page[1023].store(GUARD, Ordering::Relaxed);
+        self.data
+            .store(self.page.as_ptr() as u32, Ordering::Relaxed);
+        self.next.store(next, Ordering::Relaxed);
+        self.flags.store((1 << 31) | LIMIT, Ordering::Release);
+    }
+}
+
+impl rx_descr_base::W {
+    /// With RX stopped, prepare a null-terminated list, then publish its head.
+    /// A rejected list leaves a zero base. No buffer is borrowed from the
+    /// stack.
+    pub fn slots(&mut self, list: &'static [Slot]) -> &mut Self {
+        self.bits = 0;
+        let base = list.as_ptr() as usize;
+        if list.is_empty()
+            || !(BASE..END).contains(&base)
+            || core::mem::size_of_val(list) > END - base
+        {
+            return self;
+        }
+        let mut next = 0;
+        for slot in list.iter().rev() {
+            slot.prepare(next);
+            next = slot as *const Slot as u32;
+        }
+        fence(Ordering::SeqCst);
+        self.bits = next;
+        self
+    }
+}
+
+macro_rules! window {
+    ($register:ident, $mask:expr, $value:expr) => {
+        impl $register::W {
+            /// Select the C3 DRAM window while preserving the other fields.
+            pub fn dram(&mut self) -> &mut Self {
+                self.bits = (self.bits & !$mask) | ($value & $mask);
+                self
+            }
+
+            /// Restore the field from a prior read of the same register.
+            pub fn restore(&mut self, saved: &$register::R) -> &mut Self {
+                self.bits = (self.bits & !$mask) | (saved.bits() & $mask);
+                self
+            }
+        }
+    };
+}
+
+window!(rx_dma_region, 0xfff0_0000, BASE as u32);
+window!(rx_dma_start, 0x000f_ffff, BASE as u32);
+window!(rx_dma_end, 0x000f_ffff, END as u32);

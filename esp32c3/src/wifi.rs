@@ -16,54 +16,58 @@ pub struct RegisterBlock {
     bt_rx_config: BT_RX_CONFIG,
     _reserved7: [u8; 0x20],
     mac_interrupt: MAC_INTERRUPT,
-    _reserved8: [u8; 0x5c],
+    _reserved8: [u8; 0x18],
+    rx_dma_end: RX_DMA_END,
+    rx_dma_start: RX_DMA_START,
+    rx_dma_region: RX_DMA_REGION,
+    _reserved11: [u8; 0x38],
     ctrl: CTRL,
     txq_state: TXQ_STATE,
-    _reserved10: [u8; 0x30],
+    _reserved13: [u8; 0x30],
     tx_slot_config: [TX_SLOT_CONFIG; 5],
-    _reserved11: [u8; 0x04bc],
+    _reserved14: [u8; 0x04bc],
     plcp1: (),
-    _reserved12: [u8; 0x04],
-    tx_pti: (),
-    _reserved13: [u8; 0x04],
-    ht_sig: (),
-    _reserved14: [u8; 0x10],
-    ht_unknown: (),
     _reserved15: [u8; 0x04],
-    plcp2: (),
+    tx_pti: (),
     _reserved16: [u8; 0x04],
+    ht_sig: (),
+    _reserved17: [u8; 0x10],
+    ht_unknown: (),
+    _reserved18: [u8; 0x04],
+    plcp2: (),
+    _reserved19: [u8; 0x04],
     duration: (),
-    _reserved17: [u8; 0x08],
-    pmd: (),
-    _reserved18: [u8; 0x0210],
-    crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
-    _reserved19: [u8; 0x0818],
-    mac_time: MAC_TIME,
     _reserved20: [u8; 0x08],
+    pmd: (),
+    _reserved21: [u8; 0x0210],
+    crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
+    _reserved22: [u8; 0x0818],
+    mac_time: MAC_TIME,
+    _reserved23: [u8; 0x08],
     tsf_ctrl: TSF_CTRL,
     tsf_load_low: TSF_LOAD_LOW,
     tsf_load_high: TSF_LOAD_HIGH,
     tsf_time_low: TSF_TIME_LOW,
     tsf_time_high: TSF_TIME_HIGH,
     tbtt_start: TBTT_START,
-    _reserved26: [u8; 0x04],
-    tsf_cfg: (),
-    _reserved27: [u8; 0x08],
-    tbtt_cfg: (),
-    _reserved28: [u8; 0x2c],
-    tsf_timer_cfg: (),
     _reserved29: [u8; 0x04],
+    tsf_cfg: (),
+    _reserved30: [u8; 0x08],
+    tbtt_cfg: (),
+    _reserved31: [u8; 0x2c],
+    tsf_timer_cfg: (),
+    _reserved32: [u8; 0x04],
     tsf_timer_target: (),
-    _reserved30: [u8; 0x24],
+    _reserved33: [u8; 0x24],
     coex_config: COEX_CONFIG,
-    _reserved31: [u8; 0x10],
+    _reserved34: [u8; 0x10],
     coex_wait_a: COEX_WAIT_A,
     coex_wait_b: COEX_WAIT_B,
-    _reserved33: [u8; 0x60],
+    _reserved36: [u8; 0x60],
     coex_timer11: COEX_TIMER11,
-    _reserved34: [u8; 0x0c],
+    _reserved37: [u8; 0x0c],
     pwr_int_enable: PWR_INT_ENABLE,
-    _reserved35: [u8; 0x04],
+    _reserved38: [u8; 0x04],
     pwr_interrupt: PWR_INTERRUPT,
 }
 impl RegisterBlock {
@@ -124,6 +128,21 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn mac_interrupt(&self) -> &MAC_INTERRUPT {
         &self.mac_interrupt
+    }
+    #[doc = "0xc5c - Upper limit of the receive DMA memory window"]
+    #[inline(always)]
+    pub const fn rx_dma_end(&self) -> &RX_DMA_END {
+        &self.rx_dma_end
+    }
+    #[doc = "0xc60 - Lower limit of the receive DMA memory window"]
+    #[inline(always)]
+    pub const fn rx_dma_start(&self) -> &RX_DMA_START {
+        &self.rx_dma_start
+    }
+    #[doc = "0xc64 - High address bits of the receive DMA memory window"]
+    #[inline(always)]
+    pub const fn rx_dma_region(&self) -> &RX_DMA_REGION {
+        &self.rx_dma_region
     }
     #[doc = "0xca0 - Exact name and meaning unknown, used for initializing the MAC"]
     #[inline(always)]
@@ -525,6 +544,18 @@ pub use self::crypto_control::CRYPTO_CONTROL;
 #[doc = r"Cluster"]
 #[doc = "Control registers for hardware crypto"]
 pub mod crypto_control;
+#[doc = "RX_DMA_END (rw) register accessor: Upper limit of the receive DMA memory window\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_dma_end::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_dma_end::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_dma_end`] module"]
+pub type RX_DMA_END = crate::Reg<rx_dma_end::RX_DMA_END_SPEC>;
+#[doc = "Upper limit of the receive DMA memory window"]
+pub mod rx_dma_end;
+#[doc = "RX_DMA_START (rw) register accessor: Lower limit of the receive DMA memory window\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_dma_start::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_dma_start::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_dma_start`] module"]
+pub type RX_DMA_START = crate::Reg<rx_dma_start::RX_DMA_START_SPEC>;
+#[doc = "Lower limit of the receive DMA memory window"]
+pub mod rx_dma_start;
+#[doc = "RX_DMA_REGION (rw) register accessor: High address bits of the receive DMA memory window\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_dma_region::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_dma_region::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_dma_region`] module"]
+pub type RX_DMA_REGION = crate::Reg<rx_dma_region::RX_DMA_REGION_SPEC>;
+#[doc = "High address bits of the receive DMA memory window"]
+pub mod rx_dma_region;
 #[doc = "BT_RX_CONFIG (rw) register accessor: Shared MAC configuration for Bluetooth reception\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_rx_config::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_rx_config::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_rx_config`] module"]
 pub type BT_RX_CONFIG = crate::Reg<bt_rx_config::BT_RX_CONFIG_SPEC>;
 #[doc = "Shared MAC configuration for Bluetooth reception"]
