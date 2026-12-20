@@ -46,6 +46,15 @@ impl Slot {
             .map(|w| w.load(Ordering::Acquire))
     }
 
+    /// Clear the payload after the receiver has stopped. Leave both guards
+    /// and all descriptor fields untouched.
+    pub fn clear_payload(&self) {
+        for word in &self.page[..1023] {
+            word.store(0, Ordering::Relaxed);
+        }
+        fence(Ordering::Release);
+    }
+
     pub fn guards_intact(&self) -> bool {
         self.guard.load(Ordering::Acquire) == GUARD
             && self.page[1023].load(Ordering::Acquire) == GUARD

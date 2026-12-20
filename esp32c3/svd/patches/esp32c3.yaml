@@ -1215,6 +1215,27 @@ _add:
       size: 0x1a8
       usage: registers
     registers:
+      WIFI_THRESHOLD:
+        description: Wi-Fi AGC threshold
+        addressOffset: 0x1c
+        size: 32
+        access: read-write
+        fields:
+          LEVEL:
+            description: Wi-Fi AGC threshold at bit 16
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      WIFI_SYNC:
+        description: Wi-Fi AGC control
+        addressOffset: 0x38
+        size: 32
+        access: read-write
+        fields:
+          SYNC:
+            description: Wi-Fi AGC control at bit 7
+            bitOffset: 7
+            bitWidth: 1
       RESTART_CTRL:
         description: Receiver restart ctrl
         addressOffset: 0x58
@@ -1257,6 +1278,10 @@ _add:
         size: 32
         access: read-write
         fields:
+          WIFI_DISABLE:
+            description: Disable Wi-Fi AGC
+            bitOffset: 0
+            bitWidth: 1
           CONFIG_1:
             description: target control at bit 1
             bitOffset: 1

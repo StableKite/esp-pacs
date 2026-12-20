@@ -2,6 +2,10 @@
 pub type R = crate::R<TARGET_SPEC>;
 #[doc = "Register `TARGET` writer"]
 pub type W = crate::W<TARGET_SPEC>;
+#[doc = "Field `WIFI_DISABLE` reader - Disable Wi-Fi AGC"]
+pub type WIFI_DISABLE_R = crate::BitReader;
+#[doc = "Field `WIFI_DISABLE` writer - Disable Wi-Fi AGC"]
+pub type WIFI_DISABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `CONFIG_1` reader - target control at bit 1"]
 pub type CONFIG_1_R = crate::FieldReader;
 #[doc = "Field `CONFIG_1` writer - target control at bit 1"]
@@ -19,6 +23,11 @@ pub type CONFIG_29_R = crate::FieldReader;
 #[doc = "Field `CONFIG_29` writer - target control at bit 29"]
 pub type CONFIG_29_W<'a, REG> = crate::FieldWriter<'a, REG, 3, u8, crate::Safe>;
 impl R {
+    #[doc = "Bit 0 - Disable Wi-Fi AGC"]
+    #[inline(always)]
+    pub fn wifi_disable(&self) -> WIFI_DISABLE_R {
+        WIFI_DISABLE_R::new((self.bits & 1) != 0)
+    }
     #[doc = "Bits 1:5 - target control at bit 1"]
     #[inline(always)]
     pub fn config_1(&self) -> CONFIG_1_R {
@@ -44,6 +53,7 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("TARGET")
+            .field("wifi_disable", &self.wifi_disable())
             .field("config_1", &self.config_1())
             .field("coex_config", &self.coex_config())
             .field("config_8", &self.config_8())
@@ -52,6 +62,11 @@ impl core::fmt::Debug for R {
     }
 }
 impl W {
+    #[doc = "Bit 0 - Disable Wi-Fi AGC"]
+    #[inline(always)]
+    pub fn wifi_disable(&mut self) -> WIFI_DISABLE_W<'_, TARGET_SPEC> {
+        WIFI_DISABLE_W::new(self, 0)
+    }
     #[doc = "Bits 1:5 - target control at bit 1"]
     #[inline(always)]
     pub fn config_1(&mut self) -> CONFIG_1_W<'_, TARGET_SPEC> {

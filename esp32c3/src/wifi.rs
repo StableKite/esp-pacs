@@ -6,68 +6,74 @@ pub struct RegisterBlock {
     _reserved1: [u8; 0x04],
     rx_ctrl: RX_CTRL,
     rx_dma_list: RX_DMA_LIST,
-    _reserved3: [u8; 0x44],
+    _reserved3: [u8; 0x08],
+    rx_options: RX_OPTIONS,
+    _reserved4: [u8; 0x38],
     filter_control: [FILTER_CONTROL; 4],
-    _reserved4: [u8; 0x18],
+    _reserved5: [u8; 0x18],
     rx_ctrl_filter: [RX_CTRL_FILTER; 4],
-    _reserved5: [u8; 0x06f0],
+    _reserved6: [u8; 0x06f0],
     crypto_control: CRYPTO_CONTROL,
-    _reserved6: [u8; 0x0400],
+    _reserved7: [u8; 0x0400],
     bt_rx_config: BT_RX_CONFIG,
-    _reserved7: [u8; 0x20],
+    _reserved8: [u8; 0x20],
     mac_interrupt: MAC_INTERRUPT,
-    _reserved8: [u8; 0x18],
+    _reserved9: [u8; 0x18],
     rx_dma_end: RX_DMA_END,
     rx_dma_start: RX_DMA_START,
     rx_dma_region: RX_DMA_REGION,
-    _reserved11: [u8; 0x38],
+    _reserved12: [u8; 0x04],
+    rx_timing: RX_TIMING,
+    _reserved13: [u8; 0x30],
     ctrl: CTRL,
     txq_state: TXQ_STATE,
-    _reserved13: [u8; 0x30],
+    _reserved15: [u8; 0x30],
     tx_slot_config: [TX_SLOT_CONFIG; 5],
-    _reserved14: [u8; 0x04bc],
+    _reserved16: [u8; 0x08],
+    mac_start: MAC_START,
+    _reserved17: [u8; 0x04b0],
     plcp1: (),
-    _reserved15: [u8; 0x04],
-    tx_pti: (),
-    _reserved16: [u8; 0x04],
-    ht_sig: (),
-    _reserved17: [u8; 0x10],
-    ht_unknown: (),
     _reserved18: [u8; 0x04],
-    plcp2: (),
+    tx_pti: (),
     _reserved19: [u8; 0x04],
+    ht_sig: (),
+    _reserved20: [u8; 0x10],
+    ht_unknown: (),
+    _reserved21: [u8; 0x04],
+    plcp2: (),
+    _reserved22: [u8; 0x04],
     duration: (),
-    _reserved20: [u8; 0x08],
-    pmd: (),
-    _reserved21: [u8; 0x0210],
-    crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
-    _reserved22: [u8; 0x0818],
-    mac_time: MAC_TIME,
     _reserved23: [u8; 0x08],
+    pmd: (),
+    _reserved24: [u8; 0x0210],
+    crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
+    _reserved25: [u8; 0x0818],
+    mac_time: MAC_TIME,
+    _reserved26: [u8; 0x08],
     tsf_ctrl: TSF_CTRL,
     tsf_load_low: TSF_LOAD_LOW,
     tsf_load_high: TSF_LOAD_HIGH,
     tsf_time_low: TSF_TIME_LOW,
     tsf_time_high: TSF_TIME_HIGH,
     tbtt_start: TBTT_START,
-    _reserved29: [u8; 0x04],
-    tsf_cfg: (),
-    _reserved30: [u8; 0x08],
-    tbtt_cfg: (),
-    _reserved31: [u8; 0x2c],
-    tsf_timer_cfg: (),
     _reserved32: [u8; 0x04],
+    tsf_cfg: (),
+    _reserved33: [u8; 0x08],
+    tbtt_cfg: (),
+    _reserved34: [u8; 0x2c],
+    tsf_timer_cfg: (),
+    _reserved35: [u8; 0x04],
     tsf_timer_target: (),
-    _reserved33: [u8; 0x24],
+    _reserved36: [u8; 0x24],
     coex_config: COEX_CONFIG,
-    _reserved34: [u8; 0x10],
+    _reserved37: [u8; 0x10],
     coex_wait_a: COEX_WAIT_A,
     coex_wait_b: COEX_WAIT_B,
-    _reserved36: [u8; 0x60],
+    _reserved39: [u8; 0x60],
     coex_timer11: COEX_TIMER11,
-    _reserved37: [u8; 0x0c],
+    _reserved40: [u8; 0x0c],
     pwr_int_enable: PWR_INT_ENABLE,
-    _reserved38: [u8; 0x04],
+    _reserved41: [u8; 0x04],
     pwr_interrupt: PWR_INTERRUPT,
 }
 impl RegisterBlock {
@@ -91,6 +97,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn rx_dma_list(&self) -> &RX_DMA_LIST {
         &self.rx_dma_list
+    }
+    #[doc = "0x9c - Receive configuration"]
+    #[inline(always)]
+    pub const fn rx_options(&self) -> &RX_OPTIONS {
+        &self.rx_options
     }
     #[doc = "0xd8..0xe8 - Controls the RX filter for an interface"]
     #[inline(always)]
@@ -144,7 +155,12 @@ impl RegisterBlock {
     pub const fn rx_dma_region(&self) -> &RX_DMA_REGION {
         &self.rx_dma_region
     }
-    #[doc = "0xca0 - Exact name and meaning unknown, used for initializing the MAC"]
+    #[doc = "0xc6c - MAC timing configuration"]
+    #[inline(always)]
+    pub const fn rx_timing(&self) -> &RX_TIMING {
+        &self.rx_timing
+    }
+    #[doc = "0xca0 - MAC startup control"]
     #[inline(always)]
     pub const fn ctrl(&self) -> &CTRL {
         &self.ctrl
@@ -164,6 +180,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub fn tx_slot_config_iter(&self) -> impl Iterator<Item = &TX_SLOT_CONFIG> {
         self.tx_slot_config.iter()
+    }
+    #[doc = "0xd14 - MAC startup"]
+    #[inline(always)]
+    pub const fn mac_start(&self) -> &MAC_START {
+        &self.mac_start
     }
     #[doc = "0x11c8..0x11dc - PLCP1"]
     #[inline(always)]
@@ -565,9 +586,21 @@ pub use self::mac_interrupt::MAC_INTERRUPT;
 #[doc = r"Cluster"]
 #[doc = "Status and clear for the WIFI_MAC interrupt"]
 pub mod mac_interrupt;
-#[doc = "CTRL (rw) register accessor: Exact name and meaning unknown, used for initializing the MAC\n\nYou can [`read`](crate::Reg::read) this register and get [`ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl`] module"]
+#[doc = "MAC_START (rw) register accessor: MAC startup\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_start::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_start::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_start`] module"]
+pub type MAC_START = crate::Reg<mac_start::MAC_START_SPEC>;
+#[doc = "MAC startup"]
+pub mod mac_start;
+#[doc = "RX_OPTIONS (rw) register accessor: Receive configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_options::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_options::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_options`] module"]
+pub type RX_OPTIONS = crate::Reg<rx_options::RX_OPTIONS_SPEC>;
+#[doc = "Receive configuration"]
+pub mod rx_options;
+#[doc = "RX_TIMING (rw) register accessor: MAC timing configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_timing::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_timing::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_timing`] module"]
+pub type RX_TIMING = crate::Reg<rx_timing::RX_TIMING_SPEC>;
+#[doc = "MAC timing configuration"]
+pub mod rx_timing;
+#[doc = "CTRL (rw) register accessor: MAC startup control\n\nYou can [`read`](crate::Reg::read) this register and get [`ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@ctrl`] module"]
 pub type CTRL = crate::Reg<ctrl::CTRL_SPEC>;
-#[doc = "Exact name and meaning unknown, used for initializing the MAC"]
+#[doc = "MAC startup control"]
 pub mod ctrl;
 #[doc = "State of transmission queues"]
 pub use self::txq_state::TXQ_STATE;

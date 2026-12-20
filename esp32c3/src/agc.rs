@@ -2,32 +2,46 @@
 #[cfg_attr(feature = "impl-register-debug", derive(Debug))]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x2c],
+    _reserved0: [u8; 0x1c],
+    wifi_threshold: WIFI_THRESHOLD,
+    _reserved1: [u8; 0x0c],
     gain_index: GAIN_INDEX,
-    _reserved1: [u8; 0x28],
+    _reserved2: [u8; 0x08],
+    wifi_sync: WIFI_SYNC,
+    _reserved3: [u8; 0x1c],
     restart_ctrl: RESTART_CTRL,
-    _reserved2: [u8; 0x20],
+    _reserved4: [u8; 0x20],
     detect: DETECT,
     target: TARGET,
     restart: RESTART,
-    _reserved5: [u8; 0x08],
+    _reserved7: [u8; 0x08],
     restart_limit: RESTART_LIMIT,
     gain_ctrl: GAIN_CTRL,
-    _reserved7: [u8; 0x0c],
+    _reserved9: [u8; 0x0c],
     gain_table: GAIN_TABLE,
-    _reserved8: [u8; 0x28],
+    _reserved10: [u8; 0x28],
     gain_ref: GAIN_REF,
-    _reserved9: [u8; 0x70],
+    _reserved11: [u8; 0x70],
     window: WINDOW,
-    _reserved10: [u8; 0x58],
+    _reserved12: [u8; 0x58],
     rssi: RSSI,
     peak: PEAK,
 }
 impl RegisterBlock {
+    #[doc = "0x1c - Wi-Fi AGC threshold"]
+    #[inline(always)]
+    pub const fn wifi_threshold(&self) -> &WIFI_THRESHOLD {
+        &self.wifi_threshold
+    }
     #[doc = "0x2c - Receiver gain selection"]
     #[inline(always)]
     pub const fn gain_index(&self) -> &GAIN_INDEX {
         &self.gain_index
+    }
+    #[doc = "0x38 - Wi-Fi AGC control"]
+    #[inline(always)]
+    pub const fn wifi_sync(&self) -> &WIFI_SYNC {
+        &self.wifi_sync
     }
     #[doc = "0x58 - Receiver restart ctrl"]
     #[inline(always)]
@@ -85,6 +99,14 @@ impl RegisterBlock {
         &self.peak
     }
 }
+#[doc = "WIFI_THRESHOLD (rw) register accessor: Wi-Fi AGC threshold\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_threshold::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_threshold::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_threshold`] module"]
+pub type WIFI_THRESHOLD = crate::Reg<wifi_threshold::WIFI_THRESHOLD_SPEC>;
+#[doc = "Wi-Fi AGC threshold"]
+pub mod wifi_threshold;
+#[doc = "WIFI_SYNC (rw) register accessor: Wi-Fi AGC control\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_sync::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_sync::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_sync`] module"]
+pub type WIFI_SYNC = crate::Reg<wifi_sync::WIFI_SYNC_SPEC>;
+#[doc = "Wi-Fi AGC control"]
+pub mod wifi_sync;
 #[doc = "RESTART_CTRL (rw) register accessor: Receiver restart ctrl\n\nYou can [`read`](crate::Reg::read) this register and get [`restart_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`restart_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@restart_ctrl`] module"]
 pub type RESTART_CTRL = crate::Reg<restart_ctrl::RESTART_CTRL_SPEC>;
 #[doc = "Receiver restart ctrl"]

@@ -48,10 +48,94 @@ _add:
                         description: Bluetooth receive configuration bit 31
                         bitOffset: 31
                         bitWidth: 1
+            MAC_START:
+              description: MAC startup
+              addressOffset: 0xd14
+              size: 32
+              access: read-write
+              fields:
+                READY:
+                  description: MAC startup at bit 0
+                  bitOffset: 0
+                  bitWidth: 1
+                  access: read-only
+                REQUEST:
+                  description: MAC startup at bit 1
+                  bitOffset: 1
+                  bitWidth: 1
+            RX_OPTIONS:
+              description: Receive configuration
+              addressOffset: 0x9c
+              size: 32
+              access: read-write
+              fields:
+                OPTION0:
+                  description: Receive configuration at bit 0
+                  bitOffset: 0
+                  bitWidth: 8
+                  writeConstraint: [0, 255]
+                OPTION8:
+                  description: Receive configuration at bit 8
+                  bitOffset: 8
+                  bitWidth: 8
+                  writeConstraint: [0, 255]
+                OPTION20:
+                  description: Receive configuration at bit 20
+                  bitOffset: 20
+                  bitWidth: 1
+                OPTION27:
+                  description: Receive configuration at bit 27
+                  bitOffset: 27
+                  bitWidth: 1
+            RX_TIMING:
+              description: MAC timing configuration
+              addressOffset: 0xc6c
+              size: 32
+              access: read-write
+              fields:
+                OPTION8:
+                  description: MAC timing configuration at bit 8
+                  bitOffset: 8
+                  bitWidth: 1
+                OPTION9:
+                  description: MAC timing configuration at bit 9
+                  bitOffset: 9
+                  bitWidth: 1
+                OPTION13:
+                  description: MAC timing configuration at bit 13
+                  bitOffset: 13
+                  bitWidth: 1
+                OPTION15:
+                  description: MAC timing configuration at bit 15
+                  bitOffset: 15
+                  bitWidth: 1
+                OPTION23:
+                  description: MAC timing configuration at bit 23
+                  bitOffset: 23
+                  bitWidth: 1
+                OPTION28:
+                  description: MAC timing configuration at bit 28
+                  bitOffset: 28
+                  bitWidth: 1
+                OPTION31:
+                  description: MAC timing configuration at bit 31
+                  bitOffset: 31
+                  bitWidth: 1
             CTRL:
-                description: Exact name and meaning unknown, used for initializing the MAC
-                addressOffset: 0xca0
-                access: read-write
+              description: MAC startup control
+              addressOffset: 0xca0
+              size: 32
+              access: read-write
+              fields:
+                STOP12:
+                  description: MAC startup control at bit 12
+                  bitOffset: 12
+                  bitWidth: 1
+                STOP16:
+                  description: MAC startup control at bit 16
+                  bitOffset: 16
+                  bitWidth: 8
+                  writeConstraint: [0, 255]
             PLCP1%s:
                 dim: 5
                 dimIncrement: 0x4c
