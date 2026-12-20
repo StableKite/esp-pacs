@@ -2,26 +2,33 @@
 #[cfg_attr(feature = "impl-register-debug", derive(Debug))]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x58],
+    _reserved0: [u8; 0x2c],
+    gain_index: GAIN_INDEX,
+    _reserved1: [u8; 0x28],
     restart_ctrl: RESTART_CTRL,
-    _reserved1: [u8; 0x20],
+    _reserved2: [u8; 0x20],
     detect: DETECT,
     target: TARGET,
     restart: RESTART,
-    _reserved4: [u8; 0x08],
+    _reserved5: [u8; 0x08],
     restart_limit: RESTART_LIMIT,
     gain_ctrl: GAIN_CTRL,
-    _reserved6: [u8; 0x0c],
+    _reserved7: [u8; 0x0c],
     gain_table: GAIN_TABLE,
-    _reserved7: [u8; 0x28],
+    _reserved8: [u8; 0x28],
     gain_ref: GAIN_REF,
-    _reserved8: [u8; 0x70],
+    _reserved9: [u8; 0x70],
     window: WINDOW,
-    _reserved9: [u8; 0x58],
+    _reserved10: [u8; 0x58],
     rssi: RSSI,
     peak: PEAK,
 }
 impl RegisterBlock {
+    #[doc = "0x2c - Receiver gain selection"]
+    #[inline(always)]
+    pub const fn gain_index(&self) -> &GAIN_INDEX {
+        &self.gain_index
+    }
     #[doc = "0x58 - Receiver restart ctrl"]
     #[inline(always)]
     pub const fn restart_ctrl(&self) -> &RESTART_CTRL {
@@ -86,6 +93,10 @@ pub mod restart_ctrl;
 pub type DETECT = crate::Reg<detect::DETECT_SPEC>;
 #[doc = "Receiver detect"]
 pub mod detect;
+#[doc = "GAIN_INDEX (rw) register accessor: Receiver gain selection\n\nYou can [`read`](crate::Reg::read) this register and get [`gain_index::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gain_index::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gain_index`] module"]
+pub type GAIN_INDEX = crate::Reg<gain_index::GAIN_INDEX_SPEC>;
+#[doc = "Receiver gain selection"]
+pub mod gain_index;
 #[doc = "TARGET (rw) register accessor: Receiver target\n\nYou can [`read`](crate::Reg::read) this register and get [`target::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`target::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@target`] module"]
 pub type TARGET = crate::Reg<target::TARGET_SPEC>;
 #[doc = "Receiver target"]

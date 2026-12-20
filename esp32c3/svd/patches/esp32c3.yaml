@@ -1231,6 +1231,21 @@ _add:
             bitOffset: 16
             bitWidth: 12
             writeConstraint: [0, 4095]
+      GAIN_INDEX:
+        description: Receiver gain selection
+        addressOffset: 0x2c
+        size: 32
+        access: read-write
+        fields:
+          FORCE:
+            description: Override gain index
+            bitOffset: 23
+            bitWidth: 1
+          INDEX:
+            description: Forced gain index
+            bitOffset: 24
+            bitWidth: 8
+            writeConstraint: [0, 255]
       TARGET:
         description: Receiver target
         addressOffset: 0x80
@@ -1437,6 +1452,83 @@ _add:
             bitOffset: 22
             bitWidth: 4
             writeConstraint: [0, 15]
+      MEM_CTRL:
+        description: Gain and parallel bus memory access
+        addressOffset: 0xc8
+        size: 32
+        access: read-write
+        fields:
+          BYTE_EN:
+            description: Gain memory byte enables
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          INDEX:
+            description: Table address
+            bitOffset: 8
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          GAIN_WR:
+            description: Write gain entry
+            bitOffset: 16
+            bitWidth: 1
+          PBUS_WR:
+            description: Write parallel bus command
+            bitOffset: 17
+            bitWidth: 1
+      MEM_DATA:
+        description: Gain and parallel bus memory write data
+        addressOffset: 0xcc
+        size: 32
+        access: read-write
+        fields:
+          VALUE:
+            description: Data word
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
+      MEM_STATUS%s:
+        dim: 4
+        dimIncrement: 0x4
+        name: MEM_STATUS%s
+        description: Front end memory status
+        addressOffset: 0xd0
+        size: 32
+        access: read-only
+        fields:
+          VALUE:
+            description: Status word
+            bitOffset: 0
+            bitWidth: 32
+      PBUS_RANGE%s:
+        dim: 6
+        dimIncrement: 0x4
+        name: PBUS_RANGE%s
+        description: Parallel bus sequence boundaries
+        addressOffset: 0xe0
+        size: 32
+        access: read-write
+        fields:
+          ON_START:
+            description: First enable command
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          ON_END:
+            description: Last enable command
+            bitOffset: 8
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          OFF_START:
+            description: First disable command
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          OFF_END:
+            description: Last disable command
+            bitOffset: 24
+            bitWidth: 8
+            writeConstraint: [0, 255]
       BT_RX:
         description: Bluetooth receiver front end
         addressOffset: 0xfc

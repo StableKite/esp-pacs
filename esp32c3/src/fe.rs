@@ -9,21 +9,26 @@ pub struct RegisterBlock {
     _reserved2: [u8; 0x0c],
     path_reset: PATH_RESET,
     gen_ctrl: GEN_CTRL,
-    _reserved4: [u8; 0x6b],
+    _reserved4: [u8; 0x37],
+    mem_ctrl: MEM_CTRL,
+    mem_data: MEM_DATA,
+    mem_status: [MEM_STATUS; 4],
+    pbus_range: [PBUS_RANGE; 6],
+    _reserved8: [u8; 0x04],
     bt_rx: BT_RX,
     bt_filter: BT_FILTER,
     pbus_ctrl: PBUS_CTRL,
-    _reserved7: [u8; 0x04],
+    _reserved11: [u8; 0x04],
     pa_ctrl: PA_CTRL,
     rf_gate: RF_GATE,
-    _reserved9: [u8; 0x04],
+    _reserved13: [u8; 0x04],
     pbus_rd: [PBUS_RD; 4],
-    _reserved10: [u8; 0x18],
+    _reserved14: [u8; 0x18],
     iq_mode: IQ_MODE,
     iq_ctrl: IQ_CTRL,
-    _reserved12: [u8; 0x14],
+    _reserved16: [u8; 0x14],
     iq_sum: [IQ_SUM; 3],
-    _reserved13: [u8; 0x0c],
+    _reserved17: [u8; 0x0c],
     iq_status: IQ_STATUS,
 }
 impl RegisterBlock {
@@ -46,6 +51,38 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn gen_ctrl(&self) -> &GEN_CTRL {
         &self.gen_ctrl
+    }
+    #[doc = "0xc8 - Gain and parallel bus memory access"]
+    #[inline(always)]
+    pub const fn mem_ctrl(&self) -> &MEM_CTRL {
+        &self.mem_ctrl
+    }
+    #[doc = "0xcc - Gain and parallel bus memory write data"]
+    #[inline(always)]
+    pub const fn mem_data(&self) -> &MEM_DATA {
+        &self.mem_data
+    }
+    #[doc = "0xd0..0xe0 - Front end memory status"]
+    #[inline(always)]
+    pub const fn mem_status(&self, n: usize) -> &MEM_STATUS {
+        &self.mem_status[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0xd0..0xe0 - Front end memory status"]
+    #[inline(always)]
+    pub fn mem_status_iter(&self) -> impl Iterator<Item = &MEM_STATUS> {
+        self.mem_status.iter()
+    }
+    #[doc = "0xe0..0xf8 - Parallel bus sequence boundaries"]
+    #[inline(always)]
+    pub const fn pbus_range(&self, n: usize) -> &PBUS_RANGE {
+        &self.pbus_range[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0xe0..0xf8 - Parallel bus sequence boundaries"]
+    #[inline(always)]
+    pub fn pbus_range_iter(&self) -> impl Iterator<Item = &PBUS_RANGE> {
+        self.pbus_range.iter()
     }
     #[doc = "0xfc - Bluetooth receiver front end"]
     #[inline(always)]
@@ -114,6 +151,22 @@ impl RegisterBlock {
 pub type BT_FILTER = crate::Reg<bt_filter::BT_FILTER_SPEC>;
 #[doc = "Bluetooth front end filter"]
 pub mod bt_filter;
+#[doc = "MEM_CTRL (rw) register accessor: Gain and parallel bus memory access\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mem_ctrl`] module"]
+pub type MEM_CTRL = crate::Reg<mem_ctrl::MEM_CTRL_SPEC>;
+#[doc = "Gain and parallel bus memory access"]
+pub mod mem_ctrl;
+#[doc = "MEM_DATA (rw) register accessor: Gain and parallel bus memory write data\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_data::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_data::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mem_data`] module"]
+pub type MEM_DATA = crate::Reg<mem_data::MEM_DATA_SPEC>;
+#[doc = "Gain and parallel bus memory write data"]
+pub mod mem_data;
+#[doc = "MEM_STATUS (r) register accessor: Front end memory status\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mem_status`] module"]
+pub type MEM_STATUS = crate::Reg<mem_status::MEM_STATUS_SPEC>;
+#[doc = "Front end memory status"]
+pub mod mem_status;
+#[doc = "PBUS_RANGE (rw) register accessor: Parallel bus sequence boundaries\n\nYou can [`read`](crate::Reg::read) this register and get [`pbus_range::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pbus_range::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pbus_range`] module"]
+pub type PBUS_RANGE = crate::Reg<pbus_range::PBUS_RANGE_SPEC>;
+#[doc = "Parallel bus sequence boundaries"]
+pub mod pbus_range;
 #[doc = "BT_RX (rw) register accessor: Bluetooth receiver front end\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_rx::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_rx::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_rx`] module"]
 pub type BT_RX = crate::Reg<bt_rx::BT_RX_SPEC>;
 #[doc = "Bluetooth receiver front end"]
