@@ -96,6 +96,17 @@ _add:
       size: 0x4
       usage: registers
     registers:
+      PWDET_CTRL:
+        description: Power detector control
+        addressOffset: 0x48
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          PWDET_EN:
+            description: Enable the power detector path
+            bitOffset: 7
+            bitWidth: 1
       GEN_CTRL:
         description: "FE General Control Register"
         addressOffset: 0x0090
@@ -142,7 +153,7 @@ _add:
     baseAddress: 0x6000E000
     addressBlock:
       - offset: 0x0
-        size: 0x4C
+        size: 0xA0
         usage: "Registers"
     registers:
       I2C_CTRL%s:
@@ -280,6 +291,128 @@ _add:
             description: "?"
             bitOffset: 16
             bitWidth: 1
+      SAR_CTRL:
+        description: Modem SAR conversion control and status
+        addressOffset: 0x50
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          MODE:
+            description: Conversion mode
+            bitOffset: 0
+            bitWidth: 1
+          START:
+            description: Trigger a conversion on a rising edge
+            bitOffset: 1
+            bitWidth: 1
+          DIV:
+            description: Conversion timing selection
+            bitOffset: 2
+            bitWidth: 3
+            writeConstraint: [0, 7]
+          ENABLE:
+            description: Conversion enables
+            bitOffset: 6
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          STATE:
+            description: Idle state is seven
+            bitOffset: 24
+            bitWidth: 3
+            access: read-only
+      SAR_TIMING:
+        description: Modem SAR timing
+        addressOffset: 0x54
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          TIMING:
+            description: Conversion timing parameters
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      SAR_WAIT:
+        description: Modem SAR settling parameters
+        addressOffset: 0x58
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          WAIT:
+            description: Settling interval
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          LIMIT:
+            description: Settling limit
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      SAR_PATTERN:
+        description: Modem SAR sequence and software control
+        addressOffset: 0x5c
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          PATTERN:
+            description: Sequence of eight two-bit selections
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          FORCE:
+            description: Force software conversion
+            bitOffset: 19
+            bitWidth: 1
+          AUTO:
+            description: Automatic measurement control
+            bitOffset: 21
+            bitWidth: 1
+          SELECT:
+            description: Select software conversion
+            bitOffset: 23
+            bitWidth: 1
+      SAR_MUX:
+        description: Modem SAR input selection
+        addressOffset: 0x60
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          BG:
+            description: Enable the SAR background path
+            bitOffset: 1
+            bitWidth: 1
+          SOURCE:
+            description: SAR measurement source
+            bitOffset: 3
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          MODE:
+            description: SAR input mode
+            bitOffset: 5
+            bitWidth: 1
+          CONFIG:
+            description: SAR path configuration
+            bitOffset: 8
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      SAR_RESULT%s:
+        dim: 8
+        dimIncrement: 0x4
+        name: SAR_RESULT%s
+        description: Modem SAR conversion samples
+        addressOffset: 0x80
+        size: 32
+        access: read-only
+        resetValue: 0
+        fields:
+          CODE:
+            description: Raw measurement
+            bitOffset: 0
+            bitWidth: 13
 
 
 _modify:
