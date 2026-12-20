@@ -469,7 +469,7 @@ _add:
             bitWidth: 1
           MODE:
             description: Sequence mode
-            bitOffset: 26
+            bitOffset: 29
             bitWidth: 1
           ACTIVE:
             description: Enable RF table operation

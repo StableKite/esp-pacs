@@ -83,10 +83,10 @@ impl R {
     pub fn dis(&self) -> DIS_R {
         DIS_R::new(((self.bits >> 25) & 1) != 0)
     }
-    #[doc = "Bit 26 - Sequence mode"]
+    #[doc = "Bit 29 - Sequence mode"]
     #[inline(always)]
     pub fn mode(&self) -> MODE_R {
-        MODE_R::new(((self.bits >> 26) & 1) != 0)
+        MODE_R::new(((self.bits >> 29) & 1) != 0)
     }
     #[doc = "Bit 30 - Enable RF table operation"]
     #[inline(always)]
@@ -152,10 +152,10 @@ impl W {
     pub fn dis(&mut self) -> DIS_W<'_, FREQ_CTRL_SPEC> {
         DIS_W::new(self, 25)
     }
-    #[doc = "Bit 26 - Sequence mode"]
+    #[doc = "Bit 29 - Sequence mode"]
     #[inline(always)]
     pub fn mode(&mut self) -> MODE_W<'_, FREQ_CTRL_SPEC> {
-        MODE_W::new(self, 26)
+        MODE_W::new(self, 29)
     }
     #[doc = "Bit 30 - Enable RF table operation"]
     #[inline(always)]
