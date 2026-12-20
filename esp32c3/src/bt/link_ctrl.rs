@@ -18,6 +18,10 @@ pub type LINK_MODE_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
 pub type LINK_OPTION_R = crate::BitReader;
 #[doc = "Field `LINK_OPTION` writer - Link layer control option"]
 pub type LINK_OPTION_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `SCAN_ABORT` reader - Request termination of the current scan"]
+pub type SCAN_ABORT_R = crate::BitReader;
+#[doc = "Field `SCAN_ABORT` writer - Request termination of the current scan"]
+pub type SCAN_ABORT_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `SOFT_RESET` reader - Reset link layer, cleared by hardware"]
 pub type SOFT_RESET_R = crate::BitReader;
 #[doc = "Field `SOFT_RESET` writer - Reset link layer, cleared by hardware"]
@@ -43,6 +47,11 @@ impl R {
     pub fn link_option(&self) -> LINK_OPTION_R {
         LINK_OPTION_R::new(((self.bits >> 20) & 1) != 0)
     }
+    #[doc = "Bit 24 - Request termination of the current scan"]
+    #[inline(always)]
+    pub fn scan_abort(&self) -> SCAN_ABORT_R {
+        SCAN_ABORT_R::new(((self.bits >> 24) & 1) != 0)
+    }
     #[doc = "Bit 31 - Reset link layer, cleared by hardware"]
     #[inline(always)]
     pub fn soft_reset(&self) -> SOFT_RESET_R {
@@ -57,6 +66,7 @@ impl core::fmt::Debug for R {
             .field("enable", &self.enable())
             .field("link_mode", &self.link_mode())
             .field("link_option", &self.link_option())
+            .field("scan_abort", &self.scan_abort())
             .field("soft_reset", &self.soft_reset())
             .finish()
     }
@@ -81,6 +91,11 @@ impl W {
     #[inline(always)]
     pub fn link_option(&mut self) -> LINK_OPTION_W<'_, LINK_CTRL_SPEC> {
         LINK_OPTION_W::new(self, 20)
+    }
+    #[doc = "Bit 24 - Request termination of the current scan"]
+    #[inline(always)]
+    pub fn scan_abort(&mut self) -> SCAN_ABORT_W<'_, LINK_CTRL_SPEC> {
+        SCAN_ABORT_W::new(self, 24)
     }
     #[doc = "Bit 31 - Reset link layer, cleared by hardware"]
     #[inline(always)]

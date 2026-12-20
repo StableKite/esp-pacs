@@ -6,6 +6,8 @@ pub type CLK_EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type TX_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `RX` writer - Write one to acknowledge the receive interrupt"]
 pub type RX_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `FRAME_START` writer - Acknowledge event start interrupt"]
+pub type FRAME_START_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `END` writer - Write one to acknowledge the end of event interrupt"]
 pub type END_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `SKIP` writer - Write one to acknowledge the event skip interrupt"]
@@ -35,6 +37,11 @@ impl W {
     #[inline(always)]
     pub fn rx(&mut self) -> RX_W<'_, INT_ACK_SPEC> {
         RX_W::new(self, 2)
+    }
+    #[doc = "Bit 4 - Acknowledge event start interrupt"]
+    #[inline(always)]
+    pub fn frame_start(&mut self) -> FRAME_START_W<'_, INT_ACK_SPEC> {
+        FRAME_START_W::new(self, 4)
     }
     #[doc = "Bit 5 - Write one to acknowledge the end of event interrupt"]
     #[inline(always)]

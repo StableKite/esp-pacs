@@ -14,6 +14,10 @@ pub type TX_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type RX_R = crate::BitReader;
 #[doc = "Field `RX` writer - Enable receive interrupt"]
 pub type RX_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `FRAME_START` reader - Enable event start interrupt"]
+pub type FRAME_START_R = crate::BitReader;
+#[doc = "Field `FRAME_START` writer - Enable event start interrupt"]
+pub type FRAME_START_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `END` reader - Enable end of event interrupt"]
 pub type END_R = crate::BitReader;
 #[doc = "Field `END` writer - Enable end of event interrupt"]
@@ -46,6 +50,11 @@ impl R {
     pub fn rx(&self) -> RX_R {
         RX_R::new(((self.bits >> 2) & 1) != 0)
     }
+    #[doc = "Bit 4 - Enable event start interrupt"]
+    #[inline(always)]
+    pub fn frame_start(&self) -> FRAME_START_R {
+        FRAME_START_R::new(((self.bits >> 4) & 1) != 0)
+    }
     #[doc = "Bit 5 - Enable end of event interrupt"]
     #[inline(always)]
     pub fn end(&self) -> END_R {
@@ -74,6 +83,7 @@ impl core::fmt::Debug for R {
             .field("clk_event", &self.clk_event())
             .field("tx", &self.tx())
             .field("rx", &self.rx())
+            .field("frame_start", &self.frame_start())
             .field("end", &self.end())
             .field("skip", &self.skip())
             .field("error", &self.error())
@@ -96,6 +106,11 @@ impl W {
     #[inline(always)]
     pub fn rx(&mut self) -> RX_W<'_, INT_ENA_SPEC> {
         RX_W::new(self, 2)
+    }
+    #[doc = "Bit 4 - Enable event start interrupt"]
+    #[inline(always)]
+    pub fn frame_start(&mut self) -> FRAME_START_W<'_, INT_ENA_SPEC> {
+        FRAME_START_W::new(self, 4)
     }
     #[doc = "Bit 5 - Enable end of event interrupt"]
     #[inline(always)]

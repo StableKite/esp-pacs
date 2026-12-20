@@ -65,6 +65,10 @@ _add:
             description: Link layer control option
             bitOffset: 20
             bitWidth: 1
+          SCAN_ABORT:
+            description: Request termination of the current scan
+            bitOffset: 24
+            bitWidth: 1
           SOFT_RESET:
             description: Reset link layer, cleared by hardware
             bitOffset: 31
@@ -96,6 +100,10 @@ _add:
           RX:
             description: Enable receive interrupt
             bitOffset: 2
+            bitWidth: 1
+          FRAME_START:
+            description: Enable event start interrupt
+            bitOffset: 4
             bitWidth: 1
           END:
             description: Enable end of event interrupt
@@ -131,6 +139,10 @@ _add:
             description: Pending receive interrupt
             bitOffset: 2
             bitWidth: 1
+          FRAME_START:
+            description: Pending event start interrupt
+            bitOffset: 4
+            bitWidth: 1
           END:
             description: Pending end of event interrupt
             bitOffset: 5
@@ -164,6 +176,10 @@ _add:
           RX:
             description: Write one to acknowledge the receive interrupt
             bitOffset: 2
+            bitWidth: 1
+          FRAME_START:
+            description: Acknowledge event start interrupt
+            bitOffset: 4
             bitWidth: 1
           END:
             description: Write one to acknowledge the end of event interrupt

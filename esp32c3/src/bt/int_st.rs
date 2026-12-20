@@ -6,6 +6,8 @@ pub type CLK_EVENT_R = crate::BitReader;
 pub type TX_R = crate::BitReader;
 #[doc = "Field `RX` reader - Pending receive interrupt"]
 pub type RX_R = crate::BitReader;
+#[doc = "Field `FRAME_START` reader - Pending event start interrupt"]
+pub type FRAME_START_R = crate::BitReader;
 #[doc = "Field `END` reader - Pending end of event interrupt"]
 pub type END_R = crate::BitReader;
 #[doc = "Field `SKIP` reader - Pending event skip interrupt"]
@@ -29,6 +31,11 @@ impl R {
     #[inline(always)]
     pub fn rx(&self) -> RX_R {
         RX_R::new(((self.bits >> 2) & 1) != 0)
+    }
+    #[doc = "Bit 4 - Pending event start interrupt"]
+    #[inline(always)]
+    pub fn frame_start(&self) -> FRAME_START_R {
+        FRAME_START_R::new(((self.bits >> 4) & 1) != 0)
     }
     #[doc = "Bit 5 - Pending end of event interrupt"]
     #[inline(always)]
@@ -58,6 +65,7 @@ impl core::fmt::Debug for R {
             .field("clk_event", &self.clk_event())
             .field("tx", &self.tx())
             .field("rx", &self.rx())
+            .field("frame_start", &self.frame_start())
             .field("end", &self.end())
             .field("skip", &self.skip())
             .field("error", &self.error())
