@@ -83,6 +83,26 @@ impl Slot {
         true
     }
 
+    /// Reuse a completed non-aggregated QoS data frame. The queue must be
+    /// stopped and the previous completion acknowledged before this call.
+    /// The frame length, response policy and sequence control must match.
+    pub fn retry(&'static self, len: usize, sequence_control: u16) -> bool {
+        if self.length().map(|n| n as usize - 4) != Some(len)
+            || len < 26
+            || self.bytes[5].load(Ordering::Acquire) >> 16 != u32::from(sequence_control)
+            || self.bytes[6].load(Ordering::Acquire) & 0x60 != 0
+        {
+            return false;
+        }
+        let first = self.bytes[0].load(Ordering::Acquire);
+        if first & 0xffff != 0x0188 {
+            return false;
+        }
+        self.bytes[0].store(first | (1 << 11), Ordering::Release);
+        fence(Ordering::SeqCst);
+        true
+    }
+
     fn in_ram(&self) -> bool {
         (BASE..=END - core::mem::size_of::<Self>()).contains(&(self as *const Self as usize))
     }
