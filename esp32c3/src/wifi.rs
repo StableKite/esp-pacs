@@ -3,97 +3,103 @@
 #[doc = "Register block"]
 pub struct RegisterBlock {
     filter_bank: [FILTER_BANK; 2],
-    _reserved1: [u8; 0x04],
+    rx_buf_cfg: RX_BUF_CFG,
     rx_ctrl: RX_CTRL,
     rx_dma_list: RX_DMA_LIST,
-    _reserved3: [u8; 0x08],
+    _reserved4: [u8; 0x08],
     rx_options: RX_OPTIONS,
     rx_beacon: RX_BEACON,
-    _reserved5: [u8; 0x04],
+    _reserved6: [u8; 0x04],
     rx_end: RX_END,
-    _reserved6: [u8; 0x2c],
+    _reserved7: [u8; 0x2c],
     filter_control: [FILTER_CONTROL; 4],
     beacon_dump: BEACON_DUMP,
-    _reserved8: [u8; 0x14],
+    _reserved9: [u8; 0x14],
     rx_ctrl_filter: [RX_CTRL_FILTER; 4],
-    _reserved9: [u8; 0x0204],
+    _reserved10: [u8; 0x01a8],
+    rx_stats_ctrl: RX_STATS_CTRL,
+    _reserved11: [u8; 0x04],
+    rx_stats: [RX_STATS; 7],
+    _reserved12: [u8; 0x04],
+    rx_other: RX_OTHER,
+    _reserved13: [u8; 0x30],
     rx_info_e: RX_INFO_E,
     rx_info_d: RX_INFO_D,
     rx_info_c: RX_INFO_C,
-    _reserved12: [u8; 0x04e0],
+    _reserved16: [u8; 0x04e0],
     crypto_control: CRYPTO_CONTROL,
-    _reserved13: [u8; 0x03e8],
+    _reserved17: [u8; 0x03e8],
     mac_control: MAC_CONTROL,
-    _reserved14: [u8; 0x0c],
+    _reserved18: [u8; 0x0c],
     mac_clock: MAC_CLOCK,
-    _reserved15: [u8; 0x04],
+    _reserved19: [u8; 0x04],
     bt_rx_config: BT_RX_CONFIG,
-    _reserved16: [u8; 0x18],
+    _reserved20: [u8; 0x18],
     mac_int_enable: MAC_INT_ENABLE,
-    _reserved17: [u8; 0x04],
+    _reserved21: [u8; 0x04],
     mac_interrupt: MAC_INTERRUPT,
-    _reserved18: [u8; 0x18],
+    _reserved22: [u8; 0x18],
     rx_dma_end: RX_DMA_END,
     rx_dma_start: RX_DMA_START,
     rx_dma_region: RX_DMA_REGION,
-    _reserved21: [u8; 0x04],
+    _reserved25: [u8; 0x04],
     rx_timing: RX_TIMING,
-    _reserved22: [u8; 0x04],
+    _reserved26: [u8; 0x04],
     mac_rx_setup: MAC_RX_SETUP,
     mac_rx_mode: MAC_RX_MODE,
-    _reserved24: [u8; 0x24],
+    _reserved28: [u8; 0x24],
     ctrl: CTRL,
     txq_state: TXQ_STATE,
-    _reserved26: [u8; 0x30],
+    _reserved30: [u8; 0x30],
     tx_slot_config: [TX_SLOT_CONFIG; 5],
-    _reserved27: [u8; 0x08],
+    _reserved31: [u8; 0x08],
     mac_start: MAC_START,
-    _reserved28: [u8; 0x38],
+    _reserved32: [u8; 0x38],
     rx_info_a: RX_INFO_A,
     rx_info_b: RX_INFO_B,
-    _reserved30: [u8; 0x0470],
+    _reserved34: [u8; 0x0470],
     plcp1: (),
-    _reserved31: [u8; 0x04],
-    tx_pti: (),
-    _reserved32: [u8; 0x04],
-    ht_sig: (),
-    _reserved33: [u8; 0x10],
-    ht_unknown: (),
-    _reserved34: [u8; 0x04],
-    plcp2: (),
     _reserved35: [u8; 0x04],
+    tx_pti: (),
+    _reserved36: [u8; 0x04],
+    ht_sig: (),
+    _reserved37: [u8; 0x10],
+    ht_unknown: (),
+    _reserved38: [u8; 0x04],
+    plcp2: (),
+    _reserved39: [u8; 0x04],
     duration: (),
-    _reserved36: [u8; 0x08],
+    _reserved40: [u8; 0x08],
     pmd: (),
-    _reserved37: [u8; 0x0210],
+    _reserved41: [u8; 0x0210],
     crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
-    _reserved38: [u8; 0x0818],
+    _reserved42: [u8; 0x0818],
     mac_time: MAC_TIME,
-    _reserved39: [u8; 0x08],
+    _reserved43: [u8; 0x08],
     tsf_ctrl: TSF_CTRL,
     tsf_load_low: TSF_LOAD_LOW,
     tsf_load_high: TSF_LOAD_HIGH,
     tsf_time_low: TSF_TIME_LOW,
     tsf_time_high: TSF_TIME_HIGH,
     tbtt_start: TBTT_START,
-    _reserved45: [u8; 0x04],
+    _reserved49: [u8; 0x04],
     tsf_cfg: (),
-    _reserved46: [u8; 0x08],
+    _reserved50: [u8; 0x08],
     tbtt_cfg: (),
-    _reserved47: [u8; 0x2c],
+    _reserved51: [u8; 0x2c],
     tsf_timer_cfg: (),
-    _reserved48: [u8; 0x04],
+    _reserved52: [u8; 0x04],
     tsf_timer_target: (),
-    _reserved49: [u8; 0x24],
+    _reserved53: [u8; 0x24],
     coex_config: COEX_CONFIG,
-    _reserved50: [u8; 0x10],
+    _reserved54: [u8; 0x10],
     coex_wait_a: COEX_WAIT_A,
     coex_wait_b: COEX_WAIT_B,
-    _reserved52: [u8; 0x60],
+    _reserved56: [u8; 0x60],
     coex_timer11: COEX_TIMER11,
-    _reserved53: [u8; 0x0c],
+    _reserved57: [u8; 0x0c],
     pwr_int_enable: PWR_INT_ENABLE,
-    _reserved54: [u8; 0x04],
+    _reserved58: [u8; 0x04],
     pwr_interrupt: PWR_INTERRUPT,
 }
 impl RegisterBlock {
@@ -107,6 +113,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub fn filter_bank_iter(&self) -> impl Iterator<Item = &FILTER_BANK> {
         self.filter_bank.iter()
+    }
+    #[doc = "0x80 - Receive buffer configuration"]
+    #[inline(always)]
+    pub const fn rx_buf_cfg(&self) -> &RX_BUF_CFG {
+        &self.rx_buf_cfg
     }
     #[doc = "0x84 - Controls the reception of frames"]
     #[inline(always)]
@@ -159,6 +170,27 @@ impl RegisterBlock {
     #[inline(always)]
     pub fn rx_ctrl_filter_iter(&self) -> impl Iterator<Item = &RX_CTRL_FILTER> {
         self.rx_ctrl_filter.iter()
+    }
+    #[doc = "0x2b8 - MAC configuration at 0x2b8"]
+    #[inline(always)]
+    pub const fn rx_stats_ctrl(&self) -> &RX_STATS_CTRL {
+        &self.rx_stats_ctrl
+    }
+    #[doc = "0x2c0..0x2dc - Receive statistics in hardware order"]
+    #[inline(always)]
+    pub const fn rx_stats(&self, n: usize) -> &RX_STATS {
+        &self.rx_stats[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x2c0..0x2dc - Receive statistics in hardware order"]
+    #[inline(always)]
+    pub fn rx_stats_iter(&self) -> impl Iterator<Item = &RX_STATS> {
+        self.rx_stats.iter()
+    }
+    #[doc = "0x2e0 - Other receive events"]
+    #[inline(always)]
+    pub const fn rx_other(&self) -> &RX_OTHER {
+        &self.rx_other
     }
     #[doc = "0x314 - Receive end information 4"]
     #[inline(always)]
@@ -653,6 +685,22 @@ pub mod rx_beacon;
 pub type RX_END = crate::Reg<rx_end::RX_END_SPEC>;
 #[doc = "Receive end state"]
 pub mod rx_end;
+#[doc = "RX_STATS (r) register accessor: Receive statistics in hardware order\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_stats::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_stats`] module"]
+pub type RX_STATS = crate::Reg<rx_stats::RX_STATS_SPEC>;
+#[doc = "Receive statistics in hardware order"]
+pub mod rx_stats;
+#[doc = "RX_OTHER (r) register accessor: Other receive events\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_other::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_other`] module"]
+pub type RX_OTHER = crate::Reg<rx_other::RX_OTHER_SPEC>;
+#[doc = "Other receive events"]
+pub mod rx_other;
+#[doc = "RX_BUF_CFG (rw) register accessor: Receive buffer configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_buf_cfg::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_buf_cfg::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_buf_cfg`] module"]
+pub type RX_BUF_CFG = crate::Reg<rx_buf_cfg::RX_BUF_CFG_SPEC>;
+#[doc = "Receive buffer configuration"]
+pub mod rx_buf_cfg;
+#[doc = "RX_STATS_CTRL (rw) register accessor: MAC configuration at 0x2b8\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_stats_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_stats_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_stats_ctrl`] module"]
+pub type RX_STATS_CTRL = crate::Reg<rx_stats_ctrl::RX_STATS_CTRL_SPEC>;
+#[doc = "MAC configuration at 0x2b8"]
+pub mod rx_stats_ctrl;
 #[doc = "BEACON_DUMP (rw) register accessor: Beacon delivery control\n\nYou can [`read`](crate::Reg::read) this register and get [`beacon_dump::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`beacon_dump::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@beacon_dump`] module"]
 pub type BEACON_DUMP = crate::Reg<beacon_dump::BEACON_DUMP_SPEC>;
 #[doc = "Beacon delivery control"]

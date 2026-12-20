@@ -42,6 +42,39 @@ _add:
                 addressOffset: 0xa8
                 size: 32
                 access: read-only
+            RX_STATS%s:
+                description: Receive statistics in hardware order
+                addressOffset: 0x2c0
+                dim: 7
+                dimIncrement: 4
+                size: 32
+                access: read-only
+            RX_OTHER:
+                description: Other receive events
+                addressOffset: 0x2e0
+                size: 32
+                access: read-only
+            RX_BUF_CFG:
+                description: Receive buffer configuration
+                addressOffset: 0x80
+                size: 32
+                access: read-write
+                fields:
+                    CONFIG0:
+                        description: Receive configuration at bit 0
+                        bitOffset: 0
+                        bitWidth: 8
+                        writeConstraint: [0, 255]
+            RX_STATS_CTRL:
+                description: MAC configuration at 0x2b8
+                addressOffset: 0x2b8
+                size: 32
+                access: read-write
+                fields:
+                    OPTION1:
+                        description: Configuration at bit 1
+                        bitOffset: 1
+                        bitWidth: 1
             BEACON_DUMP:
                 description: Beacon delivery control
                 addressOffset: 0xe8
