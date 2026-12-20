@@ -41,11 +41,12 @@ pub struct RegisterBlock {
     control_base: CONTROL_BASE,
     list_base: LIST_BASE,
     rx_desc_base: RX_DESC_BASE,
-    _reserved27: [u8; 0x38],
+    em_mid: [EM_MID; 14],
     rx_buf_base: [RX_BUF_BASE; 9],
-    _reserved28: [u8; 0x54],
+    em_upper: [EM_UPPER; 12],
+    _reserved30: [u8; 0x24],
     em_active: EM_ACTIVE,
-    _reserved29: [u8; 0x04],
+    _reserved31: [u8; 0x04],
     em_error: EM_ERROR,
     rx_update: RX_UPDATE,
 }
@@ -185,6 +186,17 @@ impl RegisterBlock {
     pub const fn rx_desc_base(&self) -> &RX_DESC_BASE {
         &self.rx_desc_base
     }
+    #[doc = "0x214..0x24c - Exchange memory mapping for entries 4 through 17"]
+    #[inline(always)]
+    pub const fn em_mid(&self, n: usize) -> &EM_MID {
+        &self.em_mid[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x214..0x24c - Exchange memory mapping for entries 4 through 17"]
+    #[inline(always)]
+    pub fn em_mid_iter(&self) -> impl Iterator<Item = &EM_MID> {
+        self.em_mid.iter()
+    }
     #[doc = "0x24c..0x270 - Receive buffer exchange memory mapping"]
     #[inline(always)]
     pub const fn rx_buf_base(&self, n: usize) -> &RX_BUF_BASE {
@@ -195,6 +207,17 @@ impl RegisterBlock {
     #[inline(always)]
     pub fn rx_buf_base_iter(&self) -> impl Iterator<Item = &RX_BUF_BASE> {
         self.rx_buf_base.iter()
+    }
+    #[doc = "0x270..0x2a0 - Exchange memory mapping for entries 27 through 38"]
+    #[inline(always)]
+    pub const fn em_upper(&self, n: usize) -> &EM_UPPER {
+        &self.em_upper[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x270..0x2a0 - Exchange memory mapping for entries 27 through 38"]
+    #[inline(always)]
+    pub fn em_upper_iter(&self) -> impl Iterator<Item = &EM_UPPER> {
+        self.em_upper.iter()
     }
     #[doc = "0x2c4 - Exchange memory mapping enables"]
     #[inline(always)]
@@ -320,10 +343,18 @@ pub mod list_base;
 pub type RX_DESC_BASE = crate::Reg<rx_desc_base::RX_DESC_BASE_SPEC>;
 #[doc = "Receive descriptor exchange memory mapping"]
 pub mod rx_desc_base;
+#[doc = "EM_MID (rw) register accessor: Exchange memory mapping for entries 4 through 17\n\nYou can [`read`](crate::Reg::read) this register and get [`em_mid::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`em_mid::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@em_mid`] module"]
+pub type EM_MID = crate::Reg<em_mid::EM_MID_SPEC>;
+#[doc = "Exchange memory mapping for entries 4 through 17"]
+pub mod em_mid;
 #[doc = "RX_BUF_BASE (rw) register accessor: Receive buffer exchange memory mapping\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_buf_base::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_buf_base::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_buf_base`] module"]
 pub type RX_BUF_BASE = crate::Reg<rx_buf_base::RX_BUF_BASE_SPEC>;
 #[doc = "Receive buffer exchange memory mapping"]
 pub mod rx_buf_base;
+#[doc = "EM_UPPER (rw) register accessor: Exchange memory mapping for entries 27 through 38\n\nYou can [`read`](crate::Reg::read) this register and get [`em_upper::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`em_upper::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@em_upper`] module"]
+pub type EM_UPPER = crate::Reg<em_upper::EM_UPPER_SPEC>;
+#[doc = "Exchange memory mapping for entries 27 through 38"]
+pub mod em_upper;
 #[doc = "EM_ACTIVE (rw) register accessor: Exchange memory mapping enables\n\nYou can [`read`](crate::Reg::read) this register and get [`em_active::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`em_active::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@em_active`] module"]
 pub type EM_ACTIVE = crate::Reg<em_active::EM_ACTIVE_SPEC>;
 #[doc = "Exchange memory mapping enables"]

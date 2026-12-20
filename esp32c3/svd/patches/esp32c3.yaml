@@ -491,12 +491,50 @@ _add:
             bitOffset: 18
             bitWidth: 14
             writeConstraint: [0, 16383]
+      EM_MID%s:
+        dim: 14
+        dimIncrement: 0x4
+        name: EM_MID%s
+        description: Exchange memory mapping for entries 4 through 17
+        addressOffset: 0x214
+        size: 32
+        access: read-write
+        fields:
+          WORD:
+            description: Backing RAM word address
+            bitOffset: 0
+            bitWidth: 18
+            writeConstraint: [0, 262143]
+          OFFSET:
+            description: Exchange memory word offset
+            bitOffset: 18
+            bitWidth: 14
+            writeConstraint: [0, 16383]
       RX_BUF_BASE%s:
         dim: 9
         dimIncrement: 0x4
         name: RX_BUF_BASE%s
         description: Receive buffer exchange memory mapping
         addressOffset: 0x24c
+        size: 32
+        access: read-write
+        fields:
+          WORD:
+            description: Backing RAM word address
+            bitOffset: 0
+            bitWidth: 18
+            writeConstraint: [0, 262143]
+          OFFSET:
+            description: Exchange memory word offset
+            bitOffset: 18
+            bitWidth: 14
+            writeConstraint: [0, 16383]
+      EM_UPPER%s:
+        dim: 12
+        dimIncrement: 0x4
+        name: EM_UPPER%s
+        description: Exchange memory mapping for entries 27 through 38
+        addressOffset: 0x270
         size: 32
         access: read-write
         fields:
