@@ -232,6 +232,22 @@ _add:
             description: Controller error indicators
             bitOffset: 0
             bitWidth: 32
+      RADIO_CTRL:
+        description: Radio interface control
+        addressOffset: 0x70
+        size: 32
+        access: read-write
+        fields:
+          LOW:
+            description: Low configuration word
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          HIGH:
+            description: High configuration word
+            bitOffset: 16
+            bitWidth: 16
+            writeConstraint: [0, 65535]
       RADIO_MODE:
         description: Radio interface configuration
         addressOffset: 0x74
@@ -298,6 +314,26 @@ _add:
             bitOffset: 0
             bitWidth: 7
             writeConstraint: [0, 127]
+          MIDDLE:
+            description: Radio delay configuration
+            bitOffset: 7
+            bitWidth: 9
+            writeConstraint: [0, 511]
+          HIGH:
+            description: Radio timing configuration
+            bitOffset: 16
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      SCAN_CTRL:
+        description: Scan configuration
+        addressOffset: 0xd0
+        size: 32
+        access: read-write
+        fields:
+          OPTION12:
+            description: Link layer option at bit 12
+            bitOffset: 12
+            bitWidth: 1
       EVENT_TIMING:
         description: Event timing configuration
         addressOffset: 0xe0
@@ -362,6 +398,22 @@ _add:
             description: Submit event table entry
             bitOffset: 31
             bitWidth: 1
+      RX_LIMITS:
+        description: Receive parameters
+        addressOffset: 0x120
+        size: 32
+        access: read-write
+        fields:
+          LOW:
+            description: Low configuration word
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          HIGH:
+            description: High configuration word
+            bitOffset: 16
+            bitWidth: 16
+            writeConstraint: [0, 65535]
       DEVICE_LIST:
         description: Device address list
         addressOffset: 0x130
@@ -414,6 +466,22 @@ _add:
           BASE:
             description: Exchange memory address
             bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      RX_CTRL:
+        description: Receive configuration
+        addressOffset: 0x148
+        size: 32
+        access: read-write
+        fields:
+          LOW:
+            description: Low configuration word
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          HIGH:
+            description: High configuration word
+            bitOffset: 16
             bitWidth: 16
             writeConstraint: [0, 65535]
       RESOLVE_LIST:
@@ -615,6 +683,17 @@ _add:
             description: Update pending
             bitOffset: 15
             bitWidth: 1
+      EM_CTRL:
+        description: Exchange memory configuration
+        addressOffset: 0x2d4
+        size: 32
+        access: read-write
+        fields:
+          CONFIG:
+            description: Exchange memory configuration value
+            bitOffset: 0
+            bitWidth: 9
+            writeConstraint: [0, 511]
   NRX:
     description: NRX Peripheral
     baseAddress: 0x6001CC00

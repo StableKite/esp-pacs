@@ -14,29 +14,36 @@ pub struct RegisterBlock {
     rx_desc: RX_DESC,
     _reserved8: [u8; 0x38],
     error_status: ERROR_STATUS,
-    _reserved9: [u8; 0x10],
+    _reserved9: [u8; 0x0c],
+    radio_ctrl: RADIO_CTRL,
     radio_mode: RADIO_MODE,
     radio_table: RADIO_TABLE,
-    _reserved11: [u8; 0x04],
+    _reserved12: [u8; 0x04],
     radio_window: RADIO_WINDOW,
-    _reserved12: [u8; 0x0c],
+    _reserved13: [u8; 0x0c],
     radio_delay: RADIO_DELAY,
-    _reserved13: [u8; 0x4c],
+    _reserved14: [u8; 0x3c],
+    scan_ctrl: SCAN_CTRL,
+    _reserved15: [u8; 0x0c],
     event_timing: EVENT_TIMING,
-    _reserved14: [u8; 0x08],
+    _reserved16: [u8; 0x08],
     timer_hs: TIMER_HS,
     timer_hus: TIMER_HUS,
-    _reserved16: [u8; 0x0c],
+    _reserved18: [u8; 0x0c],
     event_start: EVENT_START,
-    _reserved17: [u8; 0x2c],
+    _reserved19: [u8; 0x1c],
+    rx_limits: RX_LIMITS,
+    _reserved20: [u8; 0x0c],
     device_list: DEVICE_LIST,
     device_cursor: DEVICE_CURSOR,
     peer_list: PEER_LIST,
     peer_cursor: PEER_CURSOR,
-    _reserved21: [u8; 0x30],
+    _reserved24: [u8; 0x08],
+    rx_ctrl: RX_CTRL,
+    _reserved25: [u8; 0x24],
     resolve_list: RESOLVE_LIST,
     resolve_cursor: RESOLVE_CURSOR,
-    _reserved23: [u8; 0x8c],
+    _reserved27: [u8; 0x8c],
     event_base: EVENT_BASE,
     control_base: CONTROL_BASE,
     list_base: LIST_BASE,
@@ -44,11 +51,12 @@ pub struct RegisterBlock {
     em_mid: [EM_MID; 14],
     rx_buf_base: [RX_BUF_BASE; 9],
     em_upper: [EM_UPPER; 12],
-    _reserved30: [u8; 0x24],
+    _reserved34: [u8; 0x24],
     em_active: EM_ACTIVE,
-    _reserved31: [u8; 0x04],
+    _reserved35: [u8; 0x04],
     em_error: EM_ERROR,
     rx_update: RX_UPDATE,
+    em_ctrl: EM_CTRL,
 }
 impl RegisterBlock {
     #[doc = "0x00 - Bluetooth link layer control"]
@@ -96,6 +104,11 @@ impl RegisterBlock {
     pub const fn error_status(&self) -> &ERROR_STATUS {
         &self.error_status
     }
+    #[doc = "0x70 - Radio interface control"]
+    #[inline(always)]
+    pub const fn radio_ctrl(&self) -> &RADIO_CTRL {
+        &self.radio_ctrl
+    }
     #[doc = "0x74 - Radio interface configuration"]
     #[inline(always)]
     pub const fn radio_mode(&self) -> &RADIO_MODE {
@@ -115,6 +128,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn radio_delay(&self) -> &RADIO_DELAY {
         &self.radio_delay
+    }
+    #[doc = "0xd0 - Scan configuration"]
+    #[inline(always)]
+    pub const fn scan_ctrl(&self) -> &SCAN_CTRL {
+        &self.scan_ctrl
     }
     #[doc = "0xe0 - Event timing configuration"]
     #[inline(always)]
@@ -136,6 +154,11 @@ impl RegisterBlock {
     pub const fn event_start(&self) -> &EVENT_START {
         &self.event_start
     }
+    #[doc = "0x120 - Receive parameters"]
+    #[inline(always)]
+    pub const fn rx_limits(&self) -> &RX_LIMITS {
+        &self.rx_limits
+    }
     #[doc = "0x130 - Device address list"]
     #[inline(always)]
     pub const fn device_list(&self) -> &DEVICE_LIST {
@@ -155,6 +178,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn peer_cursor(&self) -> &PEER_CURSOR {
         &self.peer_cursor
+    }
+    #[doc = "0x148 - Receive configuration"]
+    #[inline(always)]
+    pub const fn rx_ctrl(&self) -> &RX_CTRL {
+        &self.rx_ctrl
     }
     #[doc = "0x170 - Resolving list"]
     #[inline(always)]
@@ -234,6 +262,11 @@ impl RegisterBlock {
     pub const fn rx_update(&self) -> &RX_UPDATE {
         &self.rx_update
     }
+    #[doc = "0x2d4 - Exchange memory configuration"]
+    #[inline(always)]
+    pub const fn em_ctrl(&self) -> &EM_CTRL {
+        &self.em_ctrl
+    }
 }
 #[doc = "LINK_CTRL (rw) register accessor: Bluetooth link layer control\n\nYou can [`read`](crate::Reg::read) this register and get [`link_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`link_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@link_ctrl`] module"]
 pub type LINK_CTRL = crate::Reg<link_ctrl::LINK_CTRL_SPEC>;
@@ -267,6 +300,10 @@ pub mod fine_clk;
 pub type ERROR_STATUS = crate::Reg<error_status::ERROR_STATUS_SPEC>;
 #[doc = "Controller error status"]
 pub mod error_status;
+#[doc = "RADIO_CTRL (rw) register accessor: Radio interface control\n\nYou can [`read`](crate::Reg::read) this register and get [`radio_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`radio_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@radio_ctrl`] module"]
+pub type RADIO_CTRL = crate::Reg<radio_ctrl::RADIO_CTRL_SPEC>;
+#[doc = "Radio interface control"]
+pub mod radio_ctrl;
 #[doc = "RADIO_MODE (rw) register accessor: Radio interface configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`radio_mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`radio_mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@radio_mode`] module"]
 pub type RADIO_MODE = crate::Reg<radio_mode::RADIO_MODE_SPEC>;
 #[doc = "Radio interface configuration"]
@@ -283,6 +320,10 @@ pub mod radio_window;
 pub type RADIO_DELAY = crate::Reg<radio_delay::RADIO_DELAY_SPEC>;
 #[doc = "Radio delay for 1M"]
 pub mod radio_delay;
+#[doc = "SCAN_CTRL (rw) register accessor: Scan configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`scan_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`scan_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@scan_ctrl`] module"]
+pub type SCAN_CTRL = crate::Reg<scan_ctrl::SCAN_CTRL_SPEC>;
+#[doc = "Scan configuration"]
+pub mod scan_ctrl;
 #[doc = "EVENT_TIMING (rw) register accessor: Event timing configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`event_timing::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`event_timing::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@event_timing`] module"]
 pub type EVENT_TIMING = crate::Reg<event_timing::EVENT_TIMING_SPEC>;
 #[doc = "Event timing configuration"]
@@ -303,6 +344,10 @@ pub mod rx_desc;
 pub type EVENT_START = crate::Reg<event_start::EVENT_START_SPEC>;
 #[doc = "Submit an event table entry"]
 pub mod event_start;
+#[doc = "RX_LIMITS (rw) register accessor: Receive parameters\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_limits::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_limits::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_limits`] module"]
+pub type RX_LIMITS = crate::Reg<rx_limits::RX_LIMITS_SPEC>;
+#[doc = "Receive parameters"]
+pub mod rx_limits;
 #[doc = "DEVICE_LIST (rw) register accessor: Device address list\n\nYou can [`read`](crate::Reg::read) this register and get [`device_list::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`device_list::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@device_list`] module"]
 pub type DEVICE_LIST = crate::Reg<device_list::DEVICE_LIST_SPEC>;
 #[doc = "Device address list"]
@@ -319,6 +364,10 @@ pub mod peer_list;
 pub type PEER_CURSOR = crate::Reg<peer_cursor::PEER_CURSOR_SPEC>;
 #[doc = "Peer address list cursor"]
 pub mod peer_cursor;
+#[doc = "RX_CTRL (rw) register accessor: Receive configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_ctrl`] module"]
+pub type RX_CTRL = crate::Reg<rx_ctrl::RX_CTRL_SPEC>;
+#[doc = "Receive configuration"]
+pub mod rx_ctrl;
 #[doc = "RESOLVE_LIST (rw) register accessor: Resolving list\n\nYou can [`read`](crate::Reg::read) this register and get [`resolve_list::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`resolve_list::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@resolve_list`] module"]
 pub type RESOLVE_LIST = crate::Reg<resolve_list::RESOLVE_LIST_SPEC>;
 #[doc = "Resolving list"]
@@ -367,3 +416,7 @@ pub mod em_error;
 pub type RX_UPDATE = crate::Reg<rx_update::RX_UPDATE_SPEC>;
 #[doc = "Receive descriptor update"]
 pub mod rx_update;
+#[doc = "EM_CTRL (rw) register accessor: Exchange memory configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`em_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`em_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@em_ctrl`] module"]
+pub type EM_CTRL = crate::Reg<em_ctrl::EM_CTRL_SPEC>;
+#[doc = "Exchange memory configuration"]
+pub mod em_ctrl;
