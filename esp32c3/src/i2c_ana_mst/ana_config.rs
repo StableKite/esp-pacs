@@ -2,6 +2,10 @@
 pub type R = crate::R<ANA_CONFIG_SPEC>;
 #[doc = "Register `ANA_CONFIG` writer"]
 pub type W = crate::W<ANA_CONFIG_SPEC>;
+#[doc = "Field `FILTER_RD_DIS` reader - Disable analog readback from filter block 0x67"]
+pub type FILTER_RD_DIS_R = crate::BitReader;
+#[doc = "Field `FILTER_RD_DIS` writer - Disable analog readback from filter block 0x67"]
+pub type FILTER_RD_DIS_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `BIAS_RD_DIS` reader - Disable analog readback from BIAS"]
 pub type BIAS_RD_DIS_R = crate::BitReader;
 #[doc = "Field `BIAS_RD_DIS` writer - Disable analog readback from BIAS"]
@@ -23,6 +27,11 @@ pub type ULP_CAL_RD_DIS_R = crate::BitReader;
 #[doc = "Field `ULP_CAL_RD_DIS` writer - Disable analog readback from ULP calibration"]
 pub type ULP_CAL_RD_DIS_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 10 - Disable analog readback from filter block 0x67"]
+    #[inline(always)]
+    pub fn filter_rd_dis(&self) -> FILTER_RD_DIS_R {
+        FILTER_RD_DIS_R::new(((self.bits >> 10) & 1) != 0)
+    }
     #[doc = "Bit 13 - Disable analog readback from BIAS"]
     #[inline(always)]
     pub fn bias_rd_dis(&self) -> BIAS_RD_DIS_R {
@@ -53,6 +62,7 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("ANA_CONFIG")
+            .field("filter_rd_dis", &self.filter_rd_dis())
             .field("bias_rd_dis", &self.bias_rd_dis())
             .field("ulp_cal_rd_dis", &self.ulp_cal_rd_dis())
             .field("bbpll_pd", &self.bbpll_pd())
@@ -62,6 +72,11 @@ impl core::fmt::Debug for R {
     }
 }
 impl W {
+    #[doc = "Bit 10 - Disable analog readback from filter block 0x67"]
+    #[inline(always)]
+    pub fn filter_rd_dis(&mut self) -> FILTER_RD_DIS_W<'_, ANA_CONFIG_SPEC> {
+        FILTER_RD_DIS_W::new(self, 10)
+    }
     #[doc = "Bit 13 - Disable analog readback from BIAS"]
     #[inline(always)]
     pub fn bias_rd_dis(&mut self) -> BIAS_RD_DIS_W<'_, ANA_CONFIG_SPEC> {

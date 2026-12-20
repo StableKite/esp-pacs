@@ -2,6 +2,10 @@
 pub type R = crate::R<ANA_CONFIG2_SPEC>;
 #[doc = "Register `ANA_CONFIG2` writer"]
 pub type W = crate::W<ANA_CONFIG2_SPEC>;
+#[doc = "Field `FILTER_MST0` reader - Route filter block 0x67 to analog I2C master 0"]
+pub type FILTER_MST0_R = crate::BitReader;
+#[doc = "Field `FILTER_MST0` writer - Route filter block 0x67 to analog I2C master 0"]
+pub type FILTER_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `BIAS_MST0` reader - Route BIAS to analog I2C master 0"]
 pub type BIAS_MST0_R = crate::BitReader;
 #[doc = "Field `BIAS_MST0` writer - Route BIAS to analog I2C master 0"]
@@ -23,6 +27,11 @@ pub type SAR_FORCE_PD_R = crate::BitReader;
 #[doc = "Field `SAR_FORCE_PD` writer - ?"]
 pub type SAR_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 6 - Route filter block 0x67 to analog I2C master 0"]
+    #[inline(always)]
+    pub fn filter_mst0(&self) -> FILTER_MST0_R {
+        FILTER_MST0_R::new(((self.bits >> 6) & 1) != 0)
+    }
     #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
     #[inline(always)]
     pub fn bias_mst0(&self) -> BIAS_MST0_R {
@@ -53,6 +62,7 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("ANA_CONFIG2")
+            .field("filter_mst0", &self.filter_mst0())
             .field("bias_mst0", &self.bias_mst0())
             .field("ulp_cal_mst0", &self.ulp_cal_mst0())
             .field("bbpll_mst0", &self.bbpll_mst0())
@@ -62,6 +72,11 @@ impl core::fmt::Debug for R {
     }
 }
 impl W {
+    #[doc = "Bit 6 - Route filter block 0x67 to analog I2C master 0"]
+    #[inline(always)]
+    pub fn filter_mst0(&mut self) -> FILTER_MST0_W<'_, ANA_CONFIG2_SPEC> {
+        FILTER_MST0_W::new(self, 6)
+    }
     #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
     #[inline(always)]
     pub fn bias_mst0(&mut self) -> BIAS_MST0_W<'_, ANA_CONFIG2_SPEC> {
