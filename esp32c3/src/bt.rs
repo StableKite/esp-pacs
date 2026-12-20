@@ -15,13 +15,16 @@ pub struct RegisterBlock {
     _reserved8: [u8; 0xc4],
     timer_hs: TIMER_HS,
     timer_hus: TIMER_HUS,
-    _reserved10: [u8; 0x011c],
+    _reserved10: [u8; 0x0110],
+    event_base: EVENT_BASE,
+    control_base: CONTROL_BASE,
+    _reserved12: [u8; 0x04],
     rx_desc_base: RX_DESC_BASE,
-    _reserved11: [u8; 0x38],
+    _reserved13: [u8; 0x38],
     rx_buf_base: [RX_BUF_BASE; 9],
-    _reserved12: [u8; 0x54],
+    _reserved14: [u8; 0x54],
     em_active: EM_ACTIVE,
-    _reserved13: [u8; 0x08],
+    _reserved15: [u8; 0x08],
     rx_update: RX_UPDATE,
 }
 impl RegisterBlock {
@@ -74,6 +77,16 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn timer_hus(&self) -> &TIMER_HUS {
         &self.timer_hus
+    }
+    #[doc = "0x204 - Event table exchange memory mapping"]
+    #[inline(always)]
+    pub const fn event_base(&self) -> &EVENT_BASE {
+        &self.event_base
+    }
+    #[doc = "0x208 - Link control structures exchange memory mapping"]
+    #[inline(always)]
+    pub const fn control_base(&self) -> &CONTROL_BASE {
+        &self.control_base
     }
     #[doc = "0x210 - Receive descriptor exchange memory mapping"]
     #[inline(always)]
@@ -142,6 +155,14 @@ pub mod timer_hus;
 pub type RX_DESC = crate::Reg<rx_desc::RX_DESC_SPEC>;
 #[doc = "Current receive descriptor"]
 pub mod rx_desc;
+#[doc = "EVENT_BASE (rw) register accessor: Event table exchange memory mapping\n\nYou can [`read`](crate::Reg::read) this register and get [`event_base::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`event_base::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@event_base`] module"]
+pub type EVENT_BASE = crate::Reg<event_base::EVENT_BASE_SPEC>;
+#[doc = "Event table exchange memory mapping"]
+pub mod event_base;
+#[doc = "CONTROL_BASE (rw) register accessor: Link control structures exchange memory mapping\n\nYou can [`read`](crate::Reg::read) this register and get [`control_base::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`control_base::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@control_base`] module"]
+pub type CONTROL_BASE = crate::Reg<control_base::CONTROL_BASE_SPEC>;
+#[doc = "Link control structures exchange memory mapping"]
+pub mod control_base;
 #[doc = "RX_DESC_BASE (rw) register accessor: Receive descriptor exchange memory mapping\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_desc_base::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_desc_base::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_desc_base`] module"]
 pub type RX_DESC_BASE = crate::Reg<rx_desc_base::RX_DESC_BASE_SPEC>;
 #[doc = "Receive descriptor exchange memory mapping"]

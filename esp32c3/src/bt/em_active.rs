@@ -2,6 +2,14 @@
 pub type R = crate::R<EM_ACTIVE_SPEC>;
 #[doc = "Register `EM_ACTIVE` writer"]
 pub type W = crate::W<EM_ACTIVE_SPEC>;
+#[doc = "Field `EVENT` reader - Event table mapping enable"]
+pub type EVENT_R = crate::BitReader;
+#[doc = "Field `EVENT` writer - Event table mapping enable"]
+pub type EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `CONTROL` reader - Link control structure mapping enable"]
+pub type CONTROL_R = crate::BitReader;
+#[doc = "Field `CONTROL` writer - Link control structure mapping enable"]
+pub type CONTROL_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `RX_DESC` reader - Receive descriptor mapping enable"]
 pub type RX_DESC_R = crate::BitReader;
 #[doc = "Field `RX_DESC` writer - Receive descriptor mapping enable"]
@@ -11,6 +19,16 @@ pub type RX_BUF_R = crate::FieldReader<u16>;
 #[doc = "Field `RX_BUF` writer - Receive buffer mapping enables"]
 pub type RX_BUF_W<'a, REG> = crate::FieldWriter<'a, REG, 9, u16, crate::Safe>;
 impl R {
+    #[doc = "Bit 0 - Event table mapping enable"]
+    #[inline(always)]
+    pub fn event(&self) -> EVENT_R {
+        EVENT_R::new((self.bits & 1) != 0)
+    }
+    #[doc = "Bit 1 - Link control structure mapping enable"]
+    #[inline(always)]
+    pub fn control(&self) -> CONTROL_R {
+        CONTROL_R::new(((self.bits >> 1) & 1) != 0)
+    }
     #[doc = "Bit 3 - Receive descriptor mapping enable"]
     #[inline(always)]
     pub fn rx_desc(&self) -> RX_DESC_R {
@@ -26,12 +44,24 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("EM_ACTIVE")
+            .field("event", &self.event())
+            .field("control", &self.control())
             .field("rx_desc", &self.rx_desc())
             .field("rx_buf", &self.rx_buf())
             .finish()
     }
 }
 impl W {
+    #[doc = "Bit 0 - Event table mapping enable"]
+    #[inline(always)]
+    pub fn event(&mut self) -> EVENT_W<'_, EM_ACTIVE_SPEC> {
+        EVENT_W::new(self, 0)
+    }
+    #[doc = "Bit 1 - Link control structure mapping enable"]
+    #[inline(always)]
+    pub fn control(&mut self) -> CONTROL_W<'_, EM_ACTIVE_SPEC> {
+        CONTROL_W::new(self, 1)
+    }
     #[doc = "Bit 3 - Receive descriptor mapping enable"]
     #[inline(always)]
     pub fn rx_desc(&mut self) -> RX_DESC_W<'_, EM_ACTIVE_SPEC> {

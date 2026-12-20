@@ -161,6 +161,38 @@ _add:
             bitOffset: 0
             bitWidth: 15
             writeConstraint: [0, 32767]
+      EVENT_BASE:
+        description: Event table exchange memory mapping
+        addressOffset: 0x204
+        size: 32
+        access: read-write
+        fields:
+          WORD:
+            description: Backing RAM word address
+            bitOffset: 0
+            bitWidth: 18
+            writeConstraint: [0, 262143]
+          OFFSET:
+            description: Exchange memory word offset
+            bitOffset: 18
+            bitWidth: 14
+            writeConstraint: [0, 16383]
+      CONTROL_BASE:
+        description: Link control structures exchange memory mapping
+        addressOffset: 0x208
+        size: 32
+        access: read-write
+        fields:
+          WORD:
+            description: Backing RAM word address
+            bitOffset: 0
+            bitWidth: 18
+            writeConstraint: [0, 262143]
+          OFFSET:
+            description: Exchange memory word offset
+            bitOffset: 18
+            bitWidth: 14
+            writeConstraint: [0, 16383]
       RX_DESC_BASE:
         description: Receive descriptor exchange memory mapping
         addressOffset: 0x210
@@ -202,6 +234,14 @@ _add:
         size: 32
         access: read-write
         fields:
+          EVENT:
+            description: Event table mapping enable
+            bitOffset: 0
+            bitWidth: 1
+          CONTROL:
+            description: Link control structure mapping enable
+            bitOffset: 1
+            bitWidth: 1
           RX_DESC:
             description: Receive descriptor mapping enable
             bitOffset: 3
