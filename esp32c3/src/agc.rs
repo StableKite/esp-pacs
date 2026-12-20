@@ -9,46 +9,46 @@ pub struct RegisterBlock {
     wifi_threshold: WIFI_THRESHOLD,
     _reserved3: [u8; 0x0c],
     gain_index: GAIN_INDEX,
-    _reserved4: [u8; 0x04],
+    wifi_agc_mode: WIFI_AGC_MODE,
     wifi_sync: WIFI_SYNC,
-    _reserved5: [u8; 0x0c],
+    _reserved6: [u8; 0x0c],
     wifi_cck_a: WIFI_CCK_A,
-    _reserved6: [u8; 0x10],
+    _reserved7: [u8; 0x10],
     restart_ctrl: RESTART_CTRL,
     wifi_agc_a: WIFI_AGC_A,
-    _reserved8: [u8; 0x1c],
+    _reserved9: [u8; 0x1c],
     detect: DETECT,
     target: TARGET,
     restart: RESTART,
-    _reserved11: [u8; 0x04],
+    _reserved12: [u8; 0x04],
     noise_floor: NOISE_FLOOR,
     restart_limit: RESTART_LIMIT,
     gain_ctrl: GAIN_CTRL,
-    _reserved14: [u8; 0x0c],
+    _reserved15: [u8; 0x0c],
     gain_table: GAIN_TABLE,
-    _reserved15: [u8; 0x24],
+    _reserved16: [u8; 0x24],
     wifi_sense_c: WIFI_SENSE_C,
     gain_ref: GAIN_REF,
-    _reserved17: [u8; 0x30],
+    _reserved18: [u8; 0x30],
     wifi_cck_b: WIFI_CCK_B,
-    _reserved18: [u8; 0x1c],
+    _reserved19: [u8; 0x1c],
     wifi_cck_c: WIFI_CCK_C,
-    _reserved19: [u8; 0x0c],
+    _reserved20: [u8; 0x0c],
     wifi_agc_b: WIFI_AGC_B,
-    _reserved20: [u8; 0x04],
-    wifi_level: WIFI_LEVEL,
     _reserved21: [u8; 0x04],
+    wifi_level: WIFI_LEVEL,
+    _reserved22: [u8; 0x04],
     window: WINDOW,
-    _reserved22: [u8; 0x58],
+    _reserved23: [u8; 0x58],
     rssi: RSSI,
     peak: PEAK,
-    _reserved24: [u8; 0x0258],
+    _reserved25: [u8; 0x0258],
     wifi_bb: WIFI_BB,
-    _reserved25: [u8; 0x0400],
+    _reserved26: [u8; 0x0400],
     wifi_cck_d: WIFI_CCK_D,
-    _reserved26: [u8; 0x58],
+    _reserved27: [u8; 0x58],
     wifi_rate_a: WIFI_RATE_A,
-    _reserved27: [u8; 0x18],
+    _reserved28: [u8; 0x18],
     wifi_rate_b: WIFI_RATE_B,
 }
 impl RegisterBlock {
@@ -71,6 +71,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn gain_index(&self) -> &GAIN_INDEX {
         &self.gain_index
+    }
+    #[doc = "0x30 - Wi-Fi automatic gain control mode"]
+    #[inline(always)]
+    pub const fn wifi_agc_mode(&self) -> &WIFI_AGC_MODE {
+        &self.wifi_agc_mode
     }
     #[doc = "0x34 - Wi-Fi AGC control"]
     #[inline(always)]
@@ -269,6 +274,10 @@ pub mod detect;
 pub type GAIN_INDEX = crate::Reg<gain_index::GAIN_INDEX_SPEC>;
 #[doc = "Receiver gain selection"]
 pub mod gain_index;
+#[doc = "WIFI_AGC_MODE (rw) register accessor: Wi-Fi automatic gain control mode\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_agc_mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_agc_mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_agc_mode`] module"]
+pub type WIFI_AGC_MODE = crate::Reg<wifi_agc_mode::WIFI_AGC_MODE_SPEC>;
+#[doc = "Wi-Fi automatic gain control mode"]
+pub mod wifi_agc_mode;
 #[doc = "TARGET (rw) register accessor: Receiver target\n\nYou can [`read`](crate::Reg::read) this register and get [`target::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`target::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@target`] module"]
 pub type TARGET = crate::Reg<target::TARGET_SPEC>;
 #[doc = "Receiver target"]

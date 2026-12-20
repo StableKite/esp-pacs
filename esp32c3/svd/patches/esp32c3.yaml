@@ -1467,6 +1467,16 @@ _add:
             bitOffset: 24
             bitWidth: 8
             writeConstraint: [0, 255]
+      WIFI_AGC_MODE:
+        description: Wi-Fi automatic gain control mode
+        addressOffset: 0x30
+        size: 32
+        access: read-write
+        fields:
+          OPTION8:
+            description: AGC control at bit 8
+            bitOffset: 8
+            bitWidth: 1
       TARGET:
         description: Receiver target
         addressOffset: 0x80
@@ -1693,11 +1703,16 @@ _add:
       usage: registers
     registers:
       BT_FILTER:
-        description: Bluetooth front end filter
+        description: Front end filter
         addressOffset: 0x100
         size: 32
         access: read-write
         fields:
+          WIFI_BANDWIDTH:
+            description: Wi-Fi receive filter bandwidth configuration
+            bitOffset: 16
+            bitWidth: 6
+            writeConstraint: [0, 63]
           CONFIG:
             description: Bluetooth filter configuration
             bitOffset: 22
@@ -2554,6 +2569,15 @@ APB_CTRL:
       WIFI_ENABLE:
         description: Enable Wi-Fi baseband
         bitOffset: 1
+        bitWidth: 1
+      WIFI_BANDWIDTH:
+        description: Wi-Fi baseband bandwidth selection
+        bitOffset: 2
+        bitWidth: 2
+        writeConstraint: [0, 3]
+      WIFI_MAC_BB:
+        description: Baseband control used during Wi-Fi MAC startup
+        bitOffset: 28
         bitWidth: 1
   WIFI_BB_CFG_2:
     _add:

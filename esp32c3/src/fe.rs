@@ -89,7 +89,7 @@ impl RegisterBlock {
     pub const fn bt_rx(&self) -> &BT_RX {
         &self.bt_rx
     }
-    #[doc = "0x100 - Bluetooth front end filter"]
+    #[doc = "0x100 - Front end filter"]
     #[inline(always)]
     pub const fn bt_filter(&self) -> &BT_FILTER {
         &self.bt_filter
@@ -147,9 +147,9 @@ impl RegisterBlock {
         &self.iq_status
     }
 }
-#[doc = "BT_FILTER (rw) register accessor: Bluetooth front end filter\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_filter::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_filter::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_filter`] module"]
+#[doc = "BT_FILTER (rw) register accessor: Front end filter\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_filter::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_filter::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_filter`] module"]
 pub type BT_FILTER = crate::Reg<bt_filter::BT_FILTER_SPEC>;
-#[doc = "Bluetooth front end filter"]
+#[doc = "Front end filter"]
 pub mod bt_filter;
 #[doc = "MEM_CTRL (rw) register accessor: Gain and parallel bus memory access\n\nYou can [`read`](crate::Reg::read) this register and get [`mem_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mem_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mem_ctrl`] module"]
 pub type MEM_CTRL = crate::Reg<mem_ctrl::MEM_CTRL_SPEC>;
