@@ -62,8 +62,6 @@ pub struct RegisterBlock {
     rx_update: RX_UPDATE,
     em_ctrl: EM_CTRL,
     irq_fifo: IRQ_FIFO,
-    _reserved41: [u8; 0x0254],
-    coex_bt: COEX_BT,
 }
 impl RegisterBlock {
     #[doc = "0x00 - Bluetooth link layer control"]
@@ -289,11 +287,6 @@ impl RegisterBlock {
     pub const fn irq_fifo(&self) -> &IRQ_FIFO {
         &self.irq_fifo
     }
-    #[doc = "0x530 - Bluetooth coexistence interface"]
-    #[inline(always)]
-    pub const fn coex_bt(&self) -> &COEX_BT {
-        &self.coex_bt
-    }
 }
 #[doc = "LINK_CTRL (rw) register accessor: Bluetooth link layer control\n\nYou can [`read`](crate::Reg::read) this register and get [`link_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`link_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@link_ctrl`] module"]
 pub type LINK_CTRL = crate::Reg<link_ctrl::LINK_CTRL_SPEC>;
@@ -459,7 +452,3 @@ pub mod em_ctrl;
 pub type IRQ_FIFO = crate::Reg<irq_fifo::IRQ_FIFO_SPEC>;
 #[doc = "Link layer interrupt FIFO"]
 pub mod irq_fifo;
-#[doc = "COEX_BT (rw) register accessor: Bluetooth coexistence interface\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_bt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_bt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_bt`] module"]
-pub type COEX_BT = crate::Reg<coex_bt::COEX_BT_SPEC>;
-#[doc = "Bluetooth coexistence interface"]
-pub mod coex_bt;

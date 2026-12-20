@@ -38,7 +38,7 @@ _add:
     groupName: BT
     addressBlock:
       offset: 0x0
-      size: 0x534
+      size: 0x304
       usage: registers
     registers:
       LINK_CTRL:
@@ -781,21 +781,6 @@ _add:
             description: Clear interrupt FIFO
             bitOffset: 31
             bitWidth: 1
-      COEX_BT:
-        description: Bluetooth coexistence interface
-        addressOffset: 0x530
-        size: 32
-        access: read-write
-        fields:
-          ENABLE:
-            description: Priority signaling enable
-            bitOffset: 0
-            bitWidth: 1
-          PTI:
-            description: Packet traffic information
-            bitOffset: 4
-            bitWidth: 4
-            writeConstraint: [0, 15]
   BTBB:
     description: Bluetooth baseband
     baseAddress: 0x60011000
