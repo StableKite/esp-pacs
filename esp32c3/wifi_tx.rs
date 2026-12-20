@@ -65,10 +65,16 @@ impl Slot {
         self.next.store(0, Ordering::Relaxed);
         self.first_guard.store(GUARD, Ordering::Relaxed);
         self.last_guard.store(GUARD, Ordering::Relaxed);
-        for (dst, src) in self.bytes.iter().zip(mpdu.chunks(4)) {
-            let mut word = [0; 4];
-            word[..src.len()].copy_from_slice(src);
+        let words = mpdu.chunks_exact(4);
+        let tail = words.remainder();
+        for (dst, src) in self.bytes.iter().zip(words) {
+            let word = [src[0], src[1], src[2], src[3]];
             dst.store(u32::from_le_bytes(word), Ordering::Relaxed);
+        }
+        if !tail.is_empty() {
+            let mut word = [0; 4];
+            word[..tail.len()].copy_from_slice(tail);
+            self.bytes[mpdu.len() / 4].store(u32::from_le_bytes(word), Ordering::Relaxed);
         }
         self.bytes[mpdu.len().div_ceil(4)].store(0, Ordering::Relaxed);
         self.flags
@@ -117,6 +123,14 @@ impl Slot {
 }
 
 impl plcp0::W {
+    /// Select only the two legacy TX options, without changing the address,
+    /// response policy or queue state.
+    pub fn legacy_options(&mut self, bit21: bool, bit22: bool) -> &mut Self {
+        self.bits =
+            (self.bits & !0x0060_0000) | (u32::from(bit21) << 21) | (u32::from(bit22) << 22);
+        self
+    }
+
     /// Bind an idle queue. Neither valid nor enabled is set here.
     /// A rejected descriptor leaves the register cleared.
     pub fn frame(&mut self, slot: &'static Slot, ack: bool) -> &mut Self {
