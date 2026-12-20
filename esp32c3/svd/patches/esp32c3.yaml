@@ -975,6 +975,11 @@ _add:
         size: 32
         access: read-write
         fields:
+          CONFIG_12:
+            description: Gain limit control at bit 12
+            bitOffset: 12
+            bitWidth: 4
+            writeConstraint: [0, 15]
           CONFIG_16:
             description: gain limit control at bit 16
             bitOffset: 16
@@ -1312,18 +1317,24 @@ _add:
         description: Receiver gain table
         addressOffset: 0xa4
         size: 32
-        access: read-only
+        access: read-write
         fields:
-          LEVELS:
-            description: Receive gain reference levels
-            bitOffset: 0
-            bitWidth: 32
+          BT_MAX:
+            description: Maximum Bluetooth receive gain index
+            bitOffset: 15
+            bitWidth: 7
+            writeConstraint: [0, 127]
       GAIN_REF:
         description: Receiver gain ref
         addressOffset: 0xd0
         size: 32
         access: read-write
         fields:
+          BT_BASE:
+            description: Bluetooth gain table start index
+            bitOffset: 17
+            bitWidth: 8
+            writeConstraint: [0, 255]
           CONFIG_0:
             description: gain ref control at bit 0
             bitOffset: 0
@@ -1558,6 +1569,15 @@ _add:
         access: read-write
         resetValue: 0
         fields:
+          GAIN_CONFIG:
+            description: Receive gain configuration
+            bitOffset: 11
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          GAIN_ENABLE:
+            description: Enable gain control
+            bitOffset: 28
+            bitWidth: 1
           MODE:
             description: Receive calibration mode
             bitOffset: 27

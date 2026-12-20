@@ -113,7 +113,7 @@ pub mod restart_limit;
 pub type GAIN_CTRL = crate::Reg<gain_ctrl::GAIN_CTRL_SPEC>;
 #[doc = "Receiver gain ctrl"]
 pub mod gain_ctrl;
-#[doc = "GAIN_TABLE (r) register accessor: Receiver gain table\n\nYou can [`read`](crate::Reg::read) this register and get [`gain_table::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gain_table`] module"]
+#[doc = "GAIN_TABLE (rw) register accessor: Receiver gain table\n\nYou can [`read`](crate::Reg::read) this register and get [`gain_table::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gain_table::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@gain_table`] module"]
 pub type GAIN_TABLE = crate::Reg<gain_table::GAIN_TABLE_SPEC>;
 #[doc = "Receiver gain table"]
 pub mod gain_table;
