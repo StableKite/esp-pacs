@@ -1,0 +1,58 @@
+#[doc = "Register `EM_ACTIVE` reader"]
+pub type R = crate::R<EM_ACTIVE_SPEC>;
+#[doc = "Register `EM_ACTIVE` writer"]
+pub type W = crate::W<EM_ACTIVE_SPEC>;
+#[doc = "Field `RX_DESC` reader - Receive descriptor mapping enable"]
+pub type RX_DESC_R = crate::BitReader;
+#[doc = "Field `RX_DESC` writer - Receive descriptor mapping enable"]
+pub type RX_DESC_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `RX_BUF` reader - Receive buffer mapping enables"]
+pub type RX_BUF_R = crate::FieldReader<u16>;
+#[doc = "Field `RX_BUF` writer - Receive buffer mapping enables"]
+pub type RX_BUF_W<'a, REG> = crate::FieldWriter<'a, REG, 9, u16, crate::Safe>;
+impl R {
+    #[doc = "Bit 3 - Receive descriptor mapping enable"]
+    #[inline(always)]
+    pub fn rx_desc(&self) -> RX_DESC_R {
+        RX_DESC_R::new(((self.bits >> 3) & 1) != 0)
+    }
+    #[doc = "Bits 18:26 - Receive buffer mapping enables"]
+    #[inline(always)]
+    pub fn rx_buf(&self) -> RX_BUF_R {
+        RX_BUF_R::new(((self.bits >> 18) & 0x01ff) as u16)
+    }
+}
+#[cfg(feature = "impl-register-debug")]
+impl core::fmt::Debug for R {
+    fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
+        f.debug_struct("EM_ACTIVE")
+            .field("rx_desc", &self.rx_desc())
+            .field("rx_buf", &self.rx_buf())
+            .finish()
+    }
+}
+impl W {
+    #[doc = "Bit 3 - Receive descriptor mapping enable"]
+    #[inline(always)]
+    pub fn rx_desc(&mut self) -> RX_DESC_W<'_, EM_ACTIVE_SPEC> {
+        RX_DESC_W::new(self, 3)
+    }
+    #[doc = "Bits 18:26 - Receive buffer mapping enables"]
+    #[inline(always)]
+    pub fn rx_buf(&mut self) -> RX_BUF_W<'_, EM_ACTIVE_SPEC> {
+        RX_BUF_W::new(self, 18)
+    }
+}
+#[doc = "Exchange memory mapping enables\n\nYou can [`read`](crate::Reg::read) this register and get [`em_active::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`em_active::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
+pub struct EM_ACTIVE_SPEC;
+impl crate::RegisterSpec for EM_ACTIVE_SPEC {
+    type Ux = u32;
+}
+#[doc = "`read()` method returns [`em_active::R`](R) reader structure"]
+impl crate::Readable for EM_ACTIVE_SPEC {}
+#[doc = "`write(|w| ..)` method takes [`em_active::W`](W) writer structure"]
+impl crate::Writable for EM_ACTIVE_SPEC {
+    type Safety = crate::Unsafe;
+}
+#[doc = "`reset()` method sets EM_ACTIVE to value 0"]
+impl crate::Resettable for EM_ACTIVE_SPEC {}

@@ -32,6 +32,90 @@ RNG:
       access: read-only
 
 _add:
+  BT:
+    description: Bluetooth link layer
+    baseAddress: 0x60031000
+    groupName: BT
+    addressBlock:
+      offset: 0x0
+      size: 0x304
+      usage: registers
+    registers:
+      RX_DESC:
+        description: Current receive descriptor
+        addressOffset: 0x24
+        size: 32
+        access: read-write
+        fields:
+          OFFSET:
+            description: Byte offset in exchange memory
+            bitOffset: 0
+            bitWidth: 15
+            writeConstraint: [0, 32767]
+      RX_DESC_BASE:
+        description: Receive descriptor exchange memory mapping
+        addressOffset: 0x210
+        size: 32
+        access: read-write
+        fields:
+          WORD:
+            description: Backing RAM word address
+            bitOffset: 0
+            bitWidth: 18
+            writeConstraint: [0, 262143]
+          OFFSET:
+            description: Exchange memory word offset
+            bitOffset: 18
+            bitWidth: 14
+            writeConstraint: [0, 16383]
+      RX_BUF_BASE%s:
+        dim: 9
+        dimIncrement: 0x4
+        name: RX_BUF_BASE%s
+        description: Receive buffer exchange memory mapping
+        addressOffset: 0x24c
+        size: 32
+        access: read-write
+        fields:
+          WORD:
+            description: Backing RAM word address
+            bitOffset: 0
+            bitWidth: 18
+            writeConstraint: [0, 262143]
+          OFFSET:
+            description: Exchange memory word offset
+            bitOffset: 18
+            bitWidth: 14
+            writeConstraint: [0, 16383]
+      EM_ACTIVE:
+        description: Exchange memory mapping enables
+        addressOffset: 0x2c4
+        size: 32
+        access: read-write
+        fields:
+          RX_DESC:
+            description: Receive descriptor mapping enable
+            bitOffset: 3
+            bitWidth: 1
+          RX_BUF:
+            description: Receive buffer mapping enables
+            bitOffset: 18
+            bitWidth: 9
+            writeConstraint: [0, 511]
+      RX_UPDATE:
+        description: Receive descriptor update
+        addressOffset: 0x2d0
+        size: 32
+        access: read-only
+        fields:
+          OFFSET:
+            description: Receive descriptor byte offset
+            bitOffset: 0
+            bitWidth: 15
+          PENDING:
+            description: Update pending
+            bitOffset: 15
+            bitWidth: 1
   NRX:
     description: NRX Peripheral
     baseAddress: 0x6001CC00
