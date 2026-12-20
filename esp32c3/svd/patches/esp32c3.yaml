@@ -153,7 +153,7 @@ _add:
     baseAddress: 0x6000E000
     addressBlock:
       - offset: 0x0
-        size: 0xA0
+        size: 0x174
         usage: "Registers"
     registers:
       I2C_CTRL%s:
@@ -413,6 +413,204 @@ _add:
             description: Raw measurement
             bitOffset: 0
             bitWidth: 13
+      FREQ_RDATA:
+        description: RF frequency table read data
+        addressOffset: 0xc0
+        size: 32
+        access: read-only
+        resetValue: 0
+        fields:
+          DATA:
+            description: Packed values
+            bitOffset: 0
+            bitWidth: 32
+      FREQ_CTRL:
+        description: RF frequency table and sequence control
+        addressOffset: 0xc4
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          ADDR:
+            description: Table word address
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          START:
+            description: Trigger the selected RF channel sequence
+            bitOffset: 8
+            bitWidth: 1
+          WR:
+            description: Write the table word
+            bitOffset: 9
+            bitWidth: 1
+          COUNT:
+            description: Number of operations
+            bitOffset: 10
+            bitWidth: 5
+            writeConstraint: [0, 31]
+          WAIT1:
+            description: First sequence delay
+            bitOffset: 16
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          WAIT2:
+            description: Second sequence delay
+            bitOffset: 20
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          EN:
+            description: Enable the frequency sequencer
+            bitOffset: 24
+            bitWidth: 1
+          DIS:
+            description: Inhibit hardware frequency changes
+            bitOffset: 25
+            bitWidth: 1
+          MODE:
+            description: Sequence mode
+            bitOffset: 26
+            bitWidth: 1
+          ACTIVE:
+            description: Enable RF table operation
+            bitOffset: 30
+            bitWidth: 1
+      FREQ_VALUES:
+        description: RF sequence constant data bytes
+        addressOffset: 0xc8
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          DATA:
+            description: Packed values
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
+      FREQ_SEL_A:
+        description: RF sequence data source nibbles A
+        addressOffset: 0xd0
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          SOURCES:
+            description: Packed values
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
+      FREQ_ADDR%s:
+        dim: 4
+        dimIncrement: 0x4
+        name: FREQ_ADDR%s
+        description: RF sequence analog bus addresses
+        addressOffset: 0xd8
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          ADDR:
+            description: Packed values
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
+      FREQ_MASTER:
+        description: RF sequence master selection nibbles
+        addressOffset: 0x100
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          MASTERS:
+            description: Packed values
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
+      FREQ_SEL_B:
+        description: RF sequence data source nibbles B
+        addressOffset: 0x11c
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          SOURCES:
+            description: Packed values
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
+      FREQ_MEM_SEL%s:
+        dim: 2
+        dimIncrement: 0x4
+        name: FREQ_MEM_SEL%s
+        description: RF sequence table source selection
+        addressOffset: 0x128
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          SOURCES:
+            description: Use table bytes for operations zero through seven
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      FREQ_WDATA:
+        description: RF frequency table write data
+        addressOffset: 0x148
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          DATA:
+            description: Packed values
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
+      FREQ_CHANNEL:
+        description: Software RF frequency selection
+        addressOffset: 0x150
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          INDEX:
+            description: Channel index
+            bitOffset: 20
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      FREQ_SKIP:
+        description: RF sequence skip mask
+        addressOffset: 0x164
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          SKIP:
+            description: Skip mask for operations zero through seven
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      FREQ_STATE:
+        description: RF sequence status
+        addressOffset: 0x168
+        size: 32
+        access: read-only
+        resetValue: 0
+        fields:
+          BUSY:
+            description: The frequency sequence is active
+            bitOffset: 31
+            bitWidth: 1
+      FREQ_LAST:
+        description: Last RF channel selected
+        addressOffset: 0x170
+        size: 32
+        access: read-only
+        resetValue: 0
+        fields:
+          INDEX:
+            description: Completed channel index
+            bitOffset: 17
+            bitWidth: 7
 
 
 _modify:
