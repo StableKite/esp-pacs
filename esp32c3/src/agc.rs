@@ -9,9 +9,9 @@ pub struct RegisterBlock {
     wifi_threshold: WIFI_THRESHOLD,
     _reserved3: [u8; 0x0c],
     gain_index: GAIN_INDEX,
-    _reserved4: [u8; 0x08],
+    _reserved4: [u8; 0x04],
     wifi_sync: WIFI_SYNC,
-    _reserved5: [u8; 0x08],
+    _reserved5: [u8; 0x0c],
     wifi_cck_a: WIFI_CCK_A,
     _reserved6: [u8; 0x10],
     restart_ctrl: RESTART_CTRL,
@@ -72,7 +72,7 @@ impl RegisterBlock {
     pub const fn gain_index(&self) -> &GAIN_INDEX {
         &self.gain_index
     }
-    #[doc = "0x38 - Wi-Fi AGC control"]
+    #[doc = "0x34 - Wi-Fi AGC control"]
     #[inline(always)]
     pub const fn wifi_sync(&self) -> &WIFI_SYNC {
         &self.wifi_sync

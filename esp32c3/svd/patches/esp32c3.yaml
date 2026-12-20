@@ -1413,7 +1413,7 @@ _add:
             writeConstraint: [0, 255]
       WIFI_SYNC:
         description: Wi-Fi AGC control
-        addressOffset: 0x38
+        addressOffset: 0x34
         size: 32
         access: read-write
         fields:
