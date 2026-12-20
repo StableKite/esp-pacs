@@ -1806,6 +1806,30 @@ _add:
             bitOffset: 8
             bitWidth: 8
             writeConstraint: [0, 255]
+      TX_TABLE:
+        description: Transmit gain memory selection
+        addressOffset: 0x0
+        size: 32
+        access: read-only
+        fields:
+          BASE:
+            description: First Wi-Fi transmit gain entry
+            bitOffset: 18
+            bitWidth: 8
+      TX_DIG_GAIN%s:
+        dim: 4
+        dimIncrement: 0x4
+        name: TX_DIG_GAIN%s
+        description: Wi-Fi transmit digital gains
+        addressOffset: 0x24
+        size: 32
+        access: read-write
+        fields:
+          RATES:
+            description: Four gain codes in ascending rate index order
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
       PWDET_CTRL:
         description: Power detector control
         addressOffset: 0x48
@@ -1824,6 +1848,16 @@ _add:
         access: read-write
         resetValue: 0
         fields:
+          TX_IQ_LOW:
+            description: Signed transmit IQ correction in the low field
+            bitOffset: 0
+            bitWidth: 5
+            writeConstraint: [0, 31]
+          TX_IQ_HIGH:
+            description: Signed transmit IQ correction in the high field
+            bitOffset: 5
+            bitWidth: 6
+            writeConstraint: [0, 63]
           GAIN_CONFIG:
             description: Receive gain configuration
             bitOffset: 11

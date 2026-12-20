@@ -2,6 +2,14 @@
 pub type R = crate::R<RX_CFG_SPEC>;
 #[doc = "Register `RX_CFG` writer"]
 pub type W = crate::W<RX_CFG_SPEC>;
+#[doc = "Field `TX_IQ_LOW` reader - Signed transmit IQ correction in the low field"]
+pub type TX_IQ_LOW_R = crate::FieldReader;
+#[doc = "Field `TX_IQ_LOW` writer - Signed transmit IQ correction in the low field"]
+pub type TX_IQ_LOW_W<'a, REG> = crate::FieldWriter<'a, REG, 5, u8, crate::Safe>;
+#[doc = "Field `TX_IQ_HIGH` reader - Signed transmit IQ correction in the high field"]
+pub type TX_IQ_HIGH_R = crate::FieldReader;
+#[doc = "Field `TX_IQ_HIGH` writer - Signed transmit IQ correction in the high field"]
+pub type TX_IQ_HIGH_W<'a, REG> = crate::FieldWriter<'a, REG, 6, u8, crate::Safe>;
 #[doc = "Field `GAIN_CONFIG` reader - Receive gain configuration"]
 pub type GAIN_CONFIG_R = crate::FieldReader;
 #[doc = "Field `GAIN_CONFIG` writer - Receive gain configuration"]
@@ -15,6 +23,16 @@ pub type GAIN_ENABLE_R = crate::BitReader;
 #[doc = "Field `GAIN_ENABLE` writer - Enable gain control"]
 pub type GAIN_ENABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bits 0:4 - Signed transmit IQ correction in the low field"]
+    #[inline(always)]
+    pub fn tx_iq_low(&self) -> TX_IQ_LOW_R {
+        TX_IQ_LOW_R::new((self.bits & 0x1f) as u8)
+    }
+    #[doc = "Bits 5:10 - Signed transmit IQ correction in the high field"]
+    #[inline(always)]
+    pub fn tx_iq_high(&self) -> TX_IQ_HIGH_R {
+        TX_IQ_HIGH_R::new(((self.bits >> 5) & 0x3f) as u8)
+    }
     #[doc = "Bits 11:12 - Receive gain configuration"]
     #[inline(always)]
     pub fn gain_config(&self) -> GAIN_CONFIG_R {
@@ -35,6 +53,8 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("RX_CFG")
+            .field("tx_iq_low", &self.tx_iq_low())
+            .field("tx_iq_high", &self.tx_iq_high())
             .field("gain_config", &self.gain_config())
             .field("gain_enable", &self.gain_enable())
             .field("mode", &self.mode())
@@ -42,6 +62,16 @@ impl core::fmt::Debug for R {
     }
 }
 impl W {
+    #[doc = "Bits 0:4 - Signed transmit IQ correction in the low field"]
+    #[inline(always)]
+    pub fn tx_iq_low(&mut self) -> TX_IQ_LOW_W<'_, RX_CFG_SPEC> {
+        TX_IQ_LOW_W::new(self, 0)
+    }
+    #[doc = "Bits 5:10 - Signed transmit IQ correction in the high field"]
+    #[inline(always)]
+    pub fn tx_iq_high(&mut self) -> TX_IQ_HIGH_W<'_, RX_CFG_SPEC> {
+        TX_IQ_HIGH_W::new(self, 5)
+    }
     #[doc = "Bits 11:12 - Receive gain configuration"]
     #[inline(always)]
     pub fn gain_config(&mut self) -> GAIN_CONFIG_W<'_, RX_CFG_SPEC> {
