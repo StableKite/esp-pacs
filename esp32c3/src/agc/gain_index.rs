@@ -6,6 +6,10 @@ pub type W = crate::W<GAIN_INDEX_SPEC>;
 pub type INITIAL_R = crate::FieldReader;
 #[doc = "Field `INITIAL` writer - Wi-Fi initial at bit 8"]
 pub type INITIAL_W<'a, REG> = crate::FieldWriter<'a, REG, 7, u8, crate::Safe>;
+#[doc = "Field `CONFIG15` reader - Wi-Fi config15 at bit 15"]
+pub type CONFIG15_R = crate::FieldReader;
+#[doc = "Field `CONFIG15` writer - Wi-Fi config15 at bit 15"]
+pub type CONFIG15_W<'a, REG> = crate::FieldWriter<'a, REG, 8, u8, crate::Safe>;
 #[doc = "Field `FORCE` reader - Override gain index"]
 pub type FORCE_R = crate::BitReader;
 #[doc = "Field `FORCE` writer - Override gain index"]
@@ -19,6 +23,11 @@ impl R {
     #[inline(always)]
     pub fn initial(&self) -> INITIAL_R {
         INITIAL_R::new(((self.bits >> 8) & 0x7f) as u8)
+    }
+    #[doc = "Bits 15:22 - Wi-Fi config15 at bit 15"]
+    #[inline(always)]
+    pub fn config15(&self) -> CONFIG15_R {
+        CONFIG15_R::new(((self.bits >> 15) & 0xff) as u8)
     }
     #[doc = "Bit 23 - Override gain index"]
     #[inline(always)]
@@ -36,6 +45,7 @@ impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("GAIN_INDEX")
             .field("initial", &self.initial())
+            .field("config15", &self.config15())
             .field("force", &self.force())
             .field("index", &self.index())
             .finish()
@@ -46,6 +56,11 @@ impl W {
     #[inline(always)]
     pub fn initial(&mut self) -> INITIAL_W<'_, GAIN_INDEX_SPEC> {
         INITIAL_W::new(self, 8)
+    }
+    #[doc = "Bits 15:22 - Wi-Fi config15 at bit 15"]
+    #[inline(always)]
+    pub fn config15(&mut self) -> CONFIG15_W<'_, GAIN_INDEX_SPEC> {
+        CONFIG15_W::new(self, 15)
     }
     #[doc = "Bit 23 - Override gain index"]
     #[inline(always)]

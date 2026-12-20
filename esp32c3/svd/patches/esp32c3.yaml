@@ -1225,6 +1225,135 @@ _add:
             description: Raw noise floor estimate
             bitOffset: 0
             bitWidth: 12
+      WIFI_SENSE_A:
+        description: Wi-Fi receive configuration at 0x10
+        addressOffset: 0x10
+        size: 32
+        access: read-write
+        fields:
+          LEVEL:
+            description: Wi-Fi level at bit 23
+            bitOffset: 23
+            bitWidth: 9
+            writeConstraint: [0, 511]
+      WIFI_SENSE_B:
+        description: Wi-Fi receive configuration at 0x14
+        addressOffset: 0x14
+        size: 32
+        access: read-write
+        fields:
+          LEVEL:
+            description: Wi-Fi level at bit 23
+            bitOffset: 23
+            bitWidth: 9
+            writeConstraint: [0, 511]
+      WIFI_CCK_A:
+        description: Wi-Fi receive configuration at 0x44
+        addressOffset: 0x44
+        size: 32
+        access: read-write
+        fields:
+          LEVEL:
+            description: Wi-Fi level at bit 0
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          CONFIG8:
+            description: Wi-Fi config8 at bit 8
+            bitOffset: 8
+            bitWidth: 6
+            writeConstraint: [0, 63]
+          CONFIG16:
+            description: Wi-Fi config16 at bit 16
+            bitOffset: 16
+            bitWidth: 6
+            writeConstraint: [0, 63]
+      WIFI_AGC_A:
+        description: Wi-Fi receive configuration at 0x5c
+        addressOffset: 0x5c
+        size: 32
+        access: read-write
+        fields:
+          CONFIG0:
+            description: Wi-Fi config0 at bit 0
+            bitOffset: 0
+            bitWidth: 19
+            writeConstraint: [0, 524287]
+      WIFI_SENSE_C:
+        description: Wi-Fi receive configuration at 0xcc
+        addressOffset: 0xcc
+        size: 32
+        access: read-write
+        fields:
+          LOW:
+            description: Wi-Fi low at bit 0
+            bitOffset: 0
+            bitWidth: 10
+            writeConstraint: [0, 1023]
+          MID:
+            description: Wi-Fi mid at bit 10
+            bitOffset: 10
+            bitWidth: 10
+            writeConstraint: [0, 1023]
+          HIGH:
+            description: Wi-Fi high at bit 20
+            bitOffset: 20
+            bitWidth: 10
+            writeConstraint: [0, 1023]
+      WIFI_CCK_B:
+        description: Wi-Fi receive configuration at 0x104
+        addressOffset: 0x104
+        size: 32
+        access: read-write
+        fields:
+          CONFIG0:
+            description: Wi-Fi config0 at bit 0
+            bitOffset: 0
+            bitWidth: 9
+            writeConstraint: [0, 511]
+      WIFI_CCK_C:
+        description: Wi-Fi receive configuration at 0x124
+        addressOffset: 0x124
+        size: 32
+        access: read-write
+        fields:
+          CONFIG0:
+            description: Wi-Fi config0 at bit 0
+            bitOffset: 0
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          CONFIG10:
+            description: Wi-Fi config10 at bit 10
+            bitOffset: 10
+            bitWidth: 6
+            writeConstraint: [0, 63]
+          LEVEL:
+            description: Wi-Fi level at bit 16
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      WIFI_AGC_B:
+        description: Wi-Fi receive configuration at 0x134
+        addressOffset: 0x134
+        size: 32
+        access: read-write
+        fields:
+          CONFIG4:
+            description: Wi-Fi config4 at bit 4
+            bitOffset: 4
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      WIFI_CCK_D:
+        description: Wi-Fi receive configuration at 0x804
+        addressOffset: 0x804
+        size: 32
+        access: read-write
+        fields:
+          CONFIG12:
+            description: Wi-Fi config12 at bit 12
+            bitOffset: 12
+            bitWidth: 4
+            writeConstraint: [0, 15]
       WIFI_LEVEL:
         description: Wi-Fi receive configuration at 0x13c
         addressOffset: 0x13c
@@ -1324,6 +1453,11 @@ _add:
             bitOffset: 8
             bitWidth: 7
             writeConstraint: [0, 127]
+          CONFIG15:
+            description: Wi-Fi config15 at bit 15
+            bitOffset: 15
+            bitWidth: 8
+            writeConstraint: [0, 255]
           FORCE:
             description: Override gain index
             bitOffset: 23
