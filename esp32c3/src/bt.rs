@@ -2,22 +2,78 @@
 #[cfg_attr(feature = "impl-register-debug", derive(Debug))]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x24],
+    link_ctrl: LINK_CTRL,
+    link_version: LINK_VERSION,
+    _reserved2: [u8; 0x04],
+    int_ena: INT_ENA,
+    int_st: INT_ST,
+    _reserved4: [u8; 0x04],
+    int_ack: INT_ACK,
+    native_clk: NATIVE_CLK,
+    fine_clk: FINE_CLK,
     rx_desc: RX_DESC,
-    _reserved1: [u8; 0x01e8],
+    _reserved8: [u8; 0xc4],
+    timer_hs: TIMER_HS,
+    timer_hus: TIMER_HUS,
+    _reserved10: [u8; 0x011c],
     rx_desc_base: RX_DESC_BASE,
-    _reserved2: [u8; 0x38],
+    _reserved11: [u8; 0x38],
     rx_buf_base: [RX_BUF_BASE; 9],
-    _reserved3: [u8; 0x54],
+    _reserved12: [u8; 0x54],
     em_active: EM_ACTIVE,
-    _reserved4: [u8; 0x08],
+    _reserved13: [u8; 0x08],
     rx_update: RX_UPDATE,
 }
 impl RegisterBlock {
+    #[doc = "0x00 - Bluetooth link layer control"]
+    #[inline(always)]
+    pub const fn link_ctrl(&self) -> &LINK_CTRL {
+        &self.link_ctrl
+    }
+    #[doc = "0x04 - Bluetooth link layer hardware revision"]
+    #[inline(always)]
+    pub const fn link_version(&self) -> &LINK_VERSION {
+        &self.link_version
+    }
+    #[doc = "0x0c - Link layer interrupt enables"]
+    #[inline(always)]
+    pub const fn int_ena(&self) -> &INT_ENA {
+        &self.int_ena
+    }
+    #[doc = "0x10 - Link layer interrupt status"]
+    #[inline(always)]
+    pub const fn int_st(&self) -> &INT_ST {
+        &self.int_st
+    }
+    #[doc = "0x18 - Link layer interrupt acknowledgement"]
+    #[inline(always)]
+    pub const fn int_ack(&self) -> &INT_ACK {
+        &self.int_ack
+    }
+    #[doc = "0x1c - Native clock capture"]
+    #[inline(always)]
+    pub const fn native_clk(&self) -> &NATIVE_CLK {
+        &self.native_clk
+    }
+    #[doc = "0x20 - Native clock phase"]
+    #[inline(always)]
+    pub const fn fine_clk(&self) -> &FINE_CLK {
+        &self.fine_clk
+    }
     #[doc = "0x24 - Current receive descriptor"]
     #[inline(always)]
     pub const fn rx_desc(&self) -> &RX_DESC {
         &self.rx_desc
+    }
+    #[doc = "0xec - Fine timer deadline in half slots"]
+    #[inline(always)]
+    pub const fn timer_hs(&self) -> &TIMER_HS {
+        &self.timer_hs
+    }
+    #[doc = "0xf0 - Fine timer deadline within a half slot"]
+    #[inline(always)]
+    pub const fn timer_hus(&self) -> &TIMER_HUS {
+        &self.timer_hus
     }
     #[doc = "0x210 - Receive descriptor exchange memory mapping"]
     #[inline(always)]
@@ -46,6 +102,42 @@ impl RegisterBlock {
         &self.rx_update
     }
 }
+#[doc = "LINK_CTRL (rw) register accessor: Bluetooth link layer control\n\nYou can [`read`](crate::Reg::read) this register and get [`link_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`link_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@link_ctrl`] module"]
+pub type LINK_CTRL = crate::Reg<link_ctrl::LINK_CTRL_SPEC>;
+#[doc = "Bluetooth link layer control"]
+pub mod link_ctrl;
+#[doc = "LINK_VERSION (r) register accessor: Bluetooth link layer hardware revision\n\nYou can [`read`](crate::Reg::read) this register and get [`link_version::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@link_version`] module"]
+pub type LINK_VERSION = crate::Reg<link_version::LINK_VERSION_SPEC>;
+#[doc = "Bluetooth link layer hardware revision"]
+pub mod link_version;
+#[doc = "INT_ENA (rw) register accessor: Link layer interrupt enables\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ena`] module"]
+pub type INT_ENA = crate::Reg<int_ena::INT_ENA_SPEC>;
+#[doc = "Link layer interrupt enables"]
+pub mod int_ena;
+#[doc = "INT_ST (r) register accessor: Link layer interrupt status\n\nYou can [`read`](crate::Reg::read) this register and get [`int_st::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_st`] module"]
+pub type INT_ST = crate::Reg<int_st::INT_ST_SPEC>;
+#[doc = "Link layer interrupt status"]
+pub mod int_st;
+#[doc = "INT_ACK (w) register accessor: Link layer interrupt acknowledgement\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ack::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@int_ack`] module"]
+pub type INT_ACK = crate::Reg<int_ack::INT_ACK_SPEC>;
+#[doc = "Link layer interrupt acknowledgement"]
+pub mod int_ack;
+#[doc = "NATIVE_CLK (rw) register accessor: Native clock capture\n\nYou can [`read`](crate::Reg::read) this register and get [`native_clk::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`native_clk::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@native_clk`] module"]
+pub type NATIVE_CLK = crate::Reg<native_clk::NATIVE_CLK_SPEC>;
+#[doc = "Native clock capture"]
+pub mod native_clk;
+#[doc = "FINE_CLK (r) register accessor: Native clock phase\n\nYou can [`read`](crate::Reg::read) this register and get [`fine_clk::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@fine_clk`] module"]
+pub type FINE_CLK = crate::Reg<fine_clk::FINE_CLK_SPEC>;
+#[doc = "Native clock phase"]
+pub mod fine_clk;
+#[doc = "TIMER_HS (rw) register accessor: Fine timer deadline in half slots\n\nYou can [`read`](crate::Reg::read) this register and get [`timer_hs::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_hs::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_hs`] module"]
+pub type TIMER_HS = crate::Reg<timer_hs::TIMER_HS_SPEC>;
+#[doc = "Fine timer deadline in half slots"]
+pub mod timer_hs;
+#[doc = "TIMER_HUS (rw) register accessor: Fine timer deadline within a half slot\n\nYou can [`read`](crate::Reg::read) this register and get [`timer_hus::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_hus::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_hus`] module"]
+pub type TIMER_HUS = crate::Reg<timer_hus::TIMER_HUS_SPEC>;
+#[doc = "Fine timer deadline within a half slot"]
+pub mod timer_hus;
 #[doc = "RX_DESC (rw) register accessor: Current receive descriptor\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_desc::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_desc::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_desc`] module"]
 pub type RX_DESC = crate::Reg<rx_desc::RX_DESC_SPEC>;
 #[doc = "Current receive descriptor"]

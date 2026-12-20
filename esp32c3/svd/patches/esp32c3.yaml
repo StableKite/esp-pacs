@@ -41,6 +41,103 @@ _add:
       size: 0x304
       usage: registers
     registers:
+      LINK_CTRL:
+        description: Bluetooth link layer control
+        addressOffset: 0x0
+        size: 32
+        access: read-write
+        fields:
+          ENABLE:
+            description: Enable the link layer
+            bitOffset: 8
+            bitWidth: 1
+      LINK_VERSION:
+        description: Bluetooth link layer hardware revision
+        addressOffset: 0x4
+        size: 32
+        access: read-only
+        fields:
+          VERSION:
+            description: Hardware revision
+            bitOffset: 0
+            bitWidth: 32
+      INT_ENA:
+        description: Link layer interrupt enables
+        addressOffset: 0xc
+        size: 32
+        access: read-write
+        fields:
+          TIMER_HUS:
+            description: Enable fine timer interrupt
+            bitOffset: 11
+            bitWidth: 1
+      INT_ST:
+        description: Link layer interrupt status
+        addressOffset: 0x10
+        size: 32
+        access: read-only
+        fields:
+          TIMER_HUS:
+            description: Fine timer interrupt pending
+            bitOffset: 11
+            bitWidth: 1
+      INT_ACK:
+        description: Link layer interrupt acknowledgement
+        addressOffset: 0x18
+        size: 32
+        access: write-only
+        fields:
+          TIMER_HUS:
+            description: Write one to acknowledge the fine timer interrupt
+            bitOffset: 11
+            bitWidth: 1
+      NATIVE_CLK:
+        description: Native clock capture
+        addressOffset: 0x1c
+        size: 32
+        access: read-write
+        fields:
+          HALF_SLOTS:
+            description: Captured half slot counter
+            bitOffset: 0
+            bitWidth: 28
+            access: read-only
+          SAMPLE:
+            description: Request capture, cleared by hardware when both counters are ready
+            bitOffset: 31
+            bitWidth: 1
+      FINE_CLK:
+        description: Native clock phase
+        addressOffset: 0x20
+        size: 32
+        access: read-only
+        fields:
+          REMAINING:
+            description: Captured half microsecond downcounter
+            bitOffset: 0
+            bitWidth: 10
+      TIMER_HS:
+        description: Fine timer deadline in half slots
+        addressOffset: 0xec
+        size: 32
+        access: read-write
+        fields:
+          HALF_SLOTS:
+            description: Target half slot
+            bitOffset: 0
+            bitWidth: 28
+            writeConstraint: [0, 268435455]
+      TIMER_HUS:
+        description: Fine timer deadline within a half slot
+        addressOffset: 0xf0
+        size: 32
+        access: read-write
+        fields:
+          REMAINING:
+            description: Target half microsecond downcounter value
+            bitOffset: 0
+            bitWidth: 10
+            writeConstraint: [0, 1023]
       RX_DESC:
         description: Current receive descriptor
         addressOffset: 0x24
