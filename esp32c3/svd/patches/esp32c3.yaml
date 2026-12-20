@@ -169,6 +169,7 @@ _add:
             description: Transferred byte
             bitOffset: 16
             bitWidth: 8
+            writeConstraint: [0, 255]
           READ_WRITE:
             description: Set for a write, clear for a read
             bitOffset: 24
@@ -208,6 +209,14 @@ _add:
         access: read-write
         resetValue: 0
         fields:
+          BIAS_RD_DIS:
+            description: Disable analog readback from BIAS
+            bitOffset: 13
+            bitWidth: 1
+          ULP_CAL_RD_DIS:
+            description: Disable analog readback from ULP calibration
+            bitOffset: 22
+            bitWidth: 1
           BBPLL_PD:
             description: "Clear to enable BBPLL"
             bitOffset: 17
@@ -227,6 +236,14 @@ _add:
         access: read-write
         resetValue: 0x00
         fields:
+          BIAS_MST0:
+            description: Route BIAS to analog I2C master 0
+            bitOffset: 9
+            bitWidth: 1
+          ULP_CAL_MST0:
+            description: Route ULP calibration to analog I2C master 0
+            bitOffset: 15
+            bitWidth: 1
           BBPLL_MST0:
             description: Route the baseband PLL to analog I2C master 0
             bitOffset: 14

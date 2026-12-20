@@ -2,10 +2,18 @@
 pub type R = crate::R<ANA_CONFIG2_SPEC>;
 #[doc = "Register `ANA_CONFIG2` writer"]
 pub type W = crate::W<ANA_CONFIG2_SPEC>;
+#[doc = "Field `BIAS_MST0` reader - Route BIAS to analog I2C master 0"]
+pub type BIAS_MST0_R = crate::BitReader;
+#[doc = "Field `BIAS_MST0` writer - Route BIAS to analog I2C master 0"]
+pub type BIAS_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `BBPLL_MST0` reader - Route the baseband PLL to analog I2C master 0"]
 pub type BBPLL_MST0_R = crate::BitReader;
 #[doc = "Field `BBPLL_MST0` writer - Route the baseband PLL to analog I2C master 0"]
 pub type BBPLL_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `ULP_CAL_MST0` reader - Route ULP calibration to analog I2C master 0"]
+pub type ULP_CAL_MST0_R = crate::BitReader;
+#[doc = "Field `ULP_CAL_MST0` writer - Route ULP calibration to analog I2C master 0"]
+pub type ULP_CAL_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `SAR_FORCE_PU` reader - ?"]
 pub type SAR_FORCE_PU_R = crate::BitReader;
 #[doc = "Field `SAR_FORCE_PU` writer - ?"]
@@ -15,10 +23,20 @@ pub type SAR_FORCE_PD_R = crate::BitReader;
 #[doc = "Field `SAR_FORCE_PD` writer - ?"]
 pub type SAR_FORCE_PD_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
+    #[inline(always)]
+    pub fn bias_mst0(&self) -> BIAS_MST0_R {
+        BIAS_MST0_R::new(((self.bits >> 9) & 1) != 0)
+    }
     #[doc = "Bit 14 - Route the baseband PLL to analog I2C master 0"]
     #[inline(always)]
     pub fn bbpll_mst0(&self) -> BBPLL_MST0_R {
         BBPLL_MST0_R::new(((self.bits >> 14) & 1) != 0)
+    }
+    #[doc = "Bit 15 - Route ULP calibration to analog I2C master 0"]
+    #[inline(always)]
+    pub fn ulp_cal_mst0(&self) -> ULP_CAL_MST0_R {
+        ULP_CAL_MST0_R::new(((self.bits >> 15) & 1) != 0)
     }
     #[doc = "Bit 16 - ?"]
     #[inline(always)]
@@ -35,6 +53,8 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("ANA_CONFIG2")
+            .field("bias_mst0", &self.bias_mst0())
+            .field("ulp_cal_mst0", &self.ulp_cal_mst0())
             .field("bbpll_mst0", &self.bbpll_mst0())
             .field("sar_force_pd", &self.sar_force_pd())
             .field("sar_force_pu", &self.sar_force_pu())
@@ -42,10 +62,20 @@ impl core::fmt::Debug for R {
     }
 }
 impl W {
+    #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
+    #[inline(always)]
+    pub fn bias_mst0(&mut self) -> BIAS_MST0_W<'_, ANA_CONFIG2_SPEC> {
+        BIAS_MST0_W::new(self, 9)
+    }
     #[doc = "Bit 14 - Route the baseband PLL to analog I2C master 0"]
     #[inline(always)]
     pub fn bbpll_mst0(&mut self) -> BBPLL_MST0_W<'_, ANA_CONFIG2_SPEC> {
         BBPLL_MST0_W::new(self, 14)
+    }
+    #[doc = "Bit 15 - Route ULP calibration to analog I2C master 0"]
+    #[inline(always)]
+    pub fn ulp_cal_mst0(&mut self) -> ULP_CAL_MST0_W<'_, ANA_CONFIG2_SPEC> {
+        ULP_CAL_MST0_W::new(self, 15)
     }
     #[doc = "Bit 16 - ?"]
     #[inline(always)]
