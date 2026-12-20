@@ -10,6 +10,10 @@ pub type EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type CONTROL_R = crate::BitReader;
 #[doc = "Field `CONTROL` writer - Link control structure mapping enable"]
 pub type CONTROL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `LIST` reader - Address list mapping enable"]
+pub type LIST_R = crate::BitReader;
+#[doc = "Field `LIST` writer - Address list mapping enable"]
+pub type LIST_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `RX_DESC` reader - Receive descriptor mapping enable"]
 pub type RX_DESC_R = crate::BitReader;
 #[doc = "Field `RX_DESC` writer - Receive descriptor mapping enable"]
@@ -29,6 +33,11 @@ impl R {
     pub fn control(&self) -> CONTROL_R {
         CONTROL_R::new(((self.bits >> 1) & 1) != 0)
     }
+    #[doc = "Bit 2 - Address list mapping enable"]
+    #[inline(always)]
+    pub fn list(&self) -> LIST_R {
+        LIST_R::new(((self.bits >> 2) & 1) != 0)
+    }
     #[doc = "Bit 3 - Receive descriptor mapping enable"]
     #[inline(always)]
     pub fn rx_desc(&self) -> RX_DESC_R {
@@ -46,6 +55,7 @@ impl core::fmt::Debug for R {
         f.debug_struct("EM_ACTIVE")
             .field("event", &self.event())
             .field("control", &self.control())
+            .field("list", &self.list())
             .field("rx_desc", &self.rx_desc())
             .field("rx_buf", &self.rx_buf())
             .finish()
@@ -61,6 +71,11 @@ impl W {
     #[inline(always)]
     pub fn control(&mut self) -> CONTROL_W<'_, EM_ACTIVE_SPEC> {
         CONTROL_W::new(self, 1)
+    }
+    #[doc = "Bit 2 - Address list mapping enable"]
+    #[inline(always)]
+    pub fn list(&mut self) -> LIST_W<'_, EM_ACTIVE_SPEC> {
+        LIST_W::new(self, 2)
     }
     #[doc = "Bit 3 - Receive descriptor mapping enable"]
     #[inline(always)]

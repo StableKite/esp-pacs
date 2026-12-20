@@ -216,6 +216,72 @@ _add:
             description: Controller error indicators
             bitOffset: 0
             bitWidth: 32
+      RADIO_MODE:
+        description: Radio interface configuration
+        addressOffset: 0x74
+        size: 32
+        access: read-write
+        fields:
+          OPTION5:
+            description: Radio mode bit 5
+            bitOffset: 5
+            bitWidth: 1
+          OPTION12:
+            description: Radio mode bit 12
+            bitOffset: 12
+            bitWidth: 1
+          OPTION13:
+            description: Radio mode bit 13
+            bitOffset: 13
+            bitWidth: 1
+      RADIO_TABLE:
+        description: Radio channel table configuration
+        addressOffset: 0x78
+        size: 32
+        access: read-write
+        fields:
+          BASE:
+            description: Radio table offset
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          MODE:
+            description: Radio table mode
+            bitOffset: 16
+            bitWidth: 3
+            writeConstraint: [0, 7]
+          CONFIG:
+            description: Radio table parameters
+            bitOffset: 20
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      RADIO_WINDOW:
+        description: Radio timing for 1M
+        addressOffset: 0x80
+        size: 32
+        access: read-write
+        fields:
+          FIRST:
+            description: First timing parameter
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          SECOND:
+            description: Second timing parameter
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      RADIO_DELAY:
+        description: Radio delay for 1M
+        addressOffset: 0x90
+        size: 32
+        access: read-write
+        fields:
+          VALUE:
+            description: Radio delay
+            bitOffset: 0
+            bitWidth: 7
+            writeConstraint: [0, 127]
       EVENT_TIMING:
         description: Event timing configuration
         addressOffset: 0xe0
@@ -280,6 +346,87 @@ _add:
             description: Submit event table entry
             bitOffset: 31
             bitWidth: 1
+      DEVICE_LIST:
+        description: Device address list
+        addressOffset: 0x130
+        size: 32
+        access: read-write
+        fields:
+          BASE:
+            description: Exchange memory address
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          COUNT:
+            description: Number of entries
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      DEVICE_CURSOR:
+        description: Device address list cursor
+        addressOffset: 0x134
+        size: 32
+        access: read-write
+        fields:
+          BASE:
+            description: Exchange memory address
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      PEER_LIST:
+        description: Peer address list
+        addressOffset: 0x138
+        size: 32
+        access: read-write
+        fields:
+          BASE:
+            description: Exchange memory address
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          COUNT:
+            description: Number of entries
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      PEER_CURSOR:
+        description: Peer address list cursor
+        addressOffset: 0x13c
+        size: 32
+        access: read-write
+        fields:
+          BASE:
+            description: Exchange memory address
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+      RESOLVE_LIST:
+        description: Resolving list
+        addressOffset: 0x170
+        size: 32
+        access: read-write
+        fields:
+          BASE:
+            description: Exchange memory address
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
+          COUNT:
+            description: Number of entries
+            bitOffset: 16
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      RESOLVE_CURSOR:
+        description: Resolving list cursor
+        addressOffset: 0x174
+        size: 32
+        access: read-write
+        fields:
+          BASE:
+            description: Exchange memory address
+            bitOffset: 0
+            bitWidth: 16
+            writeConstraint: [0, 65535]
       EVENT_BASE:
         description: Event table exchange memory mapping
         addressOffset: 0x204
@@ -299,6 +446,22 @@ _add:
       CONTROL_BASE:
         description: Link control structures exchange memory mapping
         addressOffset: 0x208
+        size: 32
+        access: read-write
+        fields:
+          WORD:
+            description: Backing RAM word address
+            bitOffset: 0
+            bitWidth: 18
+            writeConstraint: [0, 262143]
+          OFFSET:
+            description: Exchange memory word offset
+            bitOffset: 18
+            bitWidth: 14
+            writeConstraint: [0, 16383]
+      LIST_BASE:
+        description: Device address lists exchange memory mapping
+        addressOffset: 0x20c
         size: 32
         access: read-write
         fields:
@@ -361,6 +524,10 @@ _add:
             description: Link control structure mapping enable
             bitOffset: 1
             bitWidth: 1
+          LIST:
+            description: Address list mapping enable
+            bitOffset: 2
+            bitWidth: 1
           RX_DESC:
             description: Receive descriptor mapping enable
             bitOffset: 3
@@ -370,6 +537,16 @@ _add:
             bitOffset: 18
             bitWidth: 9
             writeConstraint: [0, 511]
+      EM_ERROR:
+        description: Exchange memory access error
+        addressOffset: 0x2cc
+        size: 32
+        access: read-only
+        fields:
+          LOCATION:
+            description: Unmapped exchange memory location
+            bitOffset: 0
+            bitWidth: 14
       RX_UPDATE:
         description: Receive descriptor update
         addressOffset: 0x2d0
