@@ -1506,7 +1506,7 @@ _add:
       NRXPD_CTRL:
         description: "NRX Power Down Control Register"
         addressOffset: 0xD4
-        size: 0x4
+        size: 0x20
         access: read-write
         fields:
           CHAN_EST_FORCE_PU:
