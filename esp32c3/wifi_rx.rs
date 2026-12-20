@@ -11,6 +11,21 @@ const END: usize = 0x3fce_0000;
 const LIMIT: u32 = 4092;
 const GUARD: u32 = 0x57c3_a56c;
 
+/// Known initial word for post-stop comparisons, including zero writes.
+pub const PROBE_WORD: u32 = 0xa53c_d268;
+
+/// Fixed lengths for receive tests. All fit in the static page and leave
+/// the final guard outside the usable range.
+#[derive(Clone, Copy)]
+pub enum RxLength {
+    /// Capacity 4092, length 0.
+    Empty,
+    /// Capacity and initial length 4092.
+    Full,
+    /// Capacity and initial length 2212.
+    Compact,
+}
+
 /// One descriptor and its private receive buffer. Keep the last word as a
 /// guard.
 #[repr(C, align(16))]
@@ -60,13 +75,23 @@ impl Slot {
             && self.page[1023].load(Ordering::Acquire) == GUARD
     }
 
-    fn prepare(&self, next: u32) {
+    fn prepare(&self, next: u32, probe: Option<RxLength>) {
         self.guard.store(GUARD, Ordering::Relaxed);
         self.page[1023].store(GUARD, Ordering::Relaxed);
         self.data
             .store(self.page.as_ptr() as u32, Ordering::Relaxed);
         self.next.store(next, Ordering::Relaxed);
-        self.flags.store((1 << 31) | LIMIT, Ordering::Release);
+        if probe.is_some() {
+            for word in &self.page[..1023] {
+                word.store(PROBE_WORD, Ordering::Relaxed);
+            }
+        }
+        let fields = match probe {
+            None | Some(RxLength::Empty) => LIMIT,
+            Some(RxLength::Full) => LIMIT | (LIMIT << 12),
+            Some(RxLength::Compact) => 2212 | (2212 << 12),
+        };
+        self.flags.store((1 << 31) | fields, Ordering::Release);
     }
 }
 
@@ -75,6 +100,17 @@ impl rx_descr_base::W {
     /// A rejected list leaves a zero base. No buffer is borrowed from the
     /// stack.
     pub fn slots(&mut self, list: &'static [Slot]) -> &mut Self {
+        self.publish(list, None)
+    }
+
+    /// With RX stopped, fill each page with PROBE_WORD before handing the
+    /// descriptor to DMA. The caller must check the unused suffix after
+    /// stopping RX when using a shorter length.
+    pub fn measured_slots(&mut self, list: &'static [Slot], length: RxLength) -> &mut Self {
+        self.publish(list, Some(length))
+    }
+
+    fn publish(&mut self, list: &'static [Slot], probe: Option<RxLength>) -> &mut Self {
         self.bits = 0;
         let base = list.as_ptr() as usize;
         if list.is_empty()
@@ -85,7 +121,7 @@ impl rx_descr_base::W {
         }
         let mut next = 0;
         for slot in list.iter().rev() {
-            slot.prepare(next);
+            slot.prepare(next, probe);
             next = slot as *const Slot as u32;
         }
         fence(Ordering::SeqCst);
