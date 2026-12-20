@@ -2,6 +2,16 @@
 pub type W = crate::W<INT_ACK_SPEC>;
 #[doc = "Field `CLK_EVENT` writer - Write one to acknowledge a clock event"]
 pub type CLK_EVENT_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `TX` writer - Write one to acknowledge the transmit interrupt"]
+pub type TX_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `RX` writer - Write one to acknowledge the receive interrupt"]
+pub type RX_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `END` writer - Write one to acknowledge the end of event interrupt"]
+pub type END_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `SKIP` writer - Write one to acknowledge the event skip interrupt"]
+pub type SKIP_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `ERROR` writer - Write one to acknowledge the controller error interrupt"]
+pub type ERROR_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `TIMER_HUS` writer - Write one to acknowledge the fine timer interrupt"]
 pub type TIMER_HUS_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[cfg(feature = "impl-register-debug")]
@@ -15,6 +25,31 @@ impl W {
     #[inline(always)]
     pub fn clk_event(&mut self) -> CLK_EVENT_W<'_, INT_ACK_SPEC> {
         CLK_EVENT_W::new(self, 0)
+    }
+    #[doc = "Bit 1 - Write one to acknowledge the transmit interrupt"]
+    #[inline(always)]
+    pub fn tx(&mut self) -> TX_W<'_, INT_ACK_SPEC> {
+        TX_W::new(self, 1)
+    }
+    #[doc = "Bit 2 - Write one to acknowledge the receive interrupt"]
+    #[inline(always)]
+    pub fn rx(&mut self) -> RX_W<'_, INT_ACK_SPEC> {
+        RX_W::new(self, 2)
+    }
+    #[doc = "Bit 5 - Write one to acknowledge the end of event interrupt"]
+    #[inline(always)]
+    pub fn end(&mut self) -> END_W<'_, INT_ACK_SPEC> {
+        END_W::new(self, 5)
+    }
+    #[doc = "Bit 6 - Write one to acknowledge the event skip interrupt"]
+    #[inline(always)]
+    pub fn skip(&mut self) -> SKIP_W<'_, INT_ACK_SPEC> {
+        SKIP_W::new(self, 6)
+    }
+    #[doc = "Bit 8 - Write one to acknowledge the controller error interrupt"]
+    #[inline(always)]
+    pub fn error(&mut self) -> ERROR_W<'_, INT_ACK_SPEC> {
+        ERROR_W::new(self, 8)
     }
     #[doc = "Bit 11 - Write one to acknowledge the fine timer interrupt"]
     #[inline(always)]

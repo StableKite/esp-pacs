@@ -47,9 +47,27 @@ _add:
         size: 32
         access: read-write
         fields:
+          LINK_DELAY:
+            description: Link layer delay setting
+            bitOffset: 0
+            bitWidth: 8
+            writeConstraint: [0, 255]
           ENABLE:
             description: Enable the link layer
             bitOffset: 8
+            bitWidth: 1
+          LINK_MODE:
+            description: Link layer mode bits
+            bitOffset: 9
+            bitWidth: 2
+            writeConstraint: [0, 3]
+          LINK_OPTION:
+            description: Link layer control option
+            bitOffset: 20
+            bitWidth: 1
+          SOFT_RESET:
+            description: Reset link layer, cleared by hardware
+            bitOffset: 31
             bitWidth: 1
       LINK_VERSION:
         description: Bluetooth link layer hardware revision
@@ -71,6 +89,26 @@ _add:
             description: Enable clock event interrupt
             bitOffset: 0
             bitWidth: 1
+          TX:
+            description: Enable transmit interrupt
+            bitOffset: 1
+            bitWidth: 1
+          RX:
+            description: Enable receive interrupt
+            bitOffset: 2
+            bitWidth: 1
+          END:
+            description: Enable end of event interrupt
+            bitOffset: 5
+            bitWidth: 1
+          SKIP:
+            description: Enable event skip interrupt
+            bitOffset: 6
+            bitWidth: 1
+          ERROR:
+            description: Enable controller error interrupt
+            bitOffset: 8
+            bitWidth: 1
           TIMER_HUS:
             description: Enable fine timer interrupt
             bitOffset: 11
@@ -85,6 +123,26 @@ _add:
             description: Clock event pending
             bitOffset: 0
             bitWidth: 1
+          TX:
+            description: Pending transmit interrupt
+            bitOffset: 1
+            bitWidth: 1
+          RX:
+            description: Pending receive interrupt
+            bitOffset: 2
+            bitWidth: 1
+          END:
+            description: Pending end of event interrupt
+            bitOffset: 5
+            bitWidth: 1
+          SKIP:
+            description: Pending event skip interrupt
+            bitOffset: 6
+            bitWidth: 1
+          ERROR:
+            description: Pending controller error interrupt
+            bitOffset: 8
+            bitWidth: 1
           TIMER_HUS:
             description: Fine timer interrupt pending
             bitOffset: 11
@@ -98,6 +156,26 @@ _add:
           CLK_EVENT:
             description: Write one to acknowledge a clock event
             bitOffset: 0
+            bitWidth: 1
+          TX:
+            description: Write one to acknowledge the transmit interrupt
+            bitOffset: 1
+            bitWidth: 1
+          RX:
+            description: Write one to acknowledge the receive interrupt
+            bitOffset: 2
+            bitWidth: 1
+          END:
+            description: Write one to acknowledge the end of event interrupt
+            bitOffset: 5
+            bitWidth: 1
+          SKIP:
+            description: Write one to acknowledge the event skip interrupt
+            bitOffset: 6
+            bitWidth: 1
+          ERROR:
+            description: Write one to acknowledge the controller error interrupt
+            bitOffset: 8
             bitWidth: 1
           TIMER_HUS:
             description: Write one to acknowledge the fine timer interrupt
@@ -128,6 +206,32 @@ _add:
             description: Captured half microsecond downcounter
             bitOffset: 0
             bitWidth: 10
+      ERROR_STATUS:
+        description: Controller error status
+        addressOffset: 0x60
+        size: 32
+        access: read-only
+        fields:
+          DETAIL:
+            description: Controller error indicators
+            bitOffset: 0
+            bitWidth: 32
+      EVENT_TIMING:
+        description: Event timing configuration
+        addressOffset: 0xe0
+        size: 32
+        access: read-write
+        fields:
+          FIRST:
+            description: First timing interval in half microseconds
+            bitOffset: 0
+            bitWidth: 9
+            writeConstraint: [0, 511]
+          SECOND:
+            description: Second timing interval in half microseconds
+            bitOffset: 16
+            bitWidth: 10
+            writeConstraint: [0, 1023]
       TIMER_HS:
         description: Fine timer deadline in half slots
         addressOffset: 0xec
@@ -161,6 +265,21 @@ _add:
             bitOffset: 0
             bitWidth: 15
             writeConstraint: [0, 32767]
+      EVENT_START:
+        description: Submit an event table entry
+        addressOffset: 0x100
+        size: 32
+        access: write-only
+        fields:
+          INDEX:
+            description: Event table index
+            bitOffset: 0
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          PUSH:
+            description: Submit event table entry
+            bitOffset: 31
+            bitWidth: 1
       EVENT_BASE:
         description: Event table exchange memory mapping
         addressOffset: 0x204

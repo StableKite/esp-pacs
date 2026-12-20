@@ -12,19 +12,25 @@ pub struct RegisterBlock {
     native_clk: NATIVE_CLK,
     fine_clk: FINE_CLK,
     rx_desc: RX_DESC,
-    _reserved8: [u8; 0xc4],
+    _reserved8: [u8; 0x38],
+    error_status: ERROR_STATUS,
+    _reserved9: [u8; 0x7c],
+    event_timing: EVENT_TIMING,
+    _reserved10: [u8; 0x08],
     timer_hs: TIMER_HS,
     timer_hus: TIMER_HUS,
-    _reserved10: [u8; 0x0110],
+    _reserved12: [u8; 0x0c],
+    event_start: EVENT_START,
+    _reserved13: [u8; 0x0100],
     event_base: EVENT_BASE,
     control_base: CONTROL_BASE,
-    _reserved12: [u8; 0x04],
+    _reserved15: [u8; 0x04],
     rx_desc_base: RX_DESC_BASE,
-    _reserved13: [u8; 0x38],
+    _reserved16: [u8; 0x38],
     rx_buf_base: [RX_BUF_BASE; 9],
-    _reserved14: [u8; 0x54],
+    _reserved17: [u8; 0x54],
     em_active: EM_ACTIVE,
-    _reserved15: [u8; 0x08],
+    _reserved18: [u8; 0x08],
     rx_update: RX_UPDATE,
 }
 impl RegisterBlock {
@@ -68,6 +74,16 @@ impl RegisterBlock {
     pub const fn rx_desc(&self) -> &RX_DESC {
         &self.rx_desc
     }
+    #[doc = "0x60 - Controller error status"]
+    #[inline(always)]
+    pub const fn error_status(&self) -> &ERROR_STATUS {
+        &self.error_status
+    }
+    #[doc = "0xe0 - Event timing configuration"]
+    #[inline(always)]
+    pub const fn event_timing(&self) -> &EVENT_TIMING {
+        &self.event_timing
+    }
     #[doc = "0xec - Fine timer deadline in half slots"]
     #[inline(always)]
     pub const fn timer_hs(&self) -> &TIMER_HS {
@@ -77,6 +93,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn timer_hus(&self) -> &TIMER_HUS {
         &self.timer_hus
+    }
+    #[doc = "0x100 - Submit an event table entry"]
+    #[inline(always)]
+    pub const fn event_start(&self) -> &EVENT_START {
+        &self.event_start
     }
     #[doc = "0x204 - Event table exchange memory mapping"]
     #[inline(always)]
@@ -143,6 +164,14 @@ pub mod native_clk;
 pub type FINE_CLK = crate::Reg<fine_clk::FINE_CLK_SPEC>;
 #[doc = "Native clock phase"]
 pub mod fine_clk;
+#[doc = "ERROR_STATUS (r) register accessor: Controller error status\n\nYou can [`read`](crate::Reg::read) this register and get [`error_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@error_status`] module"]
+pub type ERROR_STATUS = crate::Reg<error_status::ERROR_STATUS_SPEC>;
+#[doc = "Controller error status"]
+pub mod error_status;
+#[doc = "EVENT_TIMING (rw) register accessor: Event timing configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`event_timing::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`event_timing::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@event_timing`] module"]
+pub type EVENT_TIMING = crate::Reg<event_timing::EVENT_TIMING_SPEC>;
+#[doc = "Event timing configuration"]
+pub mod event_timing;
 #[doc = "TIMER_HS (rw) register accessor: Fine timer deadline in half slots\n\nYou can [`read`](crate::Reg::read) this register and get [`timer_hs::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`timer_hs::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@timer_hs`] module"]
 pub type TIMER_HS = crate::Reg<timer_hs::TIMER_HS_SPEC>;
 #[doc = "Fine timer deadline in half slots"]
@@ -155,6 +184,10 @@ pub mod timer_hus;
 pub type RX_DESC = crate::Reg<rx_desc::RX_DESC_SPEC>;
 #[doc = "Current receive descriptor"]
 pub mod rx_desc;
+#[doc = "EVENT_START (w) register accessor: Submit an event table entry\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`event_start::W`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@event_start`] module"]
+pub type EVENT_START = crate::Reg<event_start::EVENT_START_SPEC>;
+#[doc = "Submit an event table entry"]
+pub mod event_start;
 #[doc = "EVENT_BASE (rw) register accessor: Event table exchange memory mapping\n\nYou can [`read`](crate::Reg::read) this register and get [`event_base::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`event_base::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@event_base`] module"]
 pub type EVENT_BASE = crate::Reg<event_base::EVENT_BASE_SPEC>;
 #[doc = "Event table exchange memory mapping"]
