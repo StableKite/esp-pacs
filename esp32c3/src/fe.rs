@@ -6,9 +6,20 @@ pub struct RegisterBlock {
     pwdet_ctrl: PWDET_CTRL,
     _reserved1: [u8; 0x44],
     gen_ctrl: GEN_CTRL,
-    _reserved2: [u8; 0x7b],
+    _reserved2: [u8; 0x73],
+    pbus_ctrl: PBUS_CTRL,
+    _reserved3: [u8; 0x04],
     pa_ctrl: PA_CTRL,
     rf_gate: RF_GATE,
+    _reserved5: [u8; 0x04],
+    pbus_rd: [PBUS_RD; 4],
+    _reserved6: [u8; 0x18],
+    iq_mode: IQ_MODE,
+    iq_ctrl: IQ_CTRL,
+    _reserved8: [u8; 0x14],
+    iq_sum: [IQ_SUM; 3],
+    _reserved9: [u8; 0x0c],
+    iq_status: IQ_STATUS,
 }
 impl RegisterBlock {
     #[doc = "0x48 - Power detector control"]
@@ -21,6 +32,11 @@ impl RegisterBlock {
     pub const fn gen_ctrl(&self) -> &GEN_CTRL {
         &self.gen_ctrl
     }
+    #[doc = "0x104 - Analog parallel bus commands"]
+    #[inline(always)]
+    pub const fn pbus_ctrl(&self) -> &PBUS_CTRL {
+        &self.pbus_ctrl
+    }
     #[doc = "0x10c - Power amplifier path controls"]
     #[inline(always)]
     pub const fn pa_ctrl(&self) -> &PA_CTRL {
@@ -30,6 +46,43 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn rf_gate(&self) -> &RF_GATE {
         &self.rf_gate
+    }
+    #[doc = "0x118..0x128 - Parallel bus readback"]
+    #[inline(always)]
+    pub const fn pbus_rd(&self, n: usize) -> &PBUS_RD {
+        &self.pbus_rd[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x118..0x128 - Parallel bus readback"]
+    #[inline(always)]
+    pub fn pbus_rd_iter(&self) -> impl Iterator<Item = &PBUS_RD> {
+        self.pbus_rd.iter()
+    }
+    #[doc = "0x140 - IQ estimator input"]
+    #[inline(always)]
+    pub const fn iq_mode(&self) -> &IQ_MODE {
+        &self.iq_mode
+    }
+    #[doc = "0x144 - IQ estimator acquisition"]
+    #[inline(always)]
+    pub const fn iq_ctrl(&self) -> &IQ_CTRL {
+        &self.iq_ctrl
+    }
+    #[doc = "0x15c..0x168 - IQ accumulator readback"]
+    #[inline(always)]
+    pub const fn iq_sum(&self, n: usize) -> &IQ_SUM {
+        &self.iq_sum[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x15c..0x168 - IQ accumulator readback"]
+    #[inline(always)]
+    pub fn iq_sum_iter(&self) -> impl Iterator<Item = &IQ_SUM> {
+        self.iq_sum.iter()
+    }
+    #[doc = "0x174 - IQ estimator status"]
+    #[inline(always)]
+    pub const fn iq_status(&self) -> &IQ_STATUS {
+        &self.iq_status
     }
 }
 #[doc = "PWDET_CTRL (rw) register accessor: Power detector control\n\nYou can [`read`](crate::Reg::read) this register and get [`pwdet_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pwdet_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pwdet_ctrl`] module"]
@@ -48,3 +101,27 @@ pub mod pa_ctrl;
 pub type RF_GATE = crate::Reg<rf_gate::RF_GATE_SPEC>;
 #[doc = "RF front end overrides"]
 pub mod rf_gate;
+#[doc = "PBUS_CTRL (rw) register accessor: Analog parallel bus commands\n\nYou can [`read`](crate::Reg::read) this register and get [`pbus_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pbus_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pbus_ctrl`] module"]
+pub type PBUS_CTRL = crate::Reg<pbus_ctrl::PBUS_CTRL_SPEC>;
+#[doc = "Analog parallel bus commands"]
+pub mod pbus_ctrl;
+#[doc = "PBUS_RD (r) register accessor: Parallel bus readback\n\nYou can [`read`](crate::Reg::read) this register and get [`pbus_rd::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pbus_rd`] module"]
+pub type PBUS_RD = crate::Reg<pbus_rd::PBUS_RD_SPEC>;
+#[doc = "Parallel bus readback"]
+pub mod pbus_rd;
+#[doc = "IQ_MODE (rw) register accessor: IQ estimator input\n\nYou can [`read`](crate::Reg::read) this register and get [`iq_mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iq_mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iq_mode`] module"]
+pub type IQ_MODE = crate::Reg<iq_mode::IQ_MODE_SPEC>;
+#[doc = "IQ estimator input"]
+pub mod iq_mode;
+#[doc = "IQ_CTRL (rw) register accessor: IQ estimator acquisition\n\nYou can [`read`](crate::Reg::read) this register and get [`iq_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iq_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iq_ctrl`] module"]
+pub type IQ_CTRL = crate::Reg<iq_ctrl::IQ_CTRL_SPEC>;
+#[doc = "IQ estimator acquisition"]
+pub mod iq_ctrl;
+#[doc = "IQ_SUM (r) register accessor: IQ accumulator readback\n\nYou can [`read`](crate::Reg::read) this register and get [`iq_sum::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iq_sum`] module"]
+pub type IQ_SUM = crate::Reg<iq_sum::IQ_SUM_SPEC>;
+#[doc = "IQ accumulator readback"]
+pub mod iq_sum;
+#[doc = "IQ_STATUS (r) register accessor: IQ estimator status\n\nYou can [`read`](crate::Reg::read) this register and get [`iq_status::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iq_status`] module"]
+pub type IQ_STATUS = crate::Reg<iq_status::IQ_STATUS_SPEC>;
+#[doc = "IQ estimator status"]
+pub mod iq_status;

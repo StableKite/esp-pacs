@@ -93,7 +93,7 @@ _add:
     groupName: FE
     addressBlock:
       offset: 0x0
-      size: 0x4
+      size: 0x178
       usage: registers
     registers:
       PWDET_CTRL:
@@ -138,6 +138,10 @@ _add:
             description: Power amplifier path control B
             bitOffset: 4
             bitWidth: 1
+          PBUS_AUTO:
+            description: Parallel bus automatic path
+            bitOffset: 27
+            bitWidth: 1
       RF_GATE:
         description: RF front end overrides
         addressOffset: 0x110
@@ -155,6 +159,120 @@ _add:
             bitOffset: 10
             bitWidth: 2
             writeConstraint: [0, 3]
+          BUSY:
+            description: Parallel bus in use
+            bitOffset: 31
+            bitWidth: 1
+            access: read-only
+      PBUS_CTRL:
+        description: Analog parallel bus commands
+        addressOffset: 0x104
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          MANUAL:
+            description: Select software control
+            bitOffset: 0
+            bitWidth: 1
+          START:
+            description: Issue a transfer
+            bitOffset: 1
+            bitWidth: 1
+          BLOCK:
+            description: Peripheral number
+            bitOffset: 2
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          DATA:
+            description: Nine bit transfer data
+            bitOffset: 6
+            bitWidth: 9
+            writeConstraint: [0, 511]
+          BANK:
+            description: Peripheral bank
+            bitOffset: 15
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      PBUS_RD%s:
+        dim: 4
+        dimIncrement: 0x4
+        name: PBUS_RD%s
+        description: Parallel bus readback
+        addressOffset: 0x118
+        size: 32
+        access: read-only
+        resetValue: 0
+        fields:
+          VALUE:
+            description: Packed peripheral values
+            bitOffset: 0
+            bitWidth: 32
+            access: read-only
+      IQ_MODE:
+        description: IQ estimator input
+        addressOffset: 0x140
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          SOURCE:
+            description: Input selection
+            bitOffset: 26
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      IQ_CTRL:
+        description: IQ estimator acquisition
+        addressOffset: 0x144
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          ENABLE:
+            description: Enable acquisition
+            bitOffset: 0
+            bitWidth: 1
+          START:
+            description: Start acquisition
+            bitOffset: 1
+            bitWidth: 1
+          WINDOW:
+            description: Sample count minus one
+            bitOffset: 2
+            bitWidth: 15
+            writeConstraint: [0, 32767]
+          MODE:
+            description: Estimator configuration
+            bitOffset: 19
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      IQ_SUM%s:
+        dim: 3
+        dimIncrement: 0x4
+        name: IQ_SUM%s
+        description: IQ accumulator readback
+        addressOffset: 0x15c
+        size: 32
+        access: read-only
+        resetValue: 0
+        fields:
+          VALUE:
+            description: Raw accumulator
+            bitOffset: 0
+            bitWidth: 32
+            access: read-only
+      IQ_STATUS:
+        description: IQ estimator status
+        addressOffset: 0x174
+        size: 32
+        access: read-only
+        resetValue: 0
+        fields:
+          DONE:
+            description: Acquisition complete
+            bitOffset: 16
+            bitWidth: 1
+            access: read-only
   FE2:
     description: need des
     baseAddress: 0x60005000

@@ -10,6 +10,8 @@ pub type RX_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
 pub type TX_R = crate::FieldReader;
 #[doc = "Field `TX` writer - Transmitter override"]
 pub type TX_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
+#[doc = "Field `BUSY` reader - Parallel bus in use"]
+pub type BUSY_R = crate::BitReader;
 impl R {
     #[doc = "Bits 8:9 - Receiver override"]
     #[inline(always)]
@@ -21,6 +23,11 @@ impl R {
     pub fn tx(&self) -> TX_R {
         TX_R::new(((self.bits >> 10) & 3) as u8)
     }
+    #[doc = "Bit 31 - Parallel bus in use"]
+    #[inline(always)]
+    pub fn busy(&self) -> BUSY_R {
+        BUSY_R::new(((self.bits >> 31) & 1) != 0)
+    }
 }
 #[cfg(feature = "impl-register-debug")]
 impl core::fmt::Debug for R {
@@ -28,6 +35,7 @@ impl core::fmt::Debug for R {
         f.debug_struct("RF_GATE")
             .field("rx", &self.rx())
             .field("tx", &self.tx())
+            .field("busy", &self.busy())
             .finish()
     }
 }
