@@ -6,6 +6,10 @@ pub type W = crate::W<TARGET_SPEC>;
 pub type CONFIG_1_R = crate::FieldReader;
 #[doc = "Field `CONFIG_1` writer - target control at bit 1"]
 pub type CONFIG_1_W<'a, REG> = crate::FieldWriter<'a, REG, 5, u8, crate::Safe>;
+#[doc = "Field `COEX_CONFIG` reader - Coexistence configuration"]
+pub type COEX_CONFIG_R = crate::FieldReader;
+#[doc = "Field `COEX_CONFIG` writer - Coexistence configuration"]
+pub type COEX_CONFIG_W<'a, REG> = crate::FieldWriter<'a, REG, 2, u8, crate::Safe>;
 #[doc = "Field `CONFIG_8` reader - target control at bit 8"]
 pub type CONFIG_8_R = crate::FieldReader<u16>;
 #[doc = "Field `CONFIG_8` writer - target control at bit 8"]
@@ -19,6 +23,11 @@ impl R {
     #[inline(always)]
     pub fn config_1(&self) -> CONFIG_1_R {
         CONFIG_1_R::new(((self.bits >> 1) & 0x1f) as u8)
+    }
+    #[doc = "Bits 6:7 - Coexistence configuration"]
+    #[inline(always)]
+    pub fn coex_config(&self) -> COEX_CONFIG_R {
+        COEX_CONFIG_R::new(((self.bits >> 6) & 3) as u8)
     }
     #[doc = "Bits 8:22 - target control at bit 8"]
     #[inline(always)]
@@ -36,6 +45,7 @@ impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("TARGET")
             .field("config_1", &self.config_1())
+            .field("coex_config", &self.coex_config())
             .field("config_8", &self.config_8())
             .field("config_29", &self.config_29())
             .finish()
@@ -46,6 +56,11 @@ impl W {
     #[inline(always)]
     pub fn config_1(&mut self) -> CONFIG_1_W<'_, TARGET_SPEC> {
         CONFIG_1_W::new(self, 1)
+    }
+    #[doc = "Bits 6:7 - Coexistence configuration"]
+    #[inline(always)]
+    pub fn coex_config(&mut self) -> COEX_CONFIG_W<'_, TARGET_SPEC> {
+        COEX_CONFIG_W::new(self, 6)
     }
     #[doc = "Bits 8:22 - target control at bit 8"]
     #[inline(always)]

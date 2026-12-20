@@ -12,49 +12,58 @@ pub struct RegisterBlock {
     rx_ctrl_filter: [RX_CTRL_FILTER; 4],
     _reserved5: [u8; 0x06f0],
     crypto_control: CRYPTO_CONTROL,
-    _reserved6: [u8; 0x0424],
+    _reserved6: [u8; 0x0400],
+    bt_rx_config: BT_RX_CONFIG,
+    _reserved7: [u8; 0x20],
     mac_interrupt: MAC_INTERRUPT,
-    _reserved7: [u8; 0x5c],
+    _reserved8: [u8; 0x5c],
     ctrl: CTRL,
     txq_state: TXQ_STATE,
-    _reserved9: [u8; 0x30],
+    _reserved10: [u8; 0x30],
     tx_slot_config: [TX_SLOT_CONFIG; 5],
-    _reserved10: [u8; 0x04bc],
+    _reserved11: [u8; 0x04bc],
     plcp1: (),
-    _reserved11: [u8; 0x04],
-    tx_pti: (),
     _reserved12: [u8; 0x04],
+    tx_pti: (),
+    _reserved13: [u8; 0x04],
     ht_sig: (),
-    _reserved13: [u8; 0x10],
+    _reserved14: [u8; 0x10],
     ht_unknown: (),
-    _reserved14: [u8; 0x04],
-    plcp2: (),
     _reserved15: [u8; 0x04],
+    plcp2: (),
+    _reserved16: [u8; 0x04],
     duration: (),
-    _reserved16: [u8; 0x08],
+    _reserved17: [u8; 0x08],
     pmd: (),
-    _reserved17: [u8; 0x0210],
+    _reserved18: [u8; 0x0210],
     crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
-    _reserved18: [u8; 0x0818],
+    _reserved19: [u8; 0x0818],
     mac_time: MAC_TIME,
-    _reserved19: [u8; 0x08],
+    _reserved20: [u8; 0x08],
     tsf_ctrl: TSF_CTRL,
     tsf_load_low: TSF_LOAD_LOW,
     tsf_load_high: TSF_LOAD_HIGH,
     tsf_time_low: TSF_TIME_LOW,
     tsf_time_high: TSF_TIME_HIGH,
     tbtt_start: TBTT_START,
-    _reserved25: [u8; 0x04],
+    _reserved26: [u8; 0x04],
     tsf_cfg: (),
-    _reserved26: [u8; 0x08],
+    _reserved27: [u8; 0x08],
     tbtt_cfg: (),
-    _reserved27: [u8; 0x2c],
+    _reserved28: [u8; 0x2c],
     tsf_timer_cfg: (),
-    _reserved28: [u8; 0x04],
+    _reserved29: [u8; 0x04],
     tsf_timer_target: (),
-    _reserved29: [u8; 0xb0],
+    _reserved30: [u8; 0x24],
+    coex_config: COEX_CONFIG,
+    _reserved31: [u8; 0x10],
+    coex_wait_a: COEX_WAIT_A,
+    coex_wait_b: COEX_WAIT_B,
+    _reserved33: [u8; 0x60],
+    coex_timer11: COEX_TIMER11,
+    _reserved34: [u8; 0x0c],
     pwr_int_enable: PWR_INT_ENABLE,
-    _reserved30: [u8; 0x04],
+    _reserved35: [u8; 0x04],
     pwr_interrupt: PWR_INTERRUPT,
 }
 impl RegisterBlock {
@@ -105,6 +114,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn crypto_control(&self) -> &CRYPTO_CONTROL {
         &self.crypto_control
+    }
+    #[doc = "0xc18 - Shared MAC configuration for Bluetooth reception"]
+    #[inline(always)]
+    pub const fn bt_rx_config(&self) -> &BT_RX_CONFIG {
+        &self.bt_rx_config
     }
     #[doc = "0xc3c..0xc44 - Status and clear for the WIFI_MAC interrupt"]
     #[inline(always)]
@@ -453,6 +467,26 @@ impl RegisterBlock {
                 .cast()
         })
     }
+    #[doc = "0x2084 - Coexistence priority configuration"]
+    #[inline(always)]
+    pub const fn coex_config(&self) -> &COEX_CONFIG {
+        &self.coex_config
+    }
+    #[doc = "0x2098 - Coexistence wait timing"]
+    #[inline(always)]
+    pub const fn coex_wait_a(&self) -> &COEX_WAIT_A {
+        &self.coex_wait_a
+    }
+    #[doc = "0x209c - Coexistence wait timing and window"]
+    #[inline(always)]
+    pub const fn coex_wait_b(&self) -> &COEX_WAIT_B {
+        &self.coex_wait_b
+    }
+    #[doc = "0x2100 - Coexistence timer 11 control"]
+    #[inline(always)]
+    pub const fn coex_timer11(&self) -> &COEX_TIMER11 {
+        &self.coex_timer11
+    }
     #[doc = "0x2110 - Interrupt enable for the WIFI_PWR interrupt. TBTT of interface n is bit (4 - n), TSF timer n is bit (8 - n)."]
     #[inline(always)]
     pub const fn pwr_int_enable(&self) -> &PWR_INT_ENABLE {
@@ -491,6 +525,10 @@ pub use self::crypto_control::CRYPTO_CONTROL;
 #[doc = r"Cluster"]
 #[doc = "Control registers for hardware crypto"]
 pub mod crypto_control;
+#[doc = "BT_RX_CONFIG (rw) register accessor: Shared MAC configuration for Bluetooth reception\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_rx_config::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_rx_config::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_rx_config`] module"]
+pub type BT_RX_CONFIG = crate::Reg<bt_rx_config::BT_RX_CONFIG_SPEC>;
+#[doc = "Shared MAC configuration for Bluetooth reception"]
+pub mod bt_rx_config;
 #[doc = "Status and clear for the WIFI_MAC interrupt"]
 pub use self::mac_interrupt::MAC_INTERRUPT;
 #[doc = r"Cluster"]
@@ -587,6 +625,22 @@ pub mod tsf_timer_cfg;
 pub type TSF_TIMER_TARGET = crate::Reg<tsf_timer_target::TSF_TIMER_TARGET_SPEC>;
 #[doc = "Target of a TSF timer, written by tsf_hal_set_timer_target"]
 pub mod tsf_timer_target;
+#[doc = "COEX_CONFIG (rw) register accessor: Coexistence priority configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_config::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_config::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_config`] module"]
+pub type COEX_CONFIG = crate::Reg<coex_config::COEX_CONFIG_SPEC>;
+#[doc = "Coexistence priority configuration"]
+pub mod coex_config;
+#[doc = "COEX_WAIT_A (rw) register accessor: Coexistence wait timing\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_wait_a::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_wait_a::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_wait_a`] module"]
+pub type COEX_WAIT_A = crate::Reg<coex_wait_a::COEX_WAIT_A_SPEC>;
+#[doc = "Coexistence wait timing"]
+pub mod coex_wait_a;
+#[doc = "COEX_WAIT_B (rw) register accessor: Coexistence wait timing and window\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_wait_b::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_wait_b::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_wait_b`] module"]
+pub type COEX_WAIT_B = crate::Reg<coex_wait_b::COEX_WAIT_B_SPEC>;
+#[doc = "Coexistence wait timing and window"]
+pub mod coex_wait_b;
+#[doc = "COEX_TIMER11 (rw) register accessor: Coexistence timer 11 control\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_timer11::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_timer11::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_timer11`] module"]
+pub type COEX_TIMER11 = crate::Reg<coex_timer11::COEX_TIMER11_SPEC>;
+#[doc = "Coexistence timer 11 control"]
+pub mod coex_timer11;
 #[doc = "PWR_INT_ENABLE (rw) register accessor: Interrupt enable for the WIFI_PWR interrupt. TBTT of interface n is bit (4 - n), TSF timer n is bit (8 - n).\n\nYou can [`read`](crate::Reg::read) this register and get [`pwr_int_enable::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pwr_int_enable::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pwr_int_enable`] module"]
 pub type PWR_INT_ENABLE = crate::Reg<pwr_int_enable::PWR_INT_ENABLE_SPEC>;
 #[doc = "Interrupt enable for the WIFI_PWR interrupt. TBTT of interface n is bit (4 - n), TSF timer n is bit (8 - n)."]

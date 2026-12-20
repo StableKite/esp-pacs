@@ -12,38 +12,42 @@ pub struct RegisterBlock {
     native_clk: NATIVE_CLK,
     fine_clk: FINE_CLK,
     rx_desc: RX_DESC,
-    _reserved8: [u8; 0x38],
+    _reserved8: [u8; 0x20],
+    coex_link: COEX_LINK,
+    _reserved9: [u8; 0x14],
     error_status: ERROR_STATUS,
-    _reserved9: [u8; 0x0c],
+    _reserved10: [u8; 0x0c],
     radio_ctrl: RADIO_CTRL,
     radio_mode: RADIO_MODE,
     radio_table: RADIO_TABLE,
-    _reserved12: [u8; 0x04],
+    _reserved13: [u8; 0x04],
     radio_window: RADIO_WINDOW,
-    _reserved13: [u8; 0x0c],
+    _reserved14: [u8; 0x0c],
     radio_delay: RADIO_DELAY,
-    _reserved14: [u8; 0x3c],
+    _reserved15: [u8; 0x3c],
     scan_ctrl: SCAN_CTRL,
-    _reserved15: [u8; 0x0c],
+    _reserved16: [u8; 0x0c],
     event_timing: EVENT_TIMING,
-    _reserved16: [u8; 0x08],
+    _reserved17: [u8; 0x08],
     timer_hs: TIMER_HS,
     timer_hus: TIMER_HUS,
-    _reserved18: [u8; 0x0c],
+    _reserved19: [u8; 0x0c],
     event_start: EVENT_START,
-    _reserved19: [u8; 0x1c],
+    _reserved20: [u8; 0x1c],
     rx_limits: RX_LIMITS,
-    _reserved20: [u8; 0x0c],
+    _reserved21: [u8; 0x0c],
     device_list: DEVICE_LIST,
     device_cursor: DEVICE_CURSOR,
     peer_list: PEER_LIST,
     peer_cursor: PEER_CURSOR,
-    _reserved24: [u8; 0x08],
+    _reserved25: [u8; 0x08],
     rx_ctrl: RX_CTRL,
-    _reserved25: [u8; 0x24],
+    _reserved26: [u8; 0x04],
+    coex_le: COEX_LE,
+    _reserved27: [u8; 0x1c],
     resolve_list: RESOLVE_LIST,
     resolve_cursor: RESOLVE_CURSOR,
-    _reserved27: [u8; 0x8c],
+    _reserved29: [u8; 0x8c],
     event_base: EVENT_BASE,
     control_base: CONTROL_BASE,
     list_base: LIST_BASE,
@@ -51,13 +55,15 @@ pub struct RegisterBlock {
     em_mid: [EM_MID; 14],
     rx_buf_base: [RX_BUF_BASE; 9],
     em_upper: [EM_UPPER; 12],
-    _reserved34: [u8; 0x24],
+    _reserved36: [u8; 0x24],
     em_active: EM_ACTIVE,
-    _reserved35: [u8; 0x04],
+    _reserved37: [u8; 0x04],
     em_error: EM_ERROR,
     rx_update: RX_UPDATE,
     em_ctrl: EM_CTRL,
     irq_fifo: IRQ_FIFO,
+    _reserved41: [u8; 0x0254],
+    coex_bt: COEX_BT,
 }
 impl RegisterBlock {
     #[doc = "0x00 - Bluetooth link layer control"]
@@ -99,6 +105,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn rx_desc(&self) -> &RX_DESC {
         &self.rx_desc
+    }
+    #[doc = "0x48 - Link priority configuration"]
+    #[inline(always)]
+    pub const fn coex_link(&self) -> &COEX_LINK {
+        &self.coex_link
     }
     #[doc = "0x60 - Controller error status"]
     #[inline(always)]
@@ -184,6 +195,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn rx_ctrl(&self) -> &RX_CTRL {
         &self.rx_ctrl
+    }
+    #[doc = "0x150 - Low energy coexistence interface"]
+    #[inline(always)]
+    pub const fn coex_le(&self) -> &COEX_LE {
+        &self.coex_le
     }
     #[doc = "0x170 - Resolving list"]
     #[inline(always)]
@@ -273,6 +289,11 @@ impl RegisterBlock {
     pub const fn irq_fifo(&self) -> &IRQ_FIFO {
         &self.irq_fifo
     }
+    #[doc = "0x530 - Bluetooth coexistence interface"]
+    #[inline(always)]
+    pub const fn coex_bt(&self) -> &COEX_BT {
+        &self.coex_bt
+    }
 }
 #[doc = "LINK_CTRL (rw) register accessor: Bluetooth link layer control\n\nYou can [`read`](crate::Reg::read) this register and get [`link_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`link_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@link_ctrl`] module"]
 pub type LINK_CTRL = crate::Reg<link_ctrl::LINK_CTRL_SPEC>;
@@ -306,6 +327,10 @@ pub mod fine_clk;
 pub type ERROR_STATUS = crate::Reg<error_status::ERROR_STATUS_SPEC>;
 #[doc = "Controller error status"]
 pub mod error_status;
+#[doc = "COEX_LINK (rw) register accessor: Link priority configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_link::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_link::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_link`] module"]
+pub type COEX_LINK = crate::Reg<coex_link::COEX_LINK_SPEC>;
+#[doc = "Link priority configuration"]
+pub mod coex_link;
 #[doc = "RADIO_CTRL (rw) register accessor: Radio interface control\n\nYou can [`read`](crate::Reg::read) this register and get [`radio_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`radio_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@radio_ctrl`] module"]
 pub type RADIO_CTRL = crate::Reg<radio_ctrl::RADIO_CTRL_SPEC>;
 #[doc = "Radio interface control"]
@@ -394,6 +419,10 @@ pub mod control_base;
 pub type LIST_BASE = crate::Reg<list_base::LIST_BASE_SPEC>;
 #[doc = "Device address lists exchange memory mapping"]
 pub mod list_base;
+#[doc = "COEX_LE (rw) register accessor: Low energy coexistence interface\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_le::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_le::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_le`] module"]
+pub type COEX_LE = crate::Reg<coex_le::COEX_LE_SPEC>;
+#[doc = "Low energy coexistence interface"]
+pub mod coex_le;
 #[doc = "RX_DESC_BASE (rw) register accessor: Receive descriptor exchange memory mapping\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_desc_base::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_desc_base::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_desc_base`] module"]
 pub type RX_DESC_BASE = crate::Reg<rx_desc_base::RX_DESC_BASE_SPEC>;
 #[doc = "Receive descriptor exchange memory mapping"]
@@ -430,3 +459,7 @@ pub mod em_ctrl;
 pub type IRQ_FIFO = crate::Reg<irq_fifo::IRQ_FIFO_SPEC>;
 #[doc = "Link layer interrupt FIFO"]
 pub mod irq_fifo;
+#[doc = "COEX_BT (rw) register accessor: Bluetooth coexistence interface\n\nYou can [`read`](crate::Reg::read) this register and get [`coex_bt::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`coex_bt::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@coex_bt`] module"]
+pub type COEX_BT = crate::Reg<coex_bt::COEX_BT_SPEC>;
+#[doc = "Bluetooth coexistence interface"]
+pub mod coex_bt;

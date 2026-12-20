@@ -38,7 +38,7 @@ _add:
     groupName: BT
     addressBlock:
       offset: 0x0
-      size: 0x304
+      size: 0x534
       usage: registers
     registers:
       LINK_CTRL:
@@ -256,6 +256,21 @@ _add:
             description: Controller error indicators
             bitOffset: 0
             bitWidth: 32
+      COEX_LINK:
+        description: Link priority configuration
+        addressOffset: 0x48
+        size: 32
+        access: read-write
+        fields:
+          PTI:
+            description: Link priority
+            bitOffset: 4
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          ENABLE:
+            description: Link priority enable
+            bitOffset: 8
+            bitWidth: 1
       RADIO_CTRL:
         description: Radio interface control
         addressOffset: 0x70
@@ -583,6 +598,25 @@ _add:
             bitOffset: 18
             bitWidth: 14
             writeConstraint: [0, 16383]
+      COEX_LE:
+        description: Low energy coexistence interface
+        addressOffset: 0x150
+        size: 32
+        access: read-write
+        fields:
+          ENABLE:
+            description: Priority signaling enable
+            bitOffset: 0
+            bitWidth: 1
+          PTI:
+            description: Packet traffic information
+            bitOffset: 4
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          WLAN:
+            description: Wireless LAN coexistence
+            bitOffset: 1
+            bitWidth: 1
       RX_DESC_BASE:
         description: Receive descriptor exchange memory mapping
         addressOffset: 0x210
@@ -747,6 +781,21 @@ _add:
             description: Clear interrupt FIFO
             bitOffset: 31
             bitWidth: 1
+      COEX_BT:
+        description: Bluetooth coexistence interface
+        addressOffset: 0x530
+        size: 32
+        access: read-write
+        fields:
+          ENABLE:
+            description: Priority signaling enable
+            bitOffset: 0
+            bitWidth: 1
+          PTI:
+            description: Packet traffic information
+            bitOffset: 4
+            bitWidth: 4
+            writeConstraint: [0, 15]
   BTBB:
     description: Bluetooth baseband
     baseAddress: 0x60011000
@@ -756,6 +805,27 @@ _add:
       size: 0x8b4
       usage: registers
     registers:
+      POWER_CTRL:
+        description: Bluetooth channel power sampling
+        addressOffset: 0x4
+        size: 32
+        access: read-write
+        fields:
+          MODE:
+            description: Channel power control
+            bitOffset: 8
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      CHANNEL_POWER:
+        description: Bluetooth channel power readout
+        addressOffset: 0xb0
+        size: 32
+        access: read-only
+        fields:
+          VALUE:
+            description: Signed channel power code
+            bitOffset: 0
+            bitWidth: 8
       RX_CONFIG:
         description: Receiver configuration
         addressOffset: 0x8
@@ -1187,6 +1257,11 @@ _add:
             bitOffset: 1
             bitWidth: 5
             writeConstraint: [0, 31]
+          COEX_CONFIG:
+            description: Coexistence configuration
+            bitOffset: 6
+            bitWidth: 2
+            writeConstraint: [0, 3]
           CONFIG_8:
             description: target control at bit 8
             bitOffset: 8
@@ -1366,6 +1441,17 @@ _add:
       size: 0x178
       usage: registers
     registers:
+      BT_FILTER:
+        description: Bluetooth front end filter
+        addressOffset: 0x100
+        size: 32
+        access: read-write
+        fields:
+          CONFIG:
+            description: Bluetooth filter configuration
+            bitOffset: 22
+            bitWidth: 4
+            writeConstraint: [0, 15]
       BT_RX:
         description: Bluetooth receiver front end
         addressOffset: 0xfc

@@ -26,6 +26,16 @@ _add:
                 dimIncrement: 4
                 addressOffset: 0x100
                 access: read-write
+            BT_RX_CONFIG:
+                description: Shared MAC configuration for Bluetooth reception
+                addressOffset: 0xc18
+                size: 32
+                access: read-write
+                fields:
+                    OPTION31:
+                        description: Bluetooth receive configuration bit 31
+                        bitOffset: 31
+                        bitWidth: 1
             CTRL:
                 description: Exact name and meaning unknown, used for initializing the MAC
                 addressOffset: 0xca0
@@ -162,6 +172,80 @@ _add:
                 addressOffset: 0x2060
                 access: read-write
                 description: Target of a TSF timer, written by tsf_hal_set_timer_target
+            COEX_CONFIG:
+                description: Coexistence priority configuration
+                addressOffset: 0x2084
+                size: 32
+                access: read-write
+                fields:
+                    ENABLE:
+                        description: Enable coexistence priority interface
+                        bitOffset: 0
+                        bitWidth: 1
+                    CONFIG:
+                        description: Priority control settings
+                        bitOffset: 8
+                        bitWidth: 12
+                        writeConstraint: [0, 4095]
+                    PTI:
+                        description: Priority parameter
+                        bitOffset: 24
+                        bitWidth: 4
+                        writeConstraint: [0, 15]
+            COEX_WAIT_A:
+                description: Coexistence wait timing
+                addressOffset: 0x2098
+                size: 32
+                access: read-write
+                fields:
+                    WAIT:
+                        description: First wait time
+                        bitOffset: 16
+                        bitWidth: 16
+                        writeConstraint: [0, 65535]
+            COEX_WAIT_B:
+                description: Coexistence wait timing and window
+                addressOffset: 0x209c
+                size: 32
+                access: read-write
+                fields:
+                    WINDOW:
+                        description: Timing window
+                        bitOffset: 0
+                        bitWidth: 16
+                        writeConstraint: [0, 65535]
+                    WAIT:
+                        description: Second wait time
+                        bitOffset: 16
+                        bitWidth: 16
+                        writeConstraint: [0, 65535]
+            COEX_TIMER11:
+                description: Coexistence timer 11 control
+                addressOffset: 0x2100
+                size: 32
+                access: read-write
+                fields:
+                    DURATION:
+                        description: Request duration
+                        bitOffset: 0
+                        bitWidth: 24
+                    PTI:
+                        description: Request priority
+                        bitOffset: 24
+                        bitWidth: 4
+                        writeConstraint: [0, 15]
+                    FORCE:
+                        description: Force request
+                        bitOffset: 28
+                        bitWidth: 1
+                    BLUETOOTH:
+                        description: Bluetooth owner
+                        bitOffset: 30
+                        bitWidth: 1
+                    ENABLE:
+                        description: Enable request
+                        bitOffset: 31
+                        bitWidth: 1
             PWR_INT_ENABLE:
                 addressOffset: 0x2110
                 access: read-write

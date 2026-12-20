@@ -2,21 +2,24 @@
 #[cfg_attr(feature = "impl-register-debug", derive(Debug))]
 #[doc = "Register block"]
 pub struct RegisterBlock {
-    _reserved0: [u8; 0x08],
+    _reserved0: [u8; 0x04],
+    power_ctrl: POWER_CTRL,
     rx_config: RX_CONFIG,
-    _reserved1: [u8; 0x14],
+    _reserved2: [u8; 0x14],
     dpo_a: DPO_A,
     dpo_b: DPO_B,
     dpo_c: DPO_C,
-    _reserved4: [u8; 0x0c],
+    _reserved5: [u8; 0x0c],
     dpo_d: DPO_D,
-    _reserved5: [u8; 0x10],
+    _reserved6: [u8; 0x10],
     link_config: LINK_CONFIG,
     rx_timing: RX_TIMING,
-    _reserved7: [u8; 0x10],
+    _reserved8: [u8; 0x10],
     corr_a: CORR_A,
     corr_b: CORR_B,
-    _reserved9: [u8; 0x07d4],
+    _reserved10: [u8; 0x44],
+    channel_power: CHANNEL_POWER,
+    _reserved11: [u8; 0x078c],
     gain_target: GAIN_TARGET,
     gain_ref: GAIN_REF,
     gain_limit: GAIN_LIMIT,
@@ -25,11 +28,11 @@ pub struct RegisterBlock {
     gain_ctrl: GAIN_CTRL,
     gain_a: GAIN_A,
     gain_b: GAIN_B,
-    _reserved17: [u8; 0x08],
-    cca_config: CCA_CONFIG,
-    _reserved18: [u8; 0x1c],
-    search_ctrl: SEARCH_CTRL,
     _reserved19: [u8; 0x08],
+    cca_config: CCA_CONFIG,
+    _reserved20: [u8; 0x1c],
+    search_ctrl: SEARCH_CTRL,
+    _reserved21: [u8; 0x08],
     gain_peak: GAIN_PEAK,
     gain_track: GAIN_TRACK,
     gain_window: GAIN_WINDOW,
@@ -40,6 +43,11 @@ pub struct RegisterBlock {
     rx_target: RX_TARGET,
 }
 impl RegisterBlock {
+    #[doc = "0x04 - Bluetooth channel power sampling"]
+    #[inline(always)]
+    pub const fn power_ctrl(&self) -> &POWER_CTRL {
+        &self.power_ctrl
+    }
     #[doc = "0x08 - Receiver configuration"]
     #[inline(always)]
     pub const fn rx_config(&self) -> &RX_CONFIG {
@@ -84,6 +92,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn corr_b(&self) -> &CORR_B {
         &self.corr_b
+    }
+    #[doc = "0xb0 - Bluetooth channel power readout"]
+    #[inline(always)]
+    pub const fn channel_power(&self) -> &CHANNEL_POWER {
+        &self.channel_power
     }
     #[doc = "0x840 - Receiver gain target"]
     #[inline(always)]
@@ -176,6 +189,14 @@ impl RegisterBlock {
         &self.rx_target
     }
 }
+#[doc = "POWER_CTRL (rw) register accessor: Bluetooth channel power sampling\n\nYou can [`read`](crate::Reg::read) this register and get [`power_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`power_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@power_ctrl`] module"]
+pub type POWER_CTRL = crate::Reg<power_ctrl::POWER_CTRL_SPEC>;
+#[doc = "Bluetooth channel power sampling"]
+pub mod power_ctrl;
+#[doc = "CHANNEL_POWER (r) register accessor: Bluetooth channel power readout\n\nYou can [`read`](crate::Reg::read) this register and get [`channel_power::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@channel_power`] module"]
+pub type CHANNEL_POWER = crate::Reg<channel_power::CHANNEL_POWER_SPEC>;
+#[doc = "Bluetooth channel power readout"]
+pub mod channel_power;
 #[doc = "RX_CONFIG (rw) register accessor: Receiver configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_config::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_config::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_config`] module"]
 pub type RX_CONFIG = crate::Reg<rx_config::RX_CONFIG_SPEC>;
 #[doc = "Receiver configuration"]
