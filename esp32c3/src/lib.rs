@@ -613,3 +613,5 @@ impl core::fmt::Debug for XTS_AES {
 pub mod xts_aes;
 #[path = "../wifi_rx.rs"]
 pub mod wifi_rx;
+#[path = "../wifi_tx.rs"]
+pub mod wifi_tx;

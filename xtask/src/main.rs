@@ -325,6 +325,8 @@ fn generate_package(workspace: &Path, chip: &Chip) -> Result<()> {
             .open(path.join("src/lib.rs"))?;
         writeln!(lib, "#[path = \"../wifi_rx.rs\"]")?;
         writeln!(lib, "pub mod wifi_rx;")?;
+        writeln!(lib, "#[path = \"../wifi_tx.rs\"]")?;
+        writeln!(lib, "pub mod wifi_tx;")?;
     }
 
     Ok(())
