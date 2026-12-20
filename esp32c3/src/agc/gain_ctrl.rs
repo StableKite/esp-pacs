@@ -6,17 +6,27 @@ pub type W = crate::W<GAIN_CTRL_SPEC>;
 pub type CONFIG_0_R = crate::BitReader;
 #[doc = "Field `CONFIG_0` writer - gain ctrl control at bit 0"]
 pub type CONFIG_0_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `LEVEL` reader - Wi-Fi level at bit 2"]
+pub type LEVEL_R = crate::FieldReader;
+#[doc = "Field `LEVEL` writer - Wi-Fi level at bit 2"]
+pub type LEVEL_W<'a, REG> = crate::FieldWriter<'a, REG, 7, u8, crate::Safe>;
 impl R {
     #[doc = "Bit 0 - gain ctrl control at bit 0"]
     #[inline(always)]
     pub fn config_0(&self) -> CONFIG_0_R {
         CONFIG_0_R::new((self.bits & 1) != 0)
     }
+    #[doc = "Bits 2:8 - Wi-Fi level at bit 2"]
+    #[inline(always)]
+    pub fn level(&self) -> LEVEL_R {
+        LEVEL_R::new(((self.bits >> 2) & 0x7f) as u8)
+    }
 }
 #[cfg(feature = "impl-register-debug")]
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("GAIN_CTRL")
+            .field("level", &self.level())
             .field("config_0", &self.config_0())
             .finish()
     }
@@ -26,6 +36,11 @@ impl W {
     #[inline(always)]
     pub fn config_0(&mut self) -> CONFIG_0_W<'_, GAIN_CTRL_SPEC> {
         CONFIG_0_W::new(self, 0)
+    }
+    #[doc = "Bits 2:8 - Wi-Fi level at bit 2"]
+    #[inline(always)]
+    pub fn level(&mut self) -> LEVEL_W<'_, GAIN_CTRL_SPEC> {
+        LEVEL_W::new(self, 2)
     }
 }
 #[doc = "Receiver gain ctrl\n\nYou can [`read`](crate::Reg::read) this register and get [`gain_ctrl::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`gain_ctrl::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]

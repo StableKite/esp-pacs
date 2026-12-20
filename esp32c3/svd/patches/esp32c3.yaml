@@ -1212,9 +1212,44 @@ _add:
     groupName: AGC
     addressBlock:
       offset: 0x0
-      size: 0x404
+      size: 0x880
       usage: registers
     registers:
+      WIFI_LEVEL:
+        description: Wi-Fi receive configuration at 0x13c
+        addressOffset: 0x13c
+        size: 32
+        access: read-write
+        fields:
+          LEVEL:
+            description: Wi-Fi level at bit 18
+            bitOffset: 18
+            bitWidth: 7
+            writeConstraint: [0, 127]
+      WIFI_RATE_A:
+        description: Wi-Fi receive configuration at 0x860
+        addressOffset: 0x860
+        size: 32
+        access: read-write
+        fields:
+          OPTION10:
+            description: Wi-Fi option10 at bit 10
+            bitOffset: 10
+            bitWidth: 1
+          OPTION11:
+            description: Wi-Fi option11 at bit 11
+            bitOffset: 11
+            bitWidth: 1
+      WIFI_RATE_B:
+        description: Wi-Fi receive configuration at 0x87c
+        addressOffset: 0x87c
+        size: 32
+        access: read-write
+        fields:
+          OPTION11:
+            description: Wi-Fi option11 at bit 11
+            bitOffset: 11
+            bitWidth: 1
       WIFI_BB:
         description: Wi-Fi baseband settings
         addressOffset: 0x400
@@ -1274,6 +1309,11 @@ _add:
         size: 32
         access: read-write
         fields:
+          INITIAL:
+            description: Wi-Fi initial at bit 8
+            bitOffset: 8
+            bitWidth: 7
+            writeConstraint: [0, 127]
           FORCE:
             description: Override gain index
             bitOffset: 23
@@ -1345,6 +1385,11 @@ _add:
         size: 32
         access: read-write
         fields:
+          LEVEL:
+            description: Wi-Fi level at bit 2
+            bitOffset: 2
+            bitWidth: 7
+            writeConstraint: [0, 127]
           CONFIG_0:
             description: gain ctrl control at bit 0
             bitOffset: 0
@@ -1355,6 +1400,16 @@ _add:
         size: 32
         access: read-write
         fields:
+          LIMIT_A:
+            description: Wi-Fi limit a at bit 0
+            bitOffset: 0
+            bitWidth: 7
+            writeConstraint: [0, 127]
+          LIMIT_B:
+            description: Wi-Fi limit b at bit 7
+            bitOffset: 7
+            bitWidth: 7
+            writeConstraint: [0, 127]
           BT_MAX:
             description: Maximum Bluetooth receive gain index
             bitOffset: 15
@@ -2530,3 +2585,19 @@ SENSITIVE:
 
 _delete:
   UHCI1
+
+WIFI:
+  FILTER_CONTROL%s:
+    _add:
+      OPTION5:
+        description: Wi-Fi option5 at bit 5
+        bitOffset: 5
+        bitWidth: 1
+      OPTION6:
+        description: Wi-Fi option6 at bit 6
+        bitOffset: 6
+        bitWidth: 1
+      OPTION11:
+        description: Wi-Fi option11 at bit 11
+        bitOffset: 11
+        bitWidth: 1

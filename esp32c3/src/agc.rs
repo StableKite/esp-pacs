@@ -21,13 +21,19 @@ pub struct RegisterBlock {
     gain_table: GAIN_TABLE,
     _reserved10: [u8; 0x28],
     gain_ref: GAIN_REF,
-    _reserved11: [u8; 0x70],
+    _reserved11: [u8; 0x68],
+    wifi_level: WIFI_LEVEL,
+    _reserved12: [u8; 0x04],
     window: WINDOW,
-    _reserved12: [u8; 0x58],
+    _reserved13: [u8; 0x58],
     rssi: RSSI,
     peak: PEAK,
-    _reserved14: [u8; 0x0258],
+    _reserved15: [u8; 0x0258],
     wifi_bb: WIFI_BB,
+    _reserved16: [u8; 0x045c],
+    wifi_rate_a: WIFI_RATE_A,
+    _reserved17: [u8; 0x18],
+    wifi_rate_b: WIFI_RATE_B,
 }
 impl RegisterBlock {
     #[doc = "0x1c - Wi-Fi AGC threshold"]
@@ -85,6 +91,11 @@ impl RegisterBlock {
     pub const fn gain_ref(&self) -> &GAIN_REF {
         &self.gain_ref
     }
+    #[doc = "0x13c - Wi-Fi receive configuration at 0x13c"]
+    #[inline(always)]
+    pub const fn wifi_level(&self) -> &WIFI_LEVEL {
+        &self.wifi_level
+    }
     #[doc = "0x144 - Receiver window"]
     #[inline(always)]
     pub const fn window(&self) -> &WINDOW {
@@ -105,7 +116,29 @@ impl RegisterBlock {
     pub const fn wifi_bb(&self) -> &WIFI_BB {
         &self.wifi_bb
     }
+    #[doc = "0x860 - Wi-Fi receive configuration at 0x860"]
+    #[inline(always)]
+    pub const fn wifi_rate_a(&self) -> &WIFI_RATE_A {
+        &self.wifi_rate_a
+    }
+    #[doc = "0x87c - Wi-Fi receive configuration at 0x87c"]
+    #[inline(always)]
+    pub const fn wifi_rate_b(&self) -> &WIFI_RATE_B {
+        &self.wifi_rate_b
+    }
 }
+#[doc = "WIFI_LEVEL (rw) register accessor: Wi-Fi receive configuration at 0x13c\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_level::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_level::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_level`] module"]
+pub type WIFI_LEVEL = crate::Reg<wifi_level::WIFI_LEVEL_SPEC>;
+#[doc = "Wi-Fi receive configuration at 0x13c"]
+pub mod wifi_level;
+#[doc = "WIFI_RATE_A (rw) register accessor: Wi-Fi receive configuration at 0x860\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_rate_a::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_rate_a::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_rate_a`] module"]
+pub type WIFI_RATE_A = crate::Reg<wifi_rate_a::WIFI_RATE_A_SPEC>;
+#[doc = "Wi-Fi receive configuration at 0x860"]
+pub mod wifi_rate_a;
+#[doc = "WIFI_RATE_B (rw) register accessor: Wi-Fi receive configuration at 0x87c\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_rate_b::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_rate_b::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_rate_b`] module"]
+pub type WIFI_RATE_B = crate::Reg<wifi_rate_b::WIFI_RATE_B_SPEC>;
+#[doc = "Wi-Fi receive configuration at 0x87c"]
+pub mod wifi_rate_b;
 #[doc = "WIFI_BB (rw) register accessor: Wi-Fi baseband settings\n\nYou can [`read`](crate::Reg::read) this register and get [`wifi_bb::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`wifi_bb::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@wifi_bb`] module"]
 pub type WIFI_BB = crate::Reg<wifi_bb::WIFI_BB_SPEC>;
 #[doc = "Wi-Fi baseband settings"]

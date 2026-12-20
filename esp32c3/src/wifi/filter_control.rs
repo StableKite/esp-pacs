@@ -18,10 +18,22 @@ pub type BLOCK_MULTICAST_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type SCAN_MODE_R = crate::BitReader;
 #[doc = "Field `SCAN_MODE` writer - Receive beacon frames"]
 pub type SCAN_MODE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `OPTION5` reader - Wi-Fi option5 at bit 5"]
+pub type OPTION5_R = crate::BitReader;
+#[doc = "Field `OPTION5` writer - Wi-Fi option5 at bit 5"]
+pub type OPTION5_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `OPTION6` reader - Wi-Fi option6 at bit 6"]
+pub type OPTION6_R = crate::BitReader;
+#[doc = "Field `OPTION6` writer - Wi-Fi option6 at bit 6"]
+pub type OPTION6_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `DATA_AND_MGMT_MODE` reader - Receive everything except control frames"]
 pub type DATA_AND_MGMT_MODE_R = crate::BitReader;
 #[doc = "Field `DATA_AND_MGMT_MODE` writer - Receive everything except control frames"]
 pub type DATA_AND_MGMT_MODE_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `OPTION11` reader - Wi-Fi option11 at bit 11"]
+pub type OPTION11_R = crate::BitReader;
+#[doc = "Field `OPTION11` writer - Wi-Fi option11 at bit 11"]
+pub type OPTION11_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
     #[doc = "Bit 0 - Block unicast frames not matching the address filter"]
     #[inline(always)]
@@ -43,10 +55,25 @@ impl R {
     pub fn scan_mode(&self) -> SCAN_MODE_R {
         SCAN_MODE_R::new(((self.bits >> 4) & 1) != 0)
     }
+    #[doc = "Bit 5 - Wi-Fi option5 at bit 5"]
+    #[inline(always)]
+    pub fn option5(&self) -> OPTION5_R {
+        OPTION5_R::new(((self.bits >> 5) & 1) != 0)
+    }
+    #[doc = "Bit 6 - Wi-Fi option6 at bit 6"]
+    #[inline(always)]
+    pub fn option6(&self) -> OPTION6_R {
+        OPTION6_R::new(((self.bits >> 6) & 1) != 0)
+    }
     #[doc = "Bit 8 - Receive everything except control frames"]
     #[inline(always)]
     pub fn data_and_mgmt_mode(&self) -> DATA_AND_MGMT_MODE_R {
         DATA_AND_MGMT_MODE_R::new(((self.bits >> 8) & 1) != 0)
+    }
+    #[doc = "Bit 11 - Wi-Fi option11 at bit 11"]
+    #[inline(always)]
+    pub fn option11(&self) -> OPTION11_R {
+        OPTION11_R::new(((self.bits >> 11) & 1) != 0)
     }
 }
 #[cfg(feature = "impl-register-debug")]
@@ -58,6 +85,9 @@ impl core::fmt::Debug for R {
             .field("block_multicast", &self.block_multicast())
             .field("scan_mode", &self.scan_mode())
             .field("data_and_mgmt_mode", &self.data_and_mgmt_mode())
+            .field("option5", &self.option5())
+            .field("option6", &self.option6())
+            .field("option11", &self.option11())
             .finish()
     }
 }
@@ -82,10 +112,25 @@ impl W {
     pub fn scan_mode(&mut self) -> SCAN_MODE_W<'_, FILTER_CONTROL_SPEC> {
         SCAN_MODE_W::new(self, 4)
     }
+    #[doc = "Bit 5 - Wi-Fi option5 at bit 5"]
+    #[inline(always)]
+    pub fn option5(&mut self) -> OPTION5_W<'_, FILTER_CONTROL_SPEC> {
+        OPTION5_W::new(self, 5)
+    }
+    #[doc = "Bit 6 - Wi-Fi option6 at bit 6"]
+    #[inline(always)]
+    pub fn option6(&mut self) -> OPTION6_W<'_, FILTER_CONTROL_SPEC> {
+        OPTION6_W::new(self, 6)
+    }
     #[doc = "Bit 8 - Receive everything except control frames"]
     #[inline(always)]
     pub fn data_and_mgmt_mode(&mut self) -> DATA_AND_MGMT_MODE_W<'_, FILTER_CONTROL_SPEC> {
         DATA_AND_MGMT_MODE_W::new(self, 8)
+    }
+    #[doc = "Bit 11 - Wi-Fi option11 at bit 11"]
+    #[inline(always)]
+    pub fn option11(&mut self) -> OPTION11_W<'_, FILTER_CONTROL_SPEC> {
+        OPTION11_W::new(self, 11)
     }
 }
 #[doc = "Controls the RX filter for an interface\n\nYou can [`read`](crate::Reg::read) this register and get [`filter_control::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`filter_control::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
