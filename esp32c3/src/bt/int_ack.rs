@@ -16,6 +16,10 @@ pub type SKIP_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type ERROR_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `TIMER_HUS` writer - Write one to acknowledge the fine timer interrupt"]
 pub type TIMER_HUS_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `FIFO_ALMOST_FULL` writer - Acknowledge link interrupt FIFO almost full"]
+pub type FIFO_ALMOST_FULL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `FIFO_FULL` writer - Acknowledge link interrupt FIFO full"]
+pub type FIFO_FULL_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[cfg(feature = "impl-register-debug")]
 impl core::fmt::Debug for crate::generic::Reg<INT_ACK_SPEC> {
     fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
@@ -62,6 +66,16 @@ impl W {
     #[inline(always)]
     pub fn timer_hus(&mut self) -> TIMER_HUS_W<'_, INT_ACK_SPEC> {
         TIMER_HUS_W::new(self, 11)
+    }
+    #[doc = "Bit 21 - Acknowledge link interrupt FIFO almost full"]
+    #[inline(always)]
+    pub fn fifo_almost_full(&mut self) -> FIFO_ALMOST_FULL_W<'_, INT_ACK_SPEC> {
+        FIFO_ALMOST_FULL_W::new(self, 21)
+    }
+    #[doc = "Bit 22 - Acknowledge link interrupt FIFO full"]
+    #[inline(always)]
+    pub fn fifo_full(&mut self) -> FIFO_FULL_W<'_, INT_ACK_SPEC> {
+        FIFO_FULL_W::new(self, 22)
     }
 }
 #[doc = "Link layer interrupt acknowledgement\n\nYou can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ack::W`](W). See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]

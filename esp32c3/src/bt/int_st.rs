@@ -16,6 +16,10 @@ pub type SKIP_R = crate::BitReader;
 pub type ERROR_R = crate::BitReader;
 #[doc = "Field `TIMER_HUS` reader - Fine timer interrupt pending"]
 pub type TIMER_HUS_R = crate::BitReader;
+#[doc = "Field `FIFO_ALMOST_FULL` reader - Pending link interrupt FIFO almost full"]
+pub type FIFO_ALMOST_FULL_R = crate::BitReader;
+#[doc = "Field `FIFO_FULL` reader - Pending link interrupt FIFO full"]
+pub type FIFO_FULL_R = crate::BitReader;
 impl R {
     #[doc = "Bit 0 - Clock event pending"]
     #[inline(always)]
@@ -57,6 +61,16 @@ impl R {
     pub fn timer_hus(&self) -> TIMER_HUS_R {
         TIMER_HUS_R::new(((self.bits >> 11) & 1) != 0)
     }
+    #[doc = "Bit 21 - Pending link interrupt FIFO almost full"]
+    #[inline(always)]
+    pub fn fifo_almost_full(&self) -> FIFO_ALMOST_FULL_R {
+        FIFO_ALMOST_FULL_R::new(((self.bits >> 21) & 1) != 0)
+    }
+    #[doc = "Bit 22 - Pending link interrupt FIFO full"]
+    #[inline(always)]
+    pub fn fifo_full(&self) -> FIFO_FULL_R {
+        FIFO_FULL_R::new(((self.bits >> 22) & 1) != 0)
+    }
 }
 #[cfg(feature = "impl-register-debug")]
 impl core::fmt::Debug for R {
@@ -70,6 +84,8 @@ impl core::fmt::Debug for R {
             .field("skip", &self.skip())
             .field("error", &self.error())
             .field("timer_hus", &self.timer_hus())
+            .field("fifo_almost_full", &self.fifo_almost_full())
+            .field("fifo_full", &self.fifo_full())
             .finish()
     }
 }

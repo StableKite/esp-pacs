@@ -9,19 +9,21 @@ pub struct RegisterBlock {
     _reserved2: [u8; 0x0c],
     path_reset: PATH_RESET,
     gen_ctrl: GEN_CTRL,
-    _reserved4: [u8; 0x73],
-    pbus_ctrl: PBUS_CTRL,
+    _reserved4: [u8; 0x6b],
+    bt_rx: BT_RX,
     _reserved5: [u8; 0x04],
+    pbus_ctrl: PBUS_CTRL,
+    _reserved6: [u8; 0x04],
     pa_ctrl: PA_CTRL,
     rf_gate: RF_GATE,
-    _reserved7: [u8; 0x04],
+    _reserved8: [u8; 0x04],
     pbus_rd: [PBUS_RD; 4],
-    _reserved8: [u8; 0x18],
+    _reserved9: [u8; 0x18],
     iq_mode: IQ_MODE,
     iq_ctrl: IQ_CTRL,
-    _reserved10: [u8; 0x14],
+    _reserved11: [u8; 0x14],
     iq_sum: [IQ_SUM; 3],
-    _reserved11: [u8; 0x0c],
+    _reserved12: [u8; 0x0c],
     iq_status: IQ_STATUS,
 }
 impl RegisterBlock {
@@ -44,6 +46,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn gen_ctrl(&self) -> &GEN_CTRL {
         &self.gen_ctrl
+    }
+    #[doc = "0xfc - Bluetooth receiver front end"]
+    #[inline(always)]
+    pub const fn bt_rx(&self) -> &BT_RX {
+        &self.bt_rx
     }
     #[doc = "0x104 - Analog parallel bus commands"]
     #[inline(always)]
@@ -98,6 +105,10 @@ impl RegisterBlock {
         &self.iq_status
     }
 }
+#[doc = "BT_RX (rw) register accessor: Bluetooth receiver front end\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_rx::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_rx::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_rx`] module"]
+pub type BT_RX = crate::Reg<bt_rx::BT_RX_SPEC>;
+#[doc = "Bluetooth receiver front end"]
+pub mod bt_rx;
 #[doc = "PWDET_CTRL (rw) register accessor: Power detector control\n\nYou can [`read`](crate::Reg::read) this register and get [`pwdet_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pwdet_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pwdet_ctrl`] module"]
 pub type PWDET_CTRL = crate::Reg<pwdet_ctrl::PWDET_CTRL_SPEC>;
 #[doc = "Power detector control"]

@@ -121,6 +121,14 @@ _add:
             description: Enable fine timer interrupt
             bitOffset: 11
             bitWidth: 1
+          FIFO_ALMOST_FULL:
+            description: Enable link interrupt FIFO almost full
+            bitOffset: 21
+            bitWidth: 1
+          FIFO_FULL:
+            description: Enable link interrupt FIFO full
+            bitOffset: 22
+            bitWidth: 1
       INT_ST:
         description: Link layer interrupt status
         addressOffset: 0x10
@@ -159,6 +167,14 @@ _add:
             description: Fine timer interrupt pending
             bitOffset: 11
             bitWidth: 1
+          FIFO_ALMOST_FULL:
+            description: Pending link interrupt FIFO almost full
+            bitOffset: 21
+            bitWidth: 1
+          FIFO_FULL:
+            description: Pending link interrupt FIFO full
+            bitOffset: 22
+            bitWidth: 1
       INT_ACK:
         description: Link layer interrupt acknowledgement
         addressOffset: 0x18
@@ -196,6 +212,14 @@ _add:
           TIMER_HUS:
             description: Write one to acknowledge the fine timer interrupt
             bitOffset: 11
+            bitWidth: 1
+          FIFO_ALMOST_FULL:
+            description: Acknowledge link interrupt FIFO almost full
+            bitOffset: 21
+            bitWidth: 1
+          FIFO_FULL:
+            description: Acknowledge link interrupt FIFO full
+            bitOffset: 22
             bitWidth: 1
       NATIVE_CLK:
         description: Native clock capture
@@ -694,6 +718,35 @@ _add:
             bitOffset: 0
             bitWidth: 9
             writeConstraint: [0, 511]
+      IRQ_FIFO:
+        description: Link layer interrupt FIFO
+        addressOffset: 0x2d8
+        size: 32
+        access: read-write
+        fields:
+          POP:
+            description: Remove head entry
+            bitOffset: 0
+            bitWidth: 1
+          LIMIT:
+            description: Interrupt FIFO threshold
+            bitOffset: 1
+            bitWidth: 4
+            writeConstraint: [0, 15]
+          COUNT:
+            description: Number of queued interrupts
+            access: read-only
+            bitOffset: 5
+            bitWidth: 5
+          FLAGS:
+            description: Interrupts at the FIFO head
+            access: read-only
+            bitOffset: 10
+            bitWidth: 21
+          CLEAR:
+            description: Clear interrupt FIFO
+            bitOffset: 31
+            bitWidth: 1
   BTBB:
     description: Bluetooth baseband
     baseAddress: 0x60011000
@@ -714,6 +767,59 @@ _add:
             bitOffset: 23
             bitWidth: 6
             writeConstraint: [0, 63]
+      DPO_A:
+        description: Bluetooth receive DPO settings
+        addressOffset: 0x20
+        size: 32
+        access: read-write
+        fields:
+          LOW:
+            description: Low DPO setting
+            bitOffset: 0
+            bitWidth: 6
+            writeConstraint: [0, 63]
+          HIGH:
+            description: High DPO settings
+            bitOffset: 10
+            bitWidth: 8
+            writeConstraint: [0, 255]
+      DPO_B:
+        description: Bluetooth receive DPO settings
+        addressOffset: 0x24
+        size: 32
+        access: read-write
+        fields:
+          OPTION1:
+            description: DPO option at bit 1
+            bitOffset: 1
+            bitWidth: 1
+          HIGH:
+            description: High DPO setting
+            bitOffset: 27
+            bitWidth: 4
+            writeConstraint: [0, 15]
+      DPO_C:
+        description: Bluetooth receive DPO settings
+        addressOffset: 0x28
+        size: 32
+        access: read-write
+        fields:
+          MODE:
+            description: DPO mode
+            bitOffset: 4
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      DPO_D:
+        description: Bluetooth receive DPO settings
+        addressOffset: 0x38
+        size: 32
+        access: read-write
+        fields:
+          CONFIG:
+            description: DPO configuration
+            bitOffset: 7
+            bitWidth: 4
+            writeConstraint: [0, 15]
       LINK_CONFIG:
         description: Bluetooth link configuration
         addressOffset: 0x4c
@@ -723,6 +829,10 @@ _add:
           OPTION2:
             description: Link configuration bit 2
             bitOffset: 2
+            bitWidth: 1
+          FILTER:
+            description: Bluetooth RX filter select
+            bitOffset: 4
             bitWidth: 1
       RX_TIMING:
         description: Receiver timing configuration
@@ -735,6 +845,28 @@ _add:
             bitOffset: 0
             bitWidth: 11
             writeConstraint: [0, 2047]
+      CORR_A:
+        description: Bluetooth RX correlation settings A
+        addressOffset: 0x64
+        size: 32
+        access: read-write
+        fields:
+          PARAMS:
+            description: Correlation parameters
+            bitOffset: 2
+            bitWidth: 24
+            writeConstraint: [0, 16777215]
+      CORR_B:
+        description: Bluetooth RX correlation settings B
+        addressOffset: 0x68
+        size: 32
+        access: read-write
+        fields:
+          PARAMS:
+            description: Correlation parameters
+            bitOffset: 5
+            bitWidth: 27
+            writeConstraint: [0, 134217727]
       CCA_CONFIG:
         description: Bluetooth clear channel assessment
         addressOffset: 0x868
@@ -814,6 +946,17 @@ _add:
       size: 0x178
       usage: registers
     registers:
+      BT_RX:
+        description: Bluetooth receiver front end
+        addressOffset: 0xfc
+        size: 32
+        access: read-write
+        fields:
+          CONFIG:
+            description: Bluetooth receive configuration
+            bitOffset: 8
+            bitWidth: 8
+            writeConstraint: [0, 255]
       PWDET_CTRL:
         description: Power detector control
         addressOffset: 0x48

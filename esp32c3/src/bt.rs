@@ -57,6 +57,7 @@ pub struct RegisterBlock {
     em_error: EM_ERROR,
     rx_update: RX_UPDATE,
     em_ctrl: EM_CTRL,
+    irq_fifo: IRQ_FIFO,
 }
 impl RegisterBlock {
     #[doc = "0x00 - Bluetooth link layer control"]
@@ -267,6 +268,11 @@ impl RegisterBlock {
     pub const fn em_ctrl(&self) -> &EM_CTRL {
         &self.em_ctrl
     }
+    #[doc = "0x2d8 - Link layer interrupt FIFO"]
+    #[inline(always)]
+    pub const fn irq_fifo(&self) -> &IRQ_FIFO {
+        &self.irq_fifo
+    }
 }
 #[doc = "LINK_CTRL (rw) register accessor: Bluetooth link layer control\n\nYou can [`read`](crate::Reg::read) this register and get [`link_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`link_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@link_ctrl`] module"]
 pub type LINK_CTRL = crate::Reg<link_ctrl::LINK_CTRL_SPEC>;
@@ -420,3 +426,7 @@ pub mod rx_update;
 pub type EM_CTRL = crate::Reg<em_ctrl::EM_CTRL_SPEC>;
 #[doc = "Exchange memory configuration"]
 pub mod em_ctrl;
+#[doc = "IRQ_FIFO (rw) register accessor: Link layer interrupt FIFO\n\nYou can [`read`](crate::Reg::read) this register and get [`irq_fifo::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`irq_fifo::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@irq_fifo`] module"]
+pub type IRQ_FIFO = crate::Reg<irq_fifo::IRQ_FIFO_SPEC>;
+#[doc = "Link layer interrupt FIFO"]
+pub mod irq_fifo;

@@ -34,6 +34,14 @@ pub type ERROR_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type TIMER_HUS_R = crate::BitReader;
 #[doc = "Field `TIMER_HUS` writer - Enable fine timer interrupt"]
 pub type TIMER_HUS_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `FIFO_ALMOST_FULL` reader - Enable link interrupt FIFO almost full"]
+pub type FIFO_ALMOST_FULL_R = crate::BitReader;
+#[doc = "Field `FIFO_ALMOST_FULL` writer - Enable link interrupt FIFO almost full"]
+pub type FIFO_ALMOST_FULL_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `FIFO_FULL` reader - Enable link interrupt FIFO full"]
+pub type FIFO_FULL_R = crate::BitReader;
+#[doc = "Field `FIFO_FULL` writer - Enable link interrupt FIFO full"]
+pub type FIFO_FULL_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
     #[doc = "Bit 0 - Enable clock event interrupt"]
     #[inline(always)]
@@ -75,6 +83,16 @@ impl R {
     pub fn timer_hus(&self) -> TIMER_HUS_R {
         TIMER_HUS_R::new(((self.bits >> 11) & 1) != 0)
     }
+    #[doc = "Bit 21 - Enable link interrupt FIFO almost full"]
+    #[inline(always)]
+    pub fn fifo_almost_full(&self) -> FIFO_ALMOST_FULL_R {
+        FIFO_ALMOST_FULL_R::new(((self.bits >> 21) & 1) != 0)
+    }
+    #[doc = "Bit 22 - Enable link interrupt FIFO full"]
+    #[inline(always)]
+    pub fn fifo_full(&self) -> FIFO_FULL_R {
+        FIFO_FULL_R::new(((self.bits >> 22) & 1) != 0)
+    }
 }
 #[cfg(feature = "impl-register-debug")]
 impl core::fmt::Debug for R {
@@ -88,6 +106,8 @@ impl core::fmt::Debug for R {
             .field("skip", &self.skip())
             .field("error", &self.error())
             .field("timer_hus", &self.timer_hus())
+            .field("fifo_almost_full", &self.fifo_almost_full())
+            .field("fifo_full", &self.fifo_full())
             .finish()
     }
 }
@@ -131,6 +151,16 @@ impl W {
     #[inline(always)]
     pub fn timer_hus(&mut self) -> TIMER_HUS_W<'_, INT_ENA_SPEC> {
         TIMER_HUS_W::new(self, 11)
+    }
+    #[doc = "Bit 21 - Enable link interrupt FIFO almost full"]
+    #[inline(always)]
+    pub fn fifo_almost_full(&mut self) -> FIFO_ALMOST_FULL_W<'_, INT_ENA_SPEC> {
+        FIFO_ALMOST_FULL_W::new(self, 21)
+    }
+    #[doc = "Bit 22 - Enable link interrupt FIFO full"]
+    #[inline(always)]
+    pub fn fifo_full(&mut self) -> FIFO_FULL_W<'_, INT_ENA_SPEC> {
+        FIFO_FULL_W::new(self, 22)
     }
 }
 #[doc = "Link layer interrupt enables\n\nYou can [`read`](crate::Reg::read) this register and get [`int_ena::R`](R). You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`int_ena::W`](W). You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api)."]
