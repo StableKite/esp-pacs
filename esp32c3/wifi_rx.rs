@@ -129,3 +129,33 @@ impl crate::nrx::rx_setup::W {
         self
     }
 }
+
+// Each operation is restricted to the broadcast receiver address and its
+// exact 48-bit mask. Enable the filter separately after programming both.
+impl crate::wifi::filter_bank::addr_low::W {
+    pub fn broadcast(&mut self) -> &mut Self {
+        self.bits = u32::MAX;
+        self
+    }
+}
+
+impl crate::wifi::filter_bank::addr_high::W {
+    pub fn broadcast(&mut self) -> &mut Self {
+        self.bits = 0xffff;
+        self
+    }
+}
+
+impl crate::wifi::filter_bank::mask_low::W {
+    pub fn exact(&mut self) -> &mut Self {
+        self.bits = u32::MAX;
+        self
+    }
+}
+
+impl crate::wifi::filter_bank::mask_high::W {
+    pub fn exact_disabled(&mut self) -> &mut Self {
+        self.bits = 0xffff;
+        self
+    }
+}

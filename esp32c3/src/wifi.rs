@@ -8,72 +8,92 @@ pub struct RegisterBlock {
     rx_dma_list: RX_DMA_LIST,
     _reserved3: [u8; 0x08],
     rx_options: RX_OPTIONS,
-    _reserved4: [u8; 0x38],
+    rx_beacon: RX_BEACON,
+    _reserved5: [u8; 0x04],
+    rx_end: RX_END,
+    _reserved6: [u8; 0x2c],
     filter_control: [FILTER_CONTROL; 4],
-    _reserved5: [u8; 0x18],
+    beacon_dump: BEACON_DUMP,
+    _reserved8: [u8; 0x14],
     rx_ctrl_filter: [RX_CTRL_FILTER; 4],
-    _reserved6: [u8; 0x06f0],
+    _reserved9: [u8; 0x0204],
+    rx_info_e: RX_INFO_E,
+    rx_info_d: RX_INFO_D,
+    rx_info_c: RX_INFO_C,
+    _reserved12: [u8; 0x04e0],
     crypto_control: CRYPTO_CONTROL,
-    _reserved7: [u8; 0x0400],
+    _reserved13: [u8; 0x03e8],
+    mac_control: MAC_CONTROL,
+    _reserved14: [u8; 0x0c],
+    mac_clock: MAC_CLOCK,
+    _reserved15: [u8; 0x04],
     bt_rx_config: BT_RX_CONFIG,
-    _reserved8: [u8; 0x20],
+    _reserved16: [u8; 0x18],
+    mac_int_enable: MAC_INT_ENABLE,
+    _reserved17: [u8; 0x04],
     mac_interrupt: MAC_INTERRUPT,
-    _reserved9: [u8; 0x18],
+    _reserved18: [u8; 0x18],
     rx_dma_end: RX_DMA_END,
     rx_dma_start: RX_DMA_START,
     rx_dma_region: RX_DMA_REGION,
-    _reserved12: [u8; 0x04],
+    _reserved21: [u8; 0x04],
     rx_timing: RX_TIMING,
-    _reserved13: [u8; 0x30],
+    _reserved22: [u8; 0x04],
+    mac_rx_setup: MAC_RX_SETUP,
+    mac_rx_mode: MAC_RX_MODE,
+    _reserved24: [u8; 0x24],
     ctrl: CTRL,
     txq_state: TXQ_STATE,
-    _reserved15: [u8; 0x30],
+    _reserved26: [u8; 0x30],
     tx_slot_config: [TX_SLOT_CONFIG; 5],
-    _reserved16: [u8; 0x08],
+    _reserved27: [u8; 0x08],
     mac_start: MAC_START,
-    _reserved17: [u8; 0x04b0],
+    _reserved28: [u8; 0x38],
+    rx_info_a: RX_INFO_A,
+    rx_info_b: RX_INFO_B,
+    _reserved30: [u8; 0x0470],
     plcp1: (),
-    _reserved18: [u8; 0x04],
+    _reserved31: [u8; 0x04],
     tx_pti: (),
-    _reserved19: [u8; 0x04],
+    _reserved32: [u8; 0x04],
     ht_sig: (),
-    _reserved20: [u8; 0x10],
+    _reserved33: [u8; 0x10],
     ht_unknown: (),
-    _reserved21: [u8; 0x04],
+    _reserved34: [u8; 0x04],
     plcp2: (),
-    _reserved22: [u8; 0x04],
+    _reserved35: [u8; 0x04],
     duration: (),
-    _reserved23: [u8; 0x08],
+    _reserved36: [u8; 0x08],
     pmd: (),
-    _reserved24: [u8; 0x0210],
+    _reserved37: [u8; 0x0210],
     crypto_key_slot: [CRYPTO_KEY_SLOT; 25],
-    _reserved25: [u8; 0x0818],
+    _reserved38: [u8; 0x0818],
     mac_time: MAC_TIME,
-    _reserved26: [u8; 0x08],
+    _reserved39: [u8; 0x08],
     tsf_ctrl: TSF_CTRL,
     tsf_load_low: TSF_LOAD_LOW,
     tsf_load_high: TSF_LOAD_HIGH,
     tsf_time_low: TSF_TIME_LOW,
     tsf_time_high: TSF_TIME_HIGH,
     tbtt_start: TBTT_START,
-    _reserved32: [u8; 0x04],
+    _reserved45: [u8; 0x04],
     tsf_cfg: (),
-    _reserved33: [u8; 0x08],
+    _reserved46: [u8; 0x08],
     tbtt_cfg: (),
-    _reserved34: [u8; 0x2c],
+    _reserved47: [u8; 0x2c],
     tsf_timer_cfg: (),
-    _reserved35: [u8; 0x04],
+    _reserved48: [u8; 0x04],
     tsf_timer_target: (),
-    _reserved36: [u8; 0x24],
+    _reserved49: [u8; 0x24],
     coex_config: COEX_CONFIG,
-    _reserved37: [u8; 0x10],
+    _reserved50: [u8; 0x10],
     coex_wait_a: COEX_WAIT_A,
     coex_wait_b: COEX_WAIT_B,
-    _reserved39: [u8; 0x60],
+    _reserved52: [u8; 0x60],
     coex_timer11: COEX_TIMER11,
-    _reserved40: [u8; 0x0c],
+    _reserved53: [u8; 0x0c],
     pwr_int_enable: PWR_INT_ENABLE,
-    _reserved41: [u8; 0x04],
+    _reserved54: [u8; 0x04],
     pwr_interrupt: PWR_INTERRUPT,
 }
 impl RegisterBlock {
@@ -103,6 +123,16 @@ impl RegisterBlock {
     pub const fn rx_options(&self) -> &RX_OPTIONS {
         &self.rx_options
     }
+    #[doc = "0xa0 - Beacon filter control"]
+    #[inline(always)]
+    pub const fn rx_beacon(&self) -> &RX_BEACON {
+        &self.rx_beacon
+    }
+    #[doc = "0xa8 - Receive end state"]
+    #[inline(always)]
+    pub const fn rx_end(&self) -> &RX_END {
+        &self.rx_end
+    }
     #[doc = "0xd8..0xe8 - Controls the RX filter for an interface"]
     #[inline(always)]
     pub const fn filter_control(&self, n: usize) -> &FILTER_CONTROL {
@@ -113,6 +143,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub fn filter_control_iter(&self) -> impl Iterator<Item = &FILTER_CONTROL> {
         self.filter_control.iter()
+    }
+    #[doc = "0xe8 - Beacon delivery control"]
+    #[inline(always)]
+    pub const fn beacon_dump(&self) -> &BEACON_DUMP {
+        &self.beacon_dump
     }
     #[doc = "0x100..0x110 - Configures which control frames pass the RX filter. Setting a bit lets that frame type pass the filter."]
     #[inline(always)]
@@ -125,15 +160,45 @@ impl RegisterBlock {
     pub fn rx_ctrl_filter_iter(&self) -> impl Iterator<Item = &RX_CTRL_FILTER> {
         self.rx_ctrl_filter.iter()
     }
+    #[doc = "0x314 - Receive end information 4"]
+    #[inline(always)]
+    pub const fn rx_info_e(&self) -> &RX_INFO_E {
+        &self.rx_info_e
+    }
+    #[doc = "0x318 - Receive end information 3"]
+    #[inline(always)]
+    pub const fn rx_info_d(&self) -> &RX_INFO_D {
+        &self.rx_info_d
+    }
+    #[doc = "0x31c - Receive end information 2"]
+    #[inline(always)]
+    pub const fn rx_info_c(&self) -> &RX_INFO_C {
+        &self.rx_info_c
+    }
     #[doc = "0x800..0x818 - Control registers for hardware crypto"]
     #[inline(always)]
     pub const fn crypto_control(&self) -> &CRYPTO_CONTROL {
         &self.crypto_control
     }
+    #[doc = "0xc00 - MAC enable control"]
+    #[inline(always)]
+    pub const fn mac_control(&self) -> &MAC_CONTROL {
+        &self.mac_control
+    }
+    #[doc = "0xc10 - MAC clock configuration"]
+    #[inline(always)]
+    pub const fn mac_clock(&self) -> &MAC_CLOCK {
+        &self.mac_clock
+    }
     #[doc = "0xc18 - Shared MAC configuration for Bluetooth reception"]
     #[inline(always)]
     pub const fn bt_rx_config(&self) -> &BT_RX_CONFIG {
         &self.bt_rx_config
+    }
+    #[doc = "0xc34 - MAC interrupt enable"]
+    #[inline(always)]
+    pub const fn mac_int_enable(&self) -> &MAC_INT_ENABLE {
+        &self.mac_int_enable
     }
     #[doc = "0xc3c..0xc44 - Status and clear for the WIFI_MAC interrupt"]
     #[inline(always)]
@@ -160,6 +225,16 @@ impl RegisterBlock {
     pub const fn rx_timing(&self) -> &RX_TIMING {
         &self.rx_timing
     }
+    #[doc = "0xc74 - MAC receive configuration"]
+    #[inline(always)]
+    pub const fn mac_rx_setup(&self) -> &MAC_RX_SETUP {
+        &self.mac_rx_setup
+    }
+    #[doc = "0xc78 - MAC receive mode"]
+    #[inline(always)]
+    pub const fn mac_rx_mode(&self) -> &MAC_RX_MODE {
+        &self.mac_rx_mode
+    }
     #[doc = "0xca0 - MAC startup control"]
     #[inline(always)]
     pub const fn ctrl(&self) -> &CTRL {
@@ -185,6 +260,16 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn mac_start(&self) -> &MAC_START {
         &self.mac_start
+    }
+    #[doc = "0xd50 - Receive end information 0"]
+    #[inline(always)]
+    pub const fn rx_info_a(&self) -> &RX_INFO_A {
+        &self.rx_info_a
+    }
+    #[doc = "0xd54 - Receive end information 1"]
+    #[inline(always)]
+    pub const fn rx_info_b(&self) -> &RX_INFO_B {
+        &self.rx_info_b
     }
     #[doc = "0x11c8..0x11dc - PLCP1"]
     #[inline(always)]
@@ -560,11 +645,68 @@ pub mod filter_control;
 pub type RX_CTRL_FILTER = crate::Reg<rx_ctrl_filter::RX_CTRL_FILTER_SPEC>;
 #[doc = "Configures which control frames pass the RX filter. Setting a bit lets that frame type pass the filter."]
 pub mod rx_ctrl_filter;
+#[doc = "RX_BEACON (rw) register accessor: Beacon filter control\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_beacon::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_beacon::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_beacon`] module"]
+pub type RX_BEACON = crate::Reg<rx_beacon::RX_BEACON_SPEC>;
+#[doc = "Beacon filter control"]
+pub mod rx_beacon;
+#[doc = "RX_END (r) register accessor: Receive end state\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_end::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_end`] module"]
+pub type RX_END = crate::Reg<rx_end::RX_END_SPEC>;
+#[doc = "Receive end state"]
+pub mod rx_end;
+#[doc = "BEACON_DUMP (rw) register accessor: Beacon delivery control\n\nYou can [`read`](crate::Reg::read) this register and get [`beacon_dump::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`beacon_dump::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@beacon_dump`] module"]
+pub type BEACON_DUMP = crate::Reg<beacon_dump::BEACON_DUMP_SPEC>;
+#[doc = "Beacon delivery control"]
+pub mod beacon_dump;
+#[doc = "RX_INFO_A (r) register accessor: Receive end information 0\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_info_a::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_info_a`] module"]
+pub type RX_INFO_A = crate::Reg<rx_info_a::RX_INFO_A_SPEC>;
+#[doc = "Receive end information 0"]
+pub mod rx_info_a;
+#[doc = "RX_INFO_B (r) register accessor: Receive end information 1\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_info_b::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_info_b`] module"]
+pub type RX_INFO_B = crate::Reg<rx_info_b::RX_INFO_B_SPEC>;
+#[doc = "Receive end information 1"]
+pub mod rx_info_b;
+#[doc = "RX_INFO_C (r) register accessor: Receive end information 2\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_info_c::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_info_c`] module"]
+pub type RX_INFO_C = crate::Reg<rx_info_c::RX_INFO_C_SPEC>;
+#[doc = "Receive end information 2"]
+pub mod rx_info_c;
 #[doc = "Control registers for hardware crypto"]
 pub use self::crypto_control::CRYPTO_CONTROL;
 #[doc = r"Cluster"]
 #[doc = "Control registers for hardware crypto"]
 pub mod crypto_control;
+#[doc = "RX_INFO_D (r) register accessor: Receive end information 3\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_info_d::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_info_d`] module"]
+pub type RX_INFO_D = crate::Reg<rx_info_d::RX_INFO_D_SPEC>;
+#[doc = "Receive end information 3"]
+pub mod rx_info_d;
+#[doc = "RX_INFO_E (r) register accessor: Receive end information 4\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_info_e::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_info_e`] module"]
+pub type RX_INFO_E = crate::Reg<rx_info_e::RX_INFO_E_SPEC>;
+#[doc = "Receive end information 4"]
+pub mod rx_info_e;
+#[doc = "MAC_CONTROL (rw) register accessor: MAC enable control\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_control::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_control::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_control`] module"]
+pub type MAC_CONTROL = crate::Reg<mac_control::MAC_CONTROL_SPEC>;
+#[doc = "MAC enable control"]
+pub mod mac_control;
+#[doc = "MAC_INT_ENABLE (rw) register accessor: MAC interrupt enable\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_int_enable::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_int_enable::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_int_enable`] module"]
+pub type MAC_INT_ENABLE = crate::Reg<mac_int_enable::MAC_INT_ENABLE_SPEC>;
+#[doc = "MAC interrupt enable"]
+pub mod mac_int_enable;
+#[doc = "Status and clear for the WIFI_MAC interrupt"]
+pub use self::mac_interrupt::MAC_INTERRUPT;
+#[doc = r"Cluster"]
+#[doc = "Status and clear for the WIFI_MAC interrupt"]
+pub mod mac_interrupt;
+#[doc = "MAC_CLOCK (rw) register accessor: MAC clock configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_clock::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_clock::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_clock`] module"]
+pub type MAC_CLOCK = crate::Reg<mac_clock::MAC_CLOCK_SPEC>;
+#[doc = "MAC clock configuration"]
+pub mod mac_clock;
+#[doc = "MAC_RX_SETUP (rw) register accessor: MAC receive configuration\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_rx_setup::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_rx_setup::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_rx_setup`] module"]
+pub type MAC_RX_SETUP = crate::Reg<mac_rx_setup::MAC_RX_SETUP_SPEC>;
+#[doc = "MAC receive configuration"]
+pub mod mac_rx_setup;
+#[doc = "MAC_RX_MODE (rw) register accessor: MAC receive mode\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_rx_mode::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_rx_mode::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_rx_mode`] module"]
+pub type MAC_RX_MODE = crate::Reg<mac_rx_mode::MAC_RX_MODE_SPEC>;
+#[doc = "MAC receive mode"]
+pub mod mac_rx_mode;
 #[doc = "RX_DMA_END (rw) register accessor: Upper limit of the receive DMA memory window\n\nYou can [`read`](crate::Reg::read) this register and get [`rx_dma_end::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rx_dma_end::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rx_dma_end`] module"]
 pub type RX_DMA_END = crate::Reg<rx_dma_end::RX_DMA_END_SPEC>;
 #[doc = "Upper limit of the receive DMA memory window"]
@@ -581,11 +723,6 @@ pub mod rx_dma_region;
 pub type BT_RX_CONFIG = crate::Reg<bt_rx_config::BT_RX_CONFIG_SPEC>;
 #[doc = "Shared MAC configuration for Bluetooth reception"]
 pub mod bt_rx_config;
-#[doc = "Status and clear for the WIFI_MAC interrupt"]
-pub use self::mac_interrupt::MAC_INTERRUPT;
-#[doc = r"Cluster"]
-#[doc = "Status and clear for the WIFI_MAC interrupt"]
-pub mod mac_interrupt;
 #[doc = "MAC_START (rw) register accessor: MAC startup\n\nYou can [`read`](crate::Reg::read) this register and get [`mac_start::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`mac_start::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@mac_start`] module"]
 pub type MAC_START = crate::Reg<mac_start::MAC_START_SPEC>;
 #[doc = "MAC startup"]
