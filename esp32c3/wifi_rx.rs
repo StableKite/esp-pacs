@@ -54,7 +54,7 @@ impl Slot {
         [&self.flags, &self.data, &self.next].map(|v| v.load(Ordering::Acquire))
     }
 
-    /// Inspect a payload word after RX has stopped.
+    /// Inspect a word after RX has stopped or DMA has passed the slot.
     pub fn word(&self, index: usize) -> Option<u32> {
         self.page[..1023]
             .get(index)
@@ -73,6 +73,43 @@ impl Slot {
     pub fn guards_intact(&self) -> bool {
         self.guard.load(Ordering::Acquire) == GUARD
             && self.page[1023].load(Ordering::Acquire) == GUARD
+    }
+
+    fn in_ram(&self) -> bool {
+        (BASE..=END - core::mem::size_of::<Self>()).contains(&(self as *const Self as usize))
+            && self.data.load(Ordering::Acquire) == self.page.as_ptr() as u32
+            && self.guards_intact()
+            && self.page[553].load(Ordering::Acquire) == PROBE_WORD
+    }
+
+    /// Recycle an inactive compact descriptor onto a terminated list.
+    /// The caller must first observe DMA progress beyond this slot. A
+    /// valid static successor and a null tail are required. No page data
+    /// is copied. Invalidate the RX status before publishing the link.
+    pub fn append_compact(&'static self, successor: &'static Self, tail: &'static Self) -> bool {
+        if core::ptr::eq(self, tail)
+            || core::ptr::eq(self, successor)
+            || !self.in_ram()
+            || !successor.in_ram()
+            || !tail.in_ram()
+            || self.next.load(Ordering::Acquire) != successor as *const Self as u32
+            || tail.next.load(Ordering::Acquire) != 0
+        {
+            return false;
+        }
+        let flags = self.flags.load(Ordering::Acquire);
+        let len = (flags >> 12) & 0xfff;
+        if flags & 0xff00_0fff != 0xc000_08a4 || len > 2212 || len == 0 || len & 3 != 0 {
+            return false;
+        }
+        self.next.store(0, Ordering::Relaxed);
+        self.page[11].store(u32::MAX, Ordering::Relaxed);
+        self.flags.store(0x808a_48a4, Ordering::Release);
+        fence(Ordering::SeqCst);
+        tail.next
+            .store(self as *const Self as u32, Ordering::Release);
+        fence(Ordering::SeqCst);
+        true
     }
 
     fn prepare(&self, next: u32, probe: Option<RxLength>) {
@@ -108,6 +145,19 @@ impl rx_descr_base::W {
     /// stopping RX when using a shorter length.
     pub fn measured_slots(&mut self, list: &'static [Slot], length: RxLength) -> &mut Self {
         self.publish(list, Some(length))
+    }
+
+    /// Resume at a prepared compact tail only if DMA has exhausted the
+    /// preceding list. A failed check leaves the base unchanged.
+    pub fn resume_compact(&mut self, slot: &'static Slot) -> &mut Self {
+        if slot.in_ram()
+            && slot.flags.load(Ordering::Acquire) == 0x808a_48a4
+            && slot.next.load(Ordering::Acquire) == 0
+        {
+            fence(Ordering::SeqCst);
+            self.bits = slot as *const Slot as u32;
+        }
+        self
     }
 
     fn publish(&mut self, list: &'static [Slot], probe: Option<RxLength>) -> &mut Self {
