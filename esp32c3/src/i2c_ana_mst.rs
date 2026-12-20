@@ -29,14 +29,15 @@ pub struct RegisterBlock {
     freq_sel_b: FREQ_SEL_B,
     _reserved17: [u8; 0x08],
     freq_mem_sel: [FREQ_MEM_SEL; 2],
-    _reserved18: [u8; 0x18],
+    rf_init: RF_INIT,
+    _reserved19: [u8; 0x14],
     freq_wdata: FREQ_WDATA,
-    _reserved19: [u8; 0x04],
+    _reserved20: [u8; 0x04],
     freq_channel: FREQ_CHANNEL,
-    _reserved20: [u8; 0x10],
+    _reserved21: [u8; 0x10],
     freq_skip: FREQ_SKIP,
     freq_state: FREQ_STATE,
-    _reserved22: [u8; 0x04],
+    _reserved23: [u8; 0x04],
     freq_last: FREQ_LAST,
 }
 impl RegisterBlock {
@@ -154,6 +155,11 @@ impl RegisterBlock {
     pub fn freq_mem_sel_iter(&self) -> impl Iterator<Item = &FREQ_MEM_SEL> {
         self.freq_mem_sel.iter()
     }
+    #[doc = "0x130 - Analog RF initialization"]
+    #[inline(always)]
+    pub const fn rf_init(&self) -> &RF_INIT {
+        &self.rf_init
+    }
     #[doc = "0x148 - RF frequency table write data"]
     #[inline(always)]
     pub const fn freq_wdata(&self) -> &FREQ_WDATA {
@@ -252,6 +258,10 @@ pub mod freq_sel_b;
 pub type FREQ_MEM_SEL = crate::Reg<freq_mem_sel::FREQ_MEM_SEL_SPEC>;
 #[doc = "RF sequence table source selection"]
 pub mod freq_mem_sel;
+#[doc = "RF_INIT (rw) register accessor: Analog RF initialization\n\nYou can [`read`](crate::Reg::read) this register and get [`rf_init::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`rf_init::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@rf_init`] module"]
+pub type RF_INIT = crate::Reg<rf_init::RF_INIT_SPEC>;
+#[doc = "Analog RF initialization"]
+pub mod rf_init;
 #[doc = "FREQ_WDATA (rw) register accessor: RF frequency table write data\n\nYou can [`read`](crate::Reg::read) this register and get [`freq_wdata::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`freq_wdata::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@freq_wdata`] module"]
 pub type FREQ_WDATA = crate::Reg<freq_wdata::FREQ_WDATA_SPEC>;
 #[doc = "RF frequency table write data"]

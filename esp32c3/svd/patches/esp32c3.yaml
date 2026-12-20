@@ -553,6 +553,17 @@ _add:
             bitOffset: 0
             bitWidth: 8
             writeConstraint: [0, 255]
+      RF_INIT:
+        description: Analog RF initialization
+        addressOffset: 0x130
+        size: 32
+        access: read-write
+        resetValue: 0
+        fields:
+          INIT:
+            description: RF initialization signal
+            bitOffset: 17
+            bitWidth: 1
       FREQ_WDATA:
         description: RF frequency table write data
         addressOffset: 0x148
