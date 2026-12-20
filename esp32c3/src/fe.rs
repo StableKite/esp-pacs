@@ -5,34 +5,40 @@ pub struct RegisterBlock {
     tx_table: TX_TABLE,
     _reserved1: [u8; 0x20],
     tx_dig_gain: [TX_DIG_GAIN; 4],
-    _reserved2: [u8; 0x14],
+    _reserved2: [u8; 0x0c],
+    tone: TONE,
+    tone_second: TONE_SECOND,
     pwdet_ctrl: PWDET_CTRL,
-    _reserved3: [u8; 0x30],
+    tone_third: TONE_THIRD,
+    tone_step: TONE_STEP,
+    _reserved7: [u8; 0x28],
     rx_cfg: RX_CFG,
-    _reserved4: [u8; 0x0c],
+    _reserved8: [u8; 0x0c],
     path_reset: PATH_RESET,
     gen_ctrl: GEN_CTRL,
-    _reserved6: [u8; 0x37],
+    _reserved10: [u8; 0x37],
     mem_ctrl: MEM_CTRL,
     mem_data: MEM_DATA,
     mem_status: [MEM_STATUS; 4],
     pbus_range: [PBUS_RANGE; 6],
-    _reserved10: [u8; 0x04],
+    _reserved14: [u8; 0x04],
     bt_rx: BT_RX,
     bt_filter: BT_FILTER,
     pbus_ctrl: PBUS_CTRL,
-    _reserved13: [u8; 0x04],
+    _reserved17: [u8; 0x04],
     pa_ctrl: PA_CTRL,
     rf_gate: RF_GATE,
-    _reserved15: [u8; 0x04],
+    _reserved19: [u8; 0x04],
     pbus_rd: [PBUS_RD; 4],
-    _reserved16: [u8; 0x18],
+    _reserved20: [u8; 0x18],
     iq_mode: IQ_MODE,
     iq_ctrl: IQ_CTRL,
-    _reserved18: [u8; 0x14],
+    _reserved22: [u8; 0x14],
     iq_sum: [IQ_SUM; 3],
-    _reserved19: [u8; 0x0c],
+    _reserved23: [u8; 0x0c],
     iq_status: IQ_STATUS,
+    _reserved24: [u8; 0x6c],
+    tone_ctrl: TONE_CTRL,
 }
 impl RegisterBlock {
     #[doc = "0x00 - Transmit gain memory selection"]
@@ -51,10 +57,30 @@ impl RegisterBlock {
     pub fn tx_dig_gain_iter(&self) -> impl Iterator<Item = &TX_DIG_GAIN> {
         self.tx_dig_gain.iter()
     }
+    #[doc = "0x40 - First transmit calibration tone"]
+    #[inline(always)]
+    pub const fn tone(&self) -> &TONE {
+        &self.tone
+    }
+    #[doc = "0x44 - Second calibration tone state"]
+    #[inline(always)]
+    pub const fn tone_second(&self) -> &TONE_SECOND {
+        &self.tone_second
+    }
     #[doc = "0x48 - Power detector control"]
     #[inline(always)]
     pub const fn pwdet_ctrl(&self) -> &PWDET_CTRL {
         &self.pwdet_ctrl
+    }
+    #[doc = "0x4c - Third calibration tone state"]
+    #[inline(always)]
+    pub const fn tone_third(&self) -> &TONE_THIRD {
+        &self.tone_third
+    }
+    #[doc = "0x50 - Extra phase increment bits"]
+    #[inline(always)]
+    pub const fn tone_step(&self) -> &TONE_STEP {
+        &self.tone_step
     }
     #[doc = "0x7c - Receiver calibration configuration"]
     #[inline(always)]
@@ -165,6 +191,11 @@ impl RegisterBlock {
     pub const fn iq_status(&self) -> &IQ_STATUS {
         &self.iq_status
     }
+    #[doc = "0x1e4 - Transmit calibration tone control"]
+    #[inline(always)]
+    pub const fn tone_ctrl(&self) -> &TONE_CTRL {
+        &self.tone_ctrl
+    }
 }
 #[doc = "BT_FILTER (rw) register accessor: Front end filter\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_filter::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_filter::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_filter`] module"]
 pub type BT_FILTER = crate::Reg<bt_filter::BT_FILTER_SPEC>;
@@ -190,10 +221,30 @@ pub mod pbus_range;
 pub type BT_RX = crate::Reg<bt_rx::BT_RX_SPEC>;
 #[doc = "Bluetooth receiver front end"]
 pub mod bt_rx;
-#[doc = "TX_TABLE (r) register accessor: Transmit gain memory selection\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_table::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_table`] module"]
+#[doc = "TX_TABLE (rw) register accessor: Transmit gain memory selection\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_table::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_table::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_table`] module"]
 pub type TX_TABLE = crate::Reg<tx_table::TX_TABLE_SPEC>;
 #[doc = "Transmit gain memory selection"]
 pub mod tx_table;
+#[doc = "TONE (rw) register accessor: First transmit calibration tone\n\nYou can [`read`](crate::Reg::read) this register and get [`tone::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tone::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tone`] module"]
+pub type TONE = crate::Reg<tone::TONE_SPEC>;
+#[doc = "First transmit calibration tone"]
+pub mod tone;
+#[doc = "TONE_SECOND (r) register accessor: Second calibration tone state\n\nYou can [`read`](crate::Reg::read) this register and get [`tone_second::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tone_second`] module"]
+pub type TONE_SECOND = crate::Reg<tone_second::TONE_SECOND_SPEC>;
+#[doc = "Second calibration tone state"]
+pub mod tone_second;
+#[doc = "TONE_THIRD (r) register accessor: Third calibration tone state\n\nYou can [`read`](crate::Reg::read) this register and get [`tone_third::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tone_third`] module"]
+pub type TONE_THIRD = crate::Reg<tone_third::TONE_THIRD_SPEC>;
+#[doc = "Third calibration tone state"]
+pub mod tone_third;
+#[doc = "TONE_STEP (rw) register accessor: Extra phase increment bits\n\nYou can [`read`](crate::Reg::read) this register and get [`tone_step::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tone_step::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tone_step`] module"]
+pub type TONE_STEP = crate::Reg<tone_step::TONE_STEP_SPEC>;
+#[doc = "Extra phase increment bits"]
+pub mod tone_step;
+#[doc = "TONE_CTRL (rw) register accessor: Transmit calibration tone control\n\nYou can [`read`](crate::Reg::read) this register and get [`tone_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tone_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tone_ctrl`] module"]
+pub type TONE_CTRL = crate::Reg<tone_ctrl::TONE_CTRL_SPEC>;
+#[doc = "Transmit calibration tone control"]
+pub mod tone_ctrl;
 #[doc = "TX_DIG_GAIN (rw) register accessor: Wi-Fi transmit digital gains\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_dig_gain::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_dig_gain::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_dig_gain`] module"]
 pub type TX_DIG_GAIN = crate::Reg<tx_dig_gain::TX_DIG_GAIN_SPEC>;
 #[doc = "Wi-Fi transmit digital gains"]

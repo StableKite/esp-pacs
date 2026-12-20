@@ -1699,7 +1699,7 @@ _add:
     groupName: FE
     addressBlock:
       offset: 0x0
-      size: 0x178
+      size: 0x1e8
       usage: registers
     registers:
       BT_FILTER:
@@ -1810,12 +1810,83 @@ _add:
         description: Transmit gain memory selection
         addressOffset: 0x0
         size: 32
-        access: read-only
+        access: read-write
         fields:
           BASE:
+            access: read-only
             description: First Wi-Fi transmit gain entry
             bitOffset: 18
             bitWidth: 8
+          TONE_BYPASS:
+            description: Bypass the transmit calibration tone
+            bitOffset: 26
+            bitWidth: 1
+      TONE:
+        description: First transmit calibration tone
+        addressOffset: 0x40
+        size: 32
+        access: read-write
+        fields:
+          STEP:
+            description: Phase increment
+            bitOffset: 0
+            bitWidth: 10
+            writeConstraint: [0, 1023]
+          LEVEL:
+            description: Signed tone level code
+            bitOffset: 10
+            bitWidth: 8
+            writeConstraint: [0, 255]
+          ENABLE:
+            description: Enable first tone during a detector conversion
+            bitOffset: 18
+            bitWidth: 1
+          FINE:
+            description: Two additional low phase bits in TONE_STEP
+            bitOffset: 29
+            bitWidth: 1
+            access: read-only
+      TONE_SECOND:
+        description: Second calibration tone state
+        addressOffset: 0x44
+        size: 32
+        access: read-only
+        fields:
+          ENABLE:
+            description: Second tone active
+            bitOffset: 18
+            bitWidth: 1
+      TONE_THIRD:
+        description: Third calibration tone state
+        addressOffset: 0x4c
+        size: 32
+        access: read-only
+        fields:
+          ENABLE:
+            description: Third tone active
+            bitOffset: 18
+            bitWidth: 1
+      TONE_STEP:
+        description: Extra phase increment bits
+        addressOffset: 0x50
+        size: 32
+        access: read-write
+        fields:
+          FIRST:
+            description: Two low phase bits of the first calibration tone
+            bitOffset: 0
+            bitWidth: 2
+            writeConstraint: [0, 3]
+      TONE_CTRL:
+        description: Transmit calibration tone control
+        addressOffset: 0x1e4
+        size: 32
+        access: read-write
+        fields:
+          ACTIVE:
+            description: Select the calibration tone generator
+            bitOffset: 10
+            bitWidth: 1
       TX_DIG_GAIN%s:
         dim: 4
         dimIncrement: 0x4
