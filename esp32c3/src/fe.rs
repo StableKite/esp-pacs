@@ -3,41 +3,42 @@
 #[doc = "Register block"]
 pub struct RegisterBlock {
     tx_table: TX_TABLE,
-    _reserved1: [u8; 0x20],
+    _reserved1: [u8; 0x10],
+    bt_dig_gain: [BT_DIG_GAIN; 4],
     tx_dig_gain: [TX_DIG_GAIN; 4],
-    _reserved2: [u8; 0x0c],
+    _reserved3: [u8; 0x0c],
     tone: TONE,
     tone_second: TONE_SECOND,
     pwdet_ctrl: PWDET_CTRL,
     tone_third: TONE_THIRD,
     tone_step: TONE_STEP,
-    _reserved7: [u8; 0x28],
+    _reserved8: [u8; 0x28],
     rx_cfg: RX_CFG,
-    _reserved8: [u8; 0x0c],
+    _reserved9: [u8; 0x0c],
     path_reset: PATH_RESET,
     gen_ctrl: GEN_CTRL,
-    _reserved10: [u8; 0x37],
+    _reserved11: [u8; 0x37],
     mem_ctrl: MEM_CTRL,
     mem_data: MEM_DATA,
     mem_status: [MEM_STATUS; 4],
     pbus_range: [PBUS_RANGE; 6],
-    _reserved14: [u8; 0x04],
+    _reserved15: [u8; 0x04],
     bt_rx: BT_RX,
     bt_filter: BT_FILTER,
     pbus_ctrl: PBUS_CTRL,
-    _reserved17: [u8; 0x04],
+    _reserved18: [u8; 0x04],
     pa_ctrl: PA_CTRL,
     rf_gate: RF_GATE,
-    _reserved19: [u8; 0x04],
+    _reserved20: [u8; 0x04],
     pbus_rd: [PBUS_RD; 4],
-    _reserved20: [u8; 0x18],
+    _reserved21: [u8; 0x18],
     iq_mode: IQ_MODE,
     iq_ctrl: IQ_CTRL,
-    _reserved22: [u8; 0x14],
+    _reserved23: [u8; 0x14],
     iq_sum: [IQ_SUM; 3],
-    _reserved23: [u8; 0x0c],
+    _reserved24: [u8; 0x0c],
     iq_status: IQ_STATUS,
-    _reserved24: [u8; 0x6c],
+    _reserved25: [u8; 0x6c],
     tone_ctrl: TONE_CTRL,
 }
 impl RegisterBlock {
@@ -45,6 +46,17 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn tx_table(&self) -> &TX_TABLE {
         &self.tx_table
+    }
+    #[doc = "0x14..0x24 - Bluetooth transmit digital gains"]
+    #[inline(always)]
+    pub const fn bt_dig_gain(&self, n: usize) -> &BT_DIG_GAIN {
+        &self.bt_dig_gain[n]
+    }
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x14..0x24 - Bluetooth transmit digital gains"]
+    #[inline(always)]
+    pub fn bt_dig_gain_iter(&self) -> impl Iterator<Item = &BT_DIG_GAIN> {
+        self.bt_dig_gain.iter()
     }
     #[doc = "0x24..0x34 - Wi-Fi transmit digital gains"]
     #[inline(always)]
@@ -245,6 +257,10 @@ pub mod tone_step;
 pub type TONE_CTRL = crate::Reg<tone_ctrl::TONE_CTRL_SPEC>;
 #[doc = "Transmit calibration tone control"]
 pub mod tone_ctrl;
+#[doc = "BT_DIG_GAIN (rw) register accessor: Bluetooth transmit digital gains\n\nYou can [`read`](crate::Reg::read) this register and get [`bt_dig_gain::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`bt_dig_gain::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@bt_dig_gain`] module"]
+pub type BT_DIG_GAIN = crate::Reg<bt_dig_gain::BT_DIG_GAIN_SPEC>;
+#[doc = "Bluetooth transmit digital gains"]
+pub mod bt_dig_gain;
 #[doc = "TX_DIG_GAIN (rw) register accessor: Wi-Fi transmit digital gains\n\nYou can [`read`](crate::Reg::read) this register and get [`tx_dig_gain::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`tx_dig_gain::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@tx_dig_gain`] module"]
 pub type TX_DIG_GAIN = crate::Reg<tx_dig_gain::TX_DIG_GAIN_SPEC>;
 #[doc = "Wi-Fi transmit digital gains"]

@@ -1887,6 +1887,20 @@ _add:
             description: Select the calibration tone generator
             bitOffset: 10
             bitWidth: 1
+      BT_DIG_GAIN%s:
+        dim: 4
+        dimIncrement: 0x4
+        name: BT_DIG_GAIN%s
+        description: Bluetooth transmit digital gains
+        addressOffset: 0x14
+        size: 32
+        access: read-write
+        fields:
+          LEVELS:
+            description: Four gain codes in ascending power index order
+            bitOffset: 0
+            bitWidth: 32
+            writeConstraint: [0, 4294967295]
       TX_DIG_GAIN%s:
         dim: 4
         dimIncrement: 0x4
