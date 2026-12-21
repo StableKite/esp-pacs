@@ -14,6 +14,10 @@ pub type FILTER_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type RFPLL_MST0_R = crate::BitReader;
 #[doc = "Field `RFPLL_MST0` writer - Route RF PLL block 0x62 to analog I2C master 0"]
 pub type RFPLL_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `TXRF_MST0` reader - Route TX RF block 0x6B to analog I2C master 0"]
+pub type TXRF_MST0_R = crate::BitReader;
+#[doc = "Field `TXRF_MST0` writer - Route TX RF block 0x6B to analog I2C master 0"]
+pub type TXRF_MST0_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `BIAS_MST0` reader - Route BIAS to analog I2C master 0"]
 pub type BIAS_MST0_R = crate::BitReader;
 #[doc = "Field `BIAS_MST0` writer - Route BIAS to analog I2C master 0"]
@@ -50,6 +54,11 @@ impl R {
     pub fn rfpll_mst0(&self) -> RFPLL_MST0_R {
         RFPLL_MST0_R::new(((self.bits >> 7) & 1) != 0)
     }
+    #[doc = "Bit 8 - Route TX RF block 0x6B to analog I2C master 0"]
+    #[inline(always)]
+    pub fn txrf_mst0(&self) -> TXRF_MST0_R {
+        TXRF_MST0_R::new(((self.bits >> 8) & 1) != 0)
+    }
     #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
     #[inline(always)]
     pub fn bias_mst0(&self) -> BIAS_MST0_R {
@@ -83,6 +92,7 @@ impl core::fmt::Debug for R {
             .field("sdm_mst0", &self.sdm_mst0())
             .field("rfpll_mst0", &self.rfpll_mst0())
             .field("filter_mst0", &self.filter_mst0())
+            .field("txrf_mst0", &self.txrf_mst0())
             .field("bias_mst0", &self.bias_mst0())
             .field("ulp_cal_mst0", &self.ulp_cal_mst0())
             .field("bbpll_mst0", &self.bbpll_mst0())
@@ -106,6 +116,11 @@ impl W {
     #[inline(always)]
     pub fn rfpll_mst0(&mut self) -> RFPLL_MST0_W<'_, ANA_CONFIG2_SPEC> {
         RFPLL_MST0_W::new(self, 7)
+    }
+    #[doc = "Bit 8 - Route TX RF block 0x6B to analog I2C master 0"]
+    #[inline(always)]
+    pub fn txrf_mst0(&mut self) -> TXRF_MST0_W<'_, ANA_CONFIG2_SPEC> {
+        TXRF_MST0_W::new(self, 8)
     }
     #[doc = "Bit 9 - Route BIAS to analog I2C master 0"]
     #[inline(always)]

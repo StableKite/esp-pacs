@@ -14,6 +14,10 @@ pub type FILTER_RD_DIS_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type RFPLL_RD_DIS_R = crate::BitReader;
 #[doc = "Field `RFPLL_RD_DIS` writer - Disable analog readback from RF PLL block 0x62"]
 pub type RFPLL_RD_DIS_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `TXRF_RD_DIS` reader - Disable analog readback from TX RF block 0x6B"]
+pub type TXRF_RD_DIS_R = crate::BitReader;
+#[doc = "Field `TXRF_RD_DIS` writer - Disable analog readback from TX RF block 0x6B"]
+pub type TXRF_RD_DIS_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `BIAS_RD_DIS` reader - Disable analog readback from BIAS"]
 pub type BIAS_RD_DIS_R = crate::BitReader;
 #[doc = "Field `BIAS_RD_DIS` writer - Disable analog readback from BIAS"]
@@ -50,6 +54,11 @@ impl R {
     pub fn rfpll_rd_dis(&self) -> RFPLL_RD_DIS_R {
         RFPLL_RD_DIS_R::new(((self.bits >> 11) & 1) != 0)
     }
+    #[doc = "Bit 12 - Disable analog readback from TX RF block 0x6B"]
+    #[inline(always)]
+    pub fn txrf_rd_dis(&self) -> TXRF_RD_DIS_R {
+        TXRF_RD_DIS_R::new(((self.bits >> 12) & 1) != 0)
+    }
     #[doc = "Bit 13 - Disable analog readback from BIAS"]
     #[inline(always)]
     pub fn bias_rd_dis(&self) -> BIAS_RD_DIS_R {
@@ -83,6 +92,7 @@ impl core::fmt::Debug for R {
             .field("sdm_rd_dis", &self.sdm_rd_dis())
             .field("rfpll_rd_dis", &self.rfpll_rd_dis())
             .field("filter_rd_dis", &self.filter_rd_dis())
+            .field("txrf_rd_dis", &self.txrf_rd_dis())
             .field("bias_rd_dis", &self.bias_rd_dis())
             .field("ulp_cal_rd_dis", &self.ulp_cal_rd_dis())
             .field("bbpll_pd", &self.bbpll_pd())
@@ -106,6 +116,11 @@ impl W {
     #[inline(always)]
     pub fn rfpll_rd_dis(&mut self) -> RFPLL_RD_DIS_W<'_, ANA_CONFIG_SPEC> {
         RFPLL_RD_DIS_W::new(self, 11)
+    }
+    #[doc = "Bit 12 - Disable analog readback from TX RF block 0x6B"]
+    #[inline(always)]
+    pub fn txrf_rd_dis(&mut self) -> TXRF_RD_DIS_W<'_, ANA_CONFIG_SPEC> {
+        TXRF_RD_DIS_W::new(self, 12)
     }
     #[doc = "Bit 13 - Disable analog readback from BIAS"]
     #[inline(always)]

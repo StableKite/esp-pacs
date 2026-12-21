@@ -2243,6 +2243,10 @@ _add:
             description: Disable analog readback from filter block 0x67
             bitOffset: 10
             bitWidth: 1
+          TXRF_RD_DIS:
+            description: Disable analog readback from TX RF block 0x6B
+            bitOffset: 12
+            bitWidth: 1
           BIAS_RD_DIS:
             description: Disable analog readback from BIAS
             bitOffset: 13
@@ -2281,6 +2285,10 @@ _add:
           FILTER_MST0:
             description: Route filter block 0x67 to analog I2C master 0
             bitOffset: 6
+            bitWidth: 1
+          TXRF_MST0:
+            description: Route TX RF block 0x6B to analog I2C master 0
+            bitOffset: 8
             bitWidth: 1
           BIAS_MST0:
             description: Route BIAS to analog I2C master 0
