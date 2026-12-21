@@ -2310,6 +2310,32 @@ _add:
             description: "?"
             bitOffset: 16
             bitWidth: 1
+      TXDC_CTRL:
+        description: Transmit DC offset measurement
+        addressOffset: 0x4c
+        size: 32
+        access: read-write
+        fields:
+          COMMAND:
+            description: Comparator configuration and conversion trigger
+            bitOffset: 0
+            bitWidth: 24
+            writeConstraint: [0, 16777215]
+          DONE:
+            description: Comparator result ready
+            bitOffset: 24
+            bitWidth: 1
+            access: read-only
+          Q:
+            description: Decrease the quadrature offset
+            bitOffset: 30
+            bitWidth: 1
+            access: read-only
+          I:
+            description: Decrease the in-phase offset
+            bitOffset: 31
+            bitWidth: 1
+            access: read-only
       SAR_CTRL:
         description: Modem SAR conversion control and status
         addressOffset: 0x50

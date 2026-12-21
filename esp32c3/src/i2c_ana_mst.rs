@@ -7,37 +7,37 @@ pub struct RegisterBlock {
     ana_conf0: ANA_CONF0,
     ana_config: ANA_CONFIG,
     ana_config2: ANA_CONFIG2,
-    _reserved4: [u8; 0x04],
+    txdc_ctrl: TXDC_CTRL,
     sar_ctrl: SAR_CTRL,
     sar_timing: SAR_TIMING,
     sar_wait: SAR_WAIT,
     sar_pattern: SAR_PATTERN,
     sar_mux: SAR_MUX,
-    _reserved9: [u8; 0x1c],
+    _reserved10: [u8; 0x1c],
     sar_result: [SAR_RESULT; 8],
-    _reserved10: [u8; 0x20],
+    _reserved11: [u8; 0x20],
     freq_rdata: FREQ_RDATA,
     freq_ctrl: FREQ_CTRL,
     freq_values: FREQ_VALUES,
-    _reserved13: [u8; 0x04],
-    freq_sel_a: FREQ_SEL_A,
     _reserved14: [u8; 0x04],
+    freq_sel_a: FREQ_SEL_A,
+    _reserved15: [u8; 0x04],
     freq_addr: [FREQ_ADDR; 4],
-    _reserved15: [u8; 0x18],
-    freq_master: FREQ_MASTER,
     _reserved16: [u8; 0x18],
+    freq_master: FREQ_MASTER,
+    _reserved17: [u8; 0x18],
     freq_sel_b: FREQ_SEL_B,
-    _reserved17: [u8; 0x08],
+    _reserved18: [u8; 0x08],
     freq_mem_sel: [FREQ_MEM_SEL; 2],
     rf_init: RF_INIT,
-    _reserved19: [u8; 0x14],
+    _reserved20: [u8; 0x14],
     freq_wdata: FREQ_WDATA,
-    _reserved20: [u8; 0x04],
+    _reserved21: [u8; 0x04],
     freq_channel: FREQ_CHANNEL,
-    _reserved21: [u8; 0x10],
+    _reserved22: [u8; 0x10],
     freq_skip: FREQ_SKIP,
     freq_state: FREQ_STATE,
-    _reserved23: [u8; 0x04],
+    _reserved24: [u8; 0x04],
     freq_last: FREQ_LAST,
 }
 impl RegisterBlock {
@@ -66,6 +66,11 @@ impl RegisterBlock {
     #[inline(always)]
     pub const fn ana_config2(&self) -> &ANA_CONFIG2 {
         &self.ana_config2
+    }
+    #[doc = "0x4c - Transmit DC offset measurement"]
+    #[inline(always)]
+    pub const fn txdc_ctrl(&self) -> &TXDC_CTRL {
+        &self.txdc_ctrl
     }
     #[doc = "0x50 - Modem SAR conversion control and status"]
     #[inline(always)]
@@ -202,6 +207,10 @@ pub mod ana_config;
 pub type ANA_CONFIG2 = crate::Reg<ana_config2::ANA_CONFIG2_SPEC>;
 #[doc = "ANA_CONFIG2 register"]
 pub mod ana_config2;
+#[doc = "TXDC_CTRL (rw) register accessor: Transmit DC offset measurement\n\nYou can [`read`](crate::Reg::read) this register and get [`txdc_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`txdc_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@txdc_ctrl`] module"]
+pub type TXDC_CTRL = crate::Reg<txdc_ctrl::TXDC_CTRL_SPEC>;
+#[doc = "Transmit DC offset measurement"]
+pub mod txdc_ctrl;
 #[doc = "SAR_CTRL (rw) register accessor: Modem SAR conversion control and status\n\nYou can [`read`](crate::Reg::read) this register and get [`sar_ctrl::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`sar_ctrl::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@sar_ctrl`] module"]
 pub type SAR_CTRL = crate::Reg<sar_ctrl::SAR_CTRL_SPEC>;
 #[doc = "Modem SAR conversion control and status"]
