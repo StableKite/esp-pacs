@@ -18,6 +18,14 @@ pub type LIST_W<'a, REG> = crate::BitWriter<'a, REG>;
 pub type RX_DESC_R = crate::BitReader;
 #[doc = "Field `RX_DESC` writer - Receive descriptor mapping enable"]
 pub type RX_DESC_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `TX_DESC` reader - Transmit descriptor mapping enable"]
+pub type TX_DESC_R = crate::BitReader;
+#[doc = "Field `TX_DESC` writer - Transmit descriptor mapping enable"]
+pub type TX_DESC_W<'a, REG> = crate::BitWriter<'a, REG>;
+#[doc = "Field `ADV_DATA` reader - Advertising data mapping enable"]
+pub type ADV_DATA_R = crate::BitReader;
+#[doc = "Field `ADV_DATA` writer - Advertising data mapping enable"]
+pub type ADV_DATA_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `RX_BUF` reader - Receive buffer mapping enables"]
 pub type RX_BUF_R = crate::FieldReader<u16>;
 #[doc = "Field `RX_BUF` writer - Receive buffer mapping enables"]
@@ -43,6 +51,16 @@ impl R {
     pub fn rx_desc(&self) -> RX_DESC_R {
         RX_DESC_R::new(((self.bits >> 3) & 1) != 0)
     }
+    #[doc = "Bit 4 - Transmit descriptor mapping enable"]
+    #[inline(always)]
+    pub fn tx_desc(&self) -> TX_DESC_R {
+        TX_DESC_R::new(((self.bits >> 4) & 1) != 0)
+    }
+    #[doc = "Bit 6 - Advertising data mapping enable"]
+    #[inline(always)]
+    pub fn adv_data(&self) -> ADV_DATA_R {
+        ADV_DATA_R::new(((self.bits >> 6) & 1) != 0)
+    }
     #[doc = "Bits 18:26 - Receive buffer mapping enables"]
     #[inline(always)]
     pub fn rx_buf(&self) -> RX_BUF_R {
@@ -57,6 +75,8 @@ impl core::fmt::Debug for R {
             .field("control", &self.control())
             .field("list", &self.list())
             .field("rx_desc", &self.rx_desc())
+            .field("tx_desc", &self.tx_desc())
+            .field("adv_data", &self.adv_data())
             .field("rx_buf", &self.rx_buf())
             .finish()
     }
@@ -81,6 +101,16 @@ impl W {
     #[inline(always)]
     pub fn rx_desc(&mut self) -> RX_DESC_W<'_, EM_ACTIVE_SPEC> {
         RX_DESC_W::new(self, 3)
+    }
+    #[doc = "Bit 4 - Transmit descriptor mapping enable"]
+    #[inline(always)]
+    pub fn tx_desc(&mut self) -> TX_DESC_W<'_, EM_ACTIVE_SPEC> {
+        TX_DESC_W::new(self, 4)
+    }
+    #[doc = "Bit 6 - Advertising data mapping enable"]
+    #[inline(always)]
+    pub fn adv_data(&mut self) -> ADV_DATA_W<'_, EM_ACTIVE_SPEC> {
+        ADV_DATA_W::new(self, 6)
     }
     #[doc = "Bits 18:26 - Receive buffer mapping enables"]
     #[inline(always)]

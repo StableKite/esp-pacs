@@ -712,6 +712,14 @@ _add:
             description: Receive descriptor mapping enable
             bitOffset: 3
             bitWidth: 1
+          TX_DESC:
+            description: Transmit descriptor mapping enable
+            bitOffset: 4
+            bitWidth: 1
+          ADV_DATA:
+            description: Advertising data mapping enable
+            bitOffset: 6
+            bitWidth: 1
           RX_BUF:
             description: Receive buffer mapping enables
             bitOffset: 18
