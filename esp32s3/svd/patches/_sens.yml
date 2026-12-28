@@ -7,6 +7,9 @@ SENS:
     _strip: "SAR_"
   "SAR_MEAS2_MUX":
     _strip: "SAR_"
+    _modify:
+      SAR2_PWDET_CCT:
+        writeConstraint: [0, 7]
   "SAR_MEAS2_CTRL2":
     _strip: "SAR_"
   "SAR_HALL_CTRL":
@@ -15,6 +18,9 @@ SENS:
     _strip: "SAR_"
   "SAR_POWER_XPD_SAR":
     _strip: "SAR_"
+    _modify:
+      FORCE_XPD_SAR:
+        writeConstraint: [0, 3]
   "SAR_MEAS1_CTRL1":
     _strip: "SAR_"
   "SAR_AMP_CTRL3":

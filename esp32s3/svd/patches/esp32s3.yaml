@@ -120,6 +120,10 @@ _add:
         access: read-write
         resetValue: 0
         fields:
+          BLOCK_6D_READ_DISABLE:
+            description: "Disconnect analog I2C block 0x6d from the read data bus."
+            bitOffset: 14
+            bitWidth: 1
           BBPLL_PD:
             description: "Clear to enable BBPLL"
             bitOffset: 17

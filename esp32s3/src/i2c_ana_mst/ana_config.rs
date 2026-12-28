@@ -2,6 +2,10 @@
 pub type R = crate::R<ANA_CONFIG_SPEC>;
 #[doc = "Register `ANA_CONFIG` writer"]
 pub type W = crate::W<ANA_CONFIG_SPEC>;
+#[doc = "Field `BLOCK_6D_READ_DISABLE` reader - Disconnect analog I2C block 0x6d from the read data bus."]
+pub type BLOCK_6D_READ_DISABLE_R = crate::BitReader;
+#[doc = "Field `BLOCK_6D_READ_DISABLE` writer - Disconnect analog I2C block 0x6d from the read data bus."]
+pub type BLOCK_6D_READ_DISABLE_W<'a, REG> = crate::BitWriter<'a, REG>;
 #[doc = "Field `BBPLL_PD` reader - Clear to enable BBPLL"]
 pub type BBPLL_PD_R = crate::BitReader;
 #[doc = "Field `BBPLL_PD` writer - Clear to enable BBPLL"]
@@ -11,6 +15,11 @@ pub type SAR_R = crate::BitReader;
 #[doc = "Field `SAR` writer - ?"]
 pub type SAR_W<'a, REG> = crate::BitWriter<'a, REG>;
 impl R {
+    #[doc = "Bit 14 - Disconnect analog I2C block 0x6d from the read data bus."]
+    #[inline(always)]
+    pub fn block_6d_read_disable(&self) -> BLOCK_6D_READ_DISABLE_R {
+        BLOCK_6D_READ_DISABLE_R::new(((self.bits >> 14) & 1) != 0)
+    }
     #[doc = "Bit 17 - Clear to enable BBPLL"]
     #[inline(always)]
     pub fn bbpll_pd(&self) -> BBPLL_PD_R {
@@ -26,12 +35,18 @@ impl R {
 impl core::fmt::Debug for R {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
         f.debug_struct("ANA_CONFIG")
+            .field("block_6d_read_disable", &self.block_6d_read_disable())
             .field("bbpll_pd", &self.bbpll_pd())
             .field("sar", &self.sar())
             .finish()
     }
 }
 impl W {
+    #[doc = "Bit 14 - Disconnect analog I2C block 0x6d from the read data bus."]
+    #[inline(always)]
+    pub fn block_6d_read_disable(&mut self) -> BLOCK_6D_READ_DISABLE_W<'_, ANA_CONFIG_SPEC> {
+        BLOCK_6D_READ_DISABLE_W::new(self, 14)
+    }
     #[doc = "Bit 17 - Clear to enable BBPLL"]
     #[inline(always)]
     pub fn bbpll_pd(&mut self) -> BBPLL_PD_W<'_, ANA_CONFIG_SPEC> {
