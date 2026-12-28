@@ -19,6 +19,7 @@ categories = [
 ]
 include = [
     "src/**",
+    "radio.rs",
     "build.rs",
     "device.x"
 ]
@@ -28,11 +29,13 @@ bench = false
 test = false
 
 [dependencies]
+esp32c3 = { version = "0.35", path = "../esp32c3", default-features = false, optional = true }
 vcell = "0.1.3"
 defmt = { version = "1.0.1", optional = true }
 
 [features]
 default = []
+radio = ["dep:esp32c3"]
 rt = []
 # Remove next minor: https://github.com/esp-rs/esp-pacs/issues/428
 critical-section = []
