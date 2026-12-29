@@ -22,10 +22,24 @@ pub enum BasicRate {
 }
 
 impl BasicRate {
-    fn code(self) -> u32 {
+    fn code(self) -> u8 {
         match self {
             Self::Dsss1 => 0,
             Self::Ofdm6 => 11,
+        }
+    }
+}
+
+/// Non-HT rate from the Espressif PHY rate table for a 20 MHz link.
+#[derive(Clone, Copy)]
+pub struct LegacyRate(u8);
+
+impl LegacyRate {
+    /// Code 4 is reserved. Short preambles start at 2 Mbps.
+    pub const fn from_code(code: u8) -> Option<Self> {
+        match code {
+            0..=3 | 5..=15 => Some(Self(code)),
+            _ => None,
         }
     }
 }
@@ -166,7 +180,12 @@ impl plcp0::W {
 impl plcp1::W {
     /// Legacy rate, interface zero, no encryption.
     pub fn legacy(&mut self, slot: &'static Slot, rate: BasicRate) -> &mut Self {
-        self.bits = slot.length().map_or(0, |n| n | (rate.code() << 12));
+        self.legacy_data(slot, LegacyRate(rate.code()))
+    }
+
+    /// Set a data rate independently of the expected basic response rate.
+    pub fn legacy_data(&mut self, slot: &'static Slot, rate: LegacyRate) -> &mut Self {
+        self.bits = slot.length().map_or(0, |n| n | (u32::from(rate.0) << 12));
         self
     }
 }
@@ -174,7 +193,7 @@ impl plcp1::W {
 impl plcp2::W {
     /// Select interface zero and set the expected response rate.
     pub fn response(&mut self, rate: BasicRate) -> &mut Self {
-        self.bits = (self.bits & !0x3000_3fc0) | 0x0040_0020 | (rate.code() << 6);
+        self.bits = (self.bits & !0x3000_3fc0) | 0x0040_0020 | (u32::from(rate.code()) << 6);
         self
     }
 }
