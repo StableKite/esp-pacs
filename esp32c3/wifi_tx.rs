@@ -193,7 +193,12 @@ impl plcp1::W {
 impl plcp2::W {
     /// Select interface zero and set the expected response rate.
     pub fn response(&mut self, rate: BasicRate) -> &mut Self {
-        self.bits = (self.bits & !0x3000_3fc0) | 0x0040_0020 | (u32::from(rate.code()) << 6);
+        self.legacy_response(LegacyRate(rate.code()))
+    }
+
+    /// Set the response rate without changing the data rate in PLCP1.
+    pub fn legacy_response(&mut self, rate: LegacyRate) -> &mut Self {
+        self.bits = (self.bits & !0x3000_3fc0) | 0x0040_0020 | (u32::from(rate.0) << 6);
         self
     }
 }
