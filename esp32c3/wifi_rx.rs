@@ -216,9 +216,35 @@ impl crate::nrx::rx_setup::W {
     }
 }
 
-// Each operation is restricted to the broadcast receiver address and its
-// exact 48-bit mask. Enable the filter separately after programming both.
+/// A nonzero individual Wi-Fi address, in frame byte order.
+#[derive(Clone, Copy)]
+pub struct IndividualAddress {
+    low: u32,
+    high: u16,
+}
+
+impl IndividualAddress {
+    /// Reject group addresses (including broadcast) and the all-zero address.
+    pub fn new(bytes: [u8; 6]) -> Option<Self> {
+        if bytes[0] & 1 != 0 || bytes == [0; 6] {
+            return None;
+        }
+        let [a, b, c, d, e, f] = bytes;
+        Some(Self {
+            low: u32::from_le_bytes([a, b, c, d]),
+            high: u16::from_le_bytes([e, f]),
+        })
+    }
+}
+
+// Program both halves with the filter disabled. Enable the exact mask last.
 impl crate::wifi::filter_bank::addr_low::W {
+    /// First four octets, with the first in bits 0..7.
+    pub fn individual(&mut self, address: IndividualAddress) -> &mut Self {
+        self.bits = address.low;
+        self
+    }
+
     pub fn broadcast(&mut self) -> &mut Self {
         self.bits = u32::MAX;
         self
@@ -226,6 +252,12 @@ impl crate::wifi::filter_bank::addr_low::W {
 }
 
 impl crate::wifi::filter_bank::addr_high::W {
+    /// Last two octets. Preserve the upper half on a read-modify-write.
+    pub fn individual(&mut self, address: IndividualAddress) -> &mut Self {
+        self.bits = (self.bits & 0xffff_0000) | u32::from(address.high);
+        self
+    }
+
     pub fn broadcast(&mut self) -> &mut Self {
         self.bits = 0xffff;
         self
@@ -243,5 +275,25 @@ impl crate::wifi::filter_bank::mask_high::W {
     pub fn exact_disabled(&mut self) -> &mut Self {
         self.bits = 0xffff;
         self
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn individual_address_octets() {
+    assert!(IndividualAddress::new([0; 6]).is_none());
+    assert!(IndividualAddress::new([0xff; 6]).is_none());
+    for i in 0..6 {
+        for byte in 0..=u8::MAX {
+            let mut raw = [2, 1, 2, 3, 4, 5];
+            raw[i] = byte;
+            let result = IndividualAddress::new(raw);
+            assert_eq!(result.is_some(), raw[0] & 1 == 0);
+            if let Some(address) = result {
+                let [a, b, c, d] = address.low.to_le_bytes();
+                let [e, f] = address.high.to_le_bytes();
+                assert_eq!([a, b, c, d, e, f], raw);
+            }
+        }
     }
 }
